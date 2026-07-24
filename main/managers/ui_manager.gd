@@ -8,7 +8,7 @@ signal new_scene_added
 signal scene_deleted
 signal scene_cached
 
-## Optional Control where active scenes are parented (main ContentHost).
+## Optional Control where active scenes are parented (main Content area).
 @export var content_host: Node
 
 var cached_nodes: Array[SceneBase] = []
