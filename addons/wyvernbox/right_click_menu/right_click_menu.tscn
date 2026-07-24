@@ -1,0 +1,186 @@
+[gd_scene load_steps=2 format=3 uid="uid://bfu8mv0rlwevk"]
+
+[ext_resource type="Script" uid="uid://b4u6nawdpew5" path="res://addons/wyvernbox/right_click_menu/right_click_menu.gd" id="1_ou8vm"]
+
+[node name="RightClickMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -166.0
+offset_right = -1.0
+offset_bottom = -166.0
+script = ExtResource("1_ou8vm")
+
+[node name="MenuOptions" type="VBoxContainer" parent="."]
+layout_mode = 1
+offset_left = -192.0
+offset_top = -128.0
+offset_bottom = 38.0
+
+[node name="BaseInfos" type="Panel" parent="MenuOptions"]
+custom_minimum_size = Vector2(0, 42.955)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="MenuOptions/BaseInfos"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -11.5
+offset_right = 85.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Something - 23423423"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Equipment" type="Panel" parent="MenuOptions"]
+visible = false
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuOptions/Equipment"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = -10.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="MenuOptions/Equipment/VBoxContainer"]
+layout_mode = 2
+text = "Equip"
+
+[node name="Button2" type="Button" parent="MenuOptions/Equipment/VBoxContainer"]
+layout_mode = 2
+text = "Destroy"
+
+[node name="Button3" type="Button" parent="MenuOptions/Equipment/VBoxContainer"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="Food" type="Panel" parent="MenuOptions"]
+visible = false
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuOptions/Food"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = -10.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="MenuOptions/Food/VBoxContainer"]
+layout_mode = 2
+text = "Eat"
+
+[node name="Button2" type="Button" parent="MenuOptions/Food/VBoxContainer"]
+layout_mode = 2
+text = "Destroy"
+
+[node name="Button3" type="Button" parent="MenuOptions/Food/VBoxContainer"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="Potion" type="Panel" parent="MenuOptions"]
+visible = false
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuOptions/Potion"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = -10.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="MenuOptions/Potion/VBoxContainer"]
+layout_mode = 2
+text = "Drink"
+
+[node name="Button2" type="Button" parent="MenuOptions/Potion/VBoxContainer"]
+layout_mode = 2
+text = "Destroy"
+
+[node name="Button3" type="Button" parent="MenuOptions/Potion/VBoxContainer"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="Generic" type="Panel" parent="MenuOptions"]
+visible = false
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuOptions/Generic"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = -10.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button2" type="Button" parent="MenuOptions/Generic/VBoxContainer"]
+layout_mode = 2
+text = "Destroy"
+
+[node name="Button3" type="Button" parent="MenuOptions/Generic/VBoxContainer"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="Quest" type="Panel" parent="MenuOptions"]
+visible = false
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuOptions/Quest"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = -10.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button3" type="Button" parent="MenuOptions/Quest/VBoxContainer"]
+layout_mode = 2
+text = "Cancel"
+
+[connection signal="pressed" from="MenuOptions/Equipment/VBoxContainer/Button" to="." method="_on_button_pressed_action" binds= ["equip"]]
+[connection signal="pressed" from="MenuOptions/Equipment/VBoxContainer/Button2" to="." method="_on_button_pressed_drop"]
+[connection signal="pressed" from="MenuOptions/Equipment/VBoxContainer/Button3" to="." method="_on_button_pressed_cancel"]
+[connection signal="pressed" from="MenuOptions/Food/VBoxContainer/Button" to="." method="_on_button_pressed_action" binds= ["eat"]]
+[connection signal="pressed" from="MenuOptions/Food/VBoxContainer/Button2" to="." method="_on_button_pressed_drop"]
+[connection signal="pressed" from="MenuOptions/Food/VBoxContainer/Button3" to="." method="_on_button_pressed_cancel"]
+[connection signal="pressed" from="MenuOptions/Potion/VBoxContainer/Button" to="." method="_on_button_pressed_action" binds= ["eat"]]
+[connection signal="pressed" from="MenuOptions/Potion/VBoxContainer/Button2" to="." method="_on_button_pressed_drop"]
+[connection signal="pressed" from="MenuOptions/Potion/VBoxContainer/Button3" to="." method="_on_button_pressed_cancel"]
+[connection signal="pressed" from="MenuOptions/Generic/VBoxContainer/Button2" to="." method="_on_button_pressed_drop"]
+[connection signal="pressed" from="MenuOptions/Generic/VBoxContainer/Button3" to="." method="_on_button_pressed_cancel"]
+[connection signal="pressed" from="MenuOptions/Quest/VBoxContainer/Button3" to="." method="_on_button_pressed_cancel"]
