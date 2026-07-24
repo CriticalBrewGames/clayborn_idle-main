@@ -1,0 +1,33 @@
+# Copy this file into each child repo as:
+#   .github/workflows/notify-main-cd.yml
+#
+# Required child-repo secret:
+#   MAIN_REPO_DISPATCH_TOKEN — PAT (or fine-grained token) with permission to
+#   create repository_dispatch events on CriticalBrewGames/clayborn_idle-main.
+#
+# On every push to the child's main branch, Main's "cd itch html5" workflow
+# runs with --pull-latest and publishes a fresh HTML5 build to itch via butler.
+
+name: "notify main cd"
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  dispatch:
+    name: Trigger Main itch CD
+    runs-on: ubuntu-latest
+    steps:
+      - name: repository_dispatch → clayborn_idle-main
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.MAIN_REPO_DISPATCH_TOKEN }}
+          repository: CriticalBrewGames/clayborn_idle-main
+          event-type: child-main-updated
+          client-payload: |
+            {
+              "repository": "${{ github.repository }}",
+              "ref": "${{ github.ref }}",
+              "sha": "${{ github.sha }}"
+            }

@@ -43,6 +43,39 @@ Then open root **`project.godot`** (ClaybornIdleMain).
 
 GitHub Actions (`.github/workflows/main_ci.yml`) checks out public submodules recursively, runs `./setup.sh` (sparse mounts), headless Godot import, then the vendored GDScript linter.
 
+## CD (itch.io HTML5)
+
+`.github/workflows/cd_itch.yml` exports a Godot **Web** build and publishes it with [butler](https://itch.io/docs/butler/) whenever:
+
+| Trigger | Submodules used |
+|---------|-----------------|
+| Push to `main` | Pinned SHAs from this repo |
+| `repository_dispatch` (`child-main-updated`) | `./setup.sh --pull-latest` |
+| Manual `workflow_dispatch` | Optional “pull latest children” |
+
+### One-time setup
+
+1. Create the itch.io project page (HTML5 / “This file will be played in the browser”).
+2. Generate an itch API key: https://itch.io/user/settings/api-keys
+3. In **this** repo → Settings → Secrets and variables → Actions:
+   - Secret **`BUTLER_API_KEY`** = that API key
+   - Variable **`ITCH_USER`** (default `criticalbrew` if unset)
+   - Variable **`ITCH_GAME`** (default `clayborn-idle` if unset)
+   - Optional variable **`ITCH_CHANNEL`** (default `html5`)
+4. Target becomes `ITCH_USER/ITCH_GAME:ITCH_CHANNEL` (e.g. `criticalbrew/clayborn-idle:html5`).
+
+Web export settings live in tracked `export_presets.cfg` (preset name **`Web`** → `build/web/index.html`).
+
+### Child repos → kick Main CD
+
+Copy `.github/child-workflows/notify-main-cd.yml` into each child as `.github/workflows/notify-main-cd.yml`, then add child secret **`MAIN_REPO_DISPATCH_TOKEN`**: a PAT / fine-grained token that can dispatch workflows on `CriticalBrewGames/clayborn_idle-main`.
+
+Children:
+
+- https://github.com/CriticalBrewGames/clayborn_idle-core
+- https://github.com/CriticalBrewGames/clayborn_idle-ui
+- https://github.com/CriticalBrewGames/clayborn_idle-assetlib
+
 ## Standalone child authoring
 
 Clone Core / UI / AssetLib repos separately and run **their** `setup.bat` to rebuild `dev/` junctions.  

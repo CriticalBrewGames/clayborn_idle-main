@@ -1,0 +1,122 @@
+name: "cd itch html5"
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - ".github/child-workflows/**"
+  repository_dispatch:
+    types: [child-main-updated]
+  workflow_dispatch:
+    inputs:
+      pull_latest_children:
+        description: "Pull latest child submodule tips before export"
+        type: boolean
+        default: false
+
+concurrency:
+  group: cd-itch-html5
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.1"
+  ITCH_USER: ${{ vars.ITCH_USER || 'criticalbrew' }}
+  ITCH_GAME: ${{ vars.ITCH_GAME || 'clayborn-idle' }}
+  ITCH_CHANNEL: ${{ vars.ITCH_CHANNEL || 'html5' }}
+
+jobs:
+  publish-html5:
+    name: Export Web + butler push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          lfs: true
+
+      - name: Resolve submodule strategy
+        id: strategy
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PULL_INPUT: ${{ inputs.pull_latest_children }}
+          CLIENT_REPO: ${{ github.event.client_payload.repository }}
+          CLIENT_SHA: ${{ github.event.client_payload.sha }}
+        run: |
+          PULL=0
+          if [[ "$EVENT_NAME" == "repository_dispatch" ]]; then
+            PULL=1
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" && "$PULL_INPUT" == "true" ]]; then
+            PULL=1
+          fi
+          echo "pull_latest=$PULL" >> "$GITHUB_OUTPUT"
+          echo "event=$EVENT_NAME" >> "$GITHUB_OUTPUT"
+          echo "child_repo=${CLIENT_REPO:-unknown}" >> "$GITHUB_OUTPUT"
+          echo "child_sha=${CLIENT_SHA:-}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup submodules (sparse mounts)
+        run: |
+          chmod +x setup.sh
+          if [[ "${{ steps.strategy.outputs.pull_latest }}" == "1" ]]; then
+            ./setup.sh --pull-latest
+          else
+            ./setup.sh
+          fi
+          git submodule status
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      - name: Import project
+        run: godot --path . --headless --import --quit
+
+      - name: Export HTML5
+        run: |
+          mkdir -p build/web
+          godot --path . --headless --export-release "Web" build/web/index.html
+          test -f build/web/index.html
+          ls -lah build/web
+
+      - name: Upload web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: clayborn-idle-web
+          path: build/web
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Install butler
+        run: |
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -qo butler.zip -d "$HOME/butler"
+          chmod +x "$HOME/butler/butler"
+          echo "$HOME/butler" >> "$GITHUB_PATH"
+          "$HOME/butler/butler" -V
+
+      - name: Publish to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          CHILD_REPO: ${{ steps.strategy.outputs.child_repo }}
+          CHILD_SHA: ${{ steps.strategy.outputs.child_sha }}
+        run: |
+          if [[ -z "${BUTLER_API_KEY:-}" ]]; then
+            echo "::error::Missing repository secret BUTLER_API_KEY (itch.io API key for butler)."
+            exit 1
+          fi
+          TARGET="${ITCH_USER}/${ITCH_GAME}:${ITCH_CHANNEL}"
+          VERSION="${GITHUB_SHA::7}"
+          if [[ "$EVENT_NAME" == "repository_dispatch" ]]; then
+            SHORT_CHILD="${CHILD_SHA::7}"
+            VERSION="${VERSION}+${CHILD_REPO}@${SHORT_CHILD}"
+            VERSION="${VERSION:0:128}"
+          fi
+          echo "Pushing build/web -> ${TARGET} (userversion=${VERSION})"
+          butler push build/web "$TARGET" --userversion "$VERSION"
