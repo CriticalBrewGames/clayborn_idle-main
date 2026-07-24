@@ -1,0 +1,9 @@
+[submodule "core"]
+	path = core
+	url = https://github.com/CriticalBrewGames/clayborn_idle-core.git
+[submodule "ui"]
+	path = ui
+	url = https://github.com/CriticalBrewGames/clayborn_idle-ui.git
+[submodule "assetlib"]
+	path = assetlib
+	url = https://github.com/CriticalBrewGames/clayborn_idle-assetlib.git
