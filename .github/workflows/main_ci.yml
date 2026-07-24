@@ -12,9 +12,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: recursive
-          token: ${{ secrets.SUBMODULES_TOKEN }}
           lfs: true
+
+      - name: Configure private submodule auth
+        env:
+          SUBMODULES_TOKEN: ${{ secrets.SUBMODULES_TOKEN }}
+        run: |
+          if [ -z "$SUBMODULES_TOKEN" ]; then
+            echo "::error::Missing repository secret SUBMODULES_TOKEN. Add a PAT with read access to clayborn_idle-core, clayborn_idle-ui, and clayborn_idle-assetlib."
+            exit 1
+          fi
+          git config --global url."https://x-access-token:${SUBMODULES_TOKEN}@github.com/".insteadOf "https://github.com/"
 
       - name: Setup submodules (sparse mounts)
         run: |
