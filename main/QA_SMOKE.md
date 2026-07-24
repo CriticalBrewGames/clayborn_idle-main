@@ -1,11 +1,12 @@
 # QA Smoke Path — Clayborn Idle Main (archive feature parity wiring)
 
-This checklist covers the gather → smith → equip → fight → loot → bank → quest → save loop after Phases 2–8 wiring.
+This checklist covers the gather → smith → equip → fight → loot → bank → quest → save loop after Phases 0–8 wiring.
 
 ## Prerequisites
 
-- Submodules at restore tips: `assetlib` `bb54925`, `core` `eab7612`, `ui` `1dc3300`
-- Do **not** run `./setup.sh` (it resets submodule SHAs)
+- Submodules on `cursor/restore-archive-features-2e72` tips (assetlib path rewrite, core Skill ownership + smithing helpers, UI binding surfaces)
+- Prefer `git submodule update` to recorded gitlinks; do **not** run `./setup.sh` after pointing at feature-branch tips (it re-checks out parent-recorded SHAs unless gitlinks are committed first)
+- Sparse-checkout: `assetlib` → `art gameplay`, `core` → `features`, `ui` → `features singleton assets`
 - Open `res://main/main.tscn` as main scene
 
 ## Smoke path
@@ -22,7 +23,7 @@ This checklist covers the gather → smith → equip → fight → loot → bank
 
 3. **Smith**
    - Open Smithing → cards + combinator/discovery panels present
-   - Discovery: place unfinished gear → Discover → finished item with rolled stats
+   - Discovery: place unfinished gear → Discover → finished item with rolled stats (`SmithingSpecials` in Core)
    - Combinator: place two gear pieces → Combine → merged stats on output
 
 4. **Equip**
@@ -31,14 +32,14 @@ This checklist covers the gather → smith → equip → fight → loot → bank
    - Stat panel / effect icons reflect equipped mods
 
 5. **Fight + loot**
-   - Open Combat → select a monster
+   - Open Combat (or Attack/Strength/Defence/Vitality/Dexterity) → select a monster
    - CombatHandler drives session; ActivityManager tracks combat
    - On enemy death: MonsterMilestones increments; DropCalculator rolls into `MobDrop`
    - DynamicInventoryStorage snapshots mob drop contents
 
-6. **Bank**
+6. **Bank / Shop**
    - Open Bank → `Bank` InventoryView registers with DynamicInventoryStorage
-   - Move items bag ↔ bank; storage survives scene switch
+   - Open Shop → sell calc + buy stock host (`Shop` InventoryView)
 
 7. **Quest**
    - Open Quest → quest cards from `quest_group.tres`
@@ -51,10 +52,14 @@ This checklist covers the gather → smith → equip → fight → loot → bank
    - Load → applies inventories + milestones + skills; SceneFactory restarts activities
    - Options font slider → `main.set_font_multiplier`
 
-## Known gaps (follow-ups)
+9. **Skill trees / Thaumaturgy**
+   - From a gathering skill, open skill tree host → spend points; attributes feed gathering bonuses
+   - Thaumaturgy opens via SceneFactory mapping (spell content still thin vs archive)
 
-- UI skill cards / combat HUD are thin Dictionary shells — polish visual binding and full CardController parity
-- Skill tree host bridge persists via SkillTrees but does not yet aggregate node attributes into gathering bonuses
-- Shop buy catalog pages not fully ported (sell gold calc is wired)
-- CombatHandler entity scene graph may need a dedicated combat scene assembly if UI template lacks entity nodes
-- Splash screen optional and not yet instanced
+## Known follow-ups
+
+- Full CardController visual parity for skill/quest cards
+- Shop buy catalog population (stock host exists; priced catalog pages not fully ported)
+- Dedicated combat entity scene assembly if HUD template lacks entity nodes
+- Splash screen optional and not instanced
+- Alchemy / Woodcutting / Achievements remain archive stubs (out of parity scope)

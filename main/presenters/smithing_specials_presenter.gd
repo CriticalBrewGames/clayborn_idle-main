@@ -83,7 +83,6 @@ func _mark(panel: Control, slot_id: String, occupied: bool) -> void:
 
 
 func _on_combine_pressed() -> void:
-	# Port of archive combinator.gd merge rules.
 	var first_gear := _first_gear
 	var second_gear := _second_gear
 	if first_gear == null or second_gear == null:
@@ -91,41 +90,12 @@ func _on_combine_pressed() -> void:
 			combinator_panel.set_status("Need two inputs")
 		return
 
-	var first_gear_stats: Dictionary = first_gear.extra_properties.get(&"stats", {})
-	var second_gear_stats: Dictionary = second_gear.extra_properties.get(&"stats", {})
-
-	var base_item: ItemStack = first_gear
-	var reference_item: ItemStack = second_gear
-	if second_gear_stats.size() > first_gear_stats.size() \
-			or (second_gear_stats.size() == first_gear_stats.size() and randf() < 0.5):
-		base_item = second_gear
-		reference_item = first_gear
-
-	var base_item_stats: Dictionary = base_item.extra_properties.get(&"stats", {}).duplicate()
-	var reference_item_stats: Dictionary = reference_item.extra_properties.get(&"stats", {})
-	var original_count: int = base_item_stats.size()
-
-	for stat_name in reference_item_stats:
-		base_item_stats["stub_" + str(stat_name)] = reference_item_stats[stat_name]
-
-	while base_item_stats.size() > original_count:
-		var keys = base_item_stats.keys()
-		for _i in range(25):
-			for key in keys:
-				if base_item_stats.has(key) and randf() < 0.05:
-					base_item_stats.erase(key)
-			if base_item_stats.size() <= original_count:
-				break
-
-	var final_stats: Dictionary = {}
-	for key in base_item_stats:
-		var clean_key = str(key).replace("stub_", "")
-		var value = base_item_stats[key]
-		if final_stats.has(clean_key):
-			final_stats[clean_key] += value
-		else:
-			final_stats[clean_key] = value
-
+	var first_stats: Dictionary = first_gear.extra_properties.get(&"stats", {})
+	var second_stats: Dictionary = second_gear.extra_properties.get(&"stats", {})
+	var prefer_second := second_stats.size() > first_stats.size() \
+			or (second_stats.size() == first_stats.size() and randf() < 0.5)
+	var base_item: ItemStack = second_gear if prefer_second else first_gear
+	var final_stats: Dictionary = SmithingSpecials.merge_gear_stats(first_stats, second_stats)
 	base_item.extra_properties[&"stats"] = final_stats
 	_slot_out.inventory.try_add_item(base_item)
 	_slot_a.inventory.clear()
@@ -135,30 +105,12 @@ func _on_combine_pressed() -> void:
 
 
 func _on_discover_pressed() -> void:
-	# Port of archive discovery.gd roll rules.
 	if _item_to_discover == null:
 		if discovery_panel and discovery_panel.has_method("set_status"):
 			discovery_panel.set_status("Place a base item")
 		return
 
-	var solid_stats: Dictionary = {
-		"effects": [],
-		&"stats": {},
-		"breakdown": {},
-	}
-	solid_stats.set("effects", _item_to_discover.extra_properties.get("effects", []).duplicate())
-	solid_stats.set("breakdown", _item_to_discover.extra_properties.get("breakdown", {}).duplicate(true))
-	var stats = _item_to_discover.extra_properties.get(&"stats", {})
-	for stat in stats.keys():
-		if stats[stat] is Vector2:
-			var v: Vector2 = stats[stat]
-			var x_is_int = int(v.x) == v.x
-			var y_is_int = int(v.y) == v.y
-			if x_is_int and y_is_int:
-				solid_stats[&"stats"].set(stat, randi_range(int(v.x), int(v.y)))
-			else:
-				solid_stats[&"stats"].set(stat, snappedf(randf_range(v.x, v.y), 0.001))
-
+	var solid_stats: Dictionary = SmithingSpecials.roll_discovery_stats(_item_to_discover.extra_properties)
 	var finished = null
 	if _item_to_discover.item_type and "finished_item" in _item_to_discover.item_type:
 		finished = _item_to_discover.item_type.finished_item

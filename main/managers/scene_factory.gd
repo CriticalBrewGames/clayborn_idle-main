@@ -19,10 +19,17 @@ const SCENE_MAPPING: Dictionary = {
 	"cooking": "res://main/scenes/placeholders/cooking_scene.tscn",
 	"thief": "res://main/scenes/placeholders/thief_scene.tscn",
 	"smithing": "res://main/scenes/placeholders/smithing_scene.tscn",
+	"thaumaturgy": "res://main/scenes/placeholders/thaumaturgy_scene.tscn",
 	"combat": "res://main/scenes/placeholders/combat_scene.tscn",
+	"attack": "res://main/scenes/placeholders/combat_scene.tscn",
+	"strength": "res://main/scenes/placeholders/combat_scene.tscn",
+	"defence": "res://main/scenes/placeholders/combat_scene.tscn",
+	"vitality": "res://main/scenes/placeholders/combat_scene.tscn",
+	"dexterity": "res://main/scenes/placeholders/combat_scene.tscn",
 	"quest": "res://main/scenes/placeholders/quest_scene.tscn",
 	"bank": "res://main/scenes/placeholders/bank_scene.tscn",
 	"shop": "res://main/scenes/shop_scene.tscn",
+	"sell": "res://main/scenes/shop_scene.tscn",
 }
 
 @export var ui_manager: UiManager

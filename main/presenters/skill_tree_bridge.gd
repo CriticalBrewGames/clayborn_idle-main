@@ -82,10 +82,36 @@ func _persist_and_emit() -> void:
 		skill_trees.parser_skill_tree(skill_id, serialized)
 	if host.has_method("set_skill_points"):
 		host.set_skill_points(_max_points, _used_points)
-	# Aggregate attributes from activated SkillNode.attribute when present.
+	# Prefer host aggregation APIs; fall back to walking SkillNode children.
 	var attribs: Dictionary = {}
 	var grands: Array = []
+	if host.has_method("get_aggregated_attribs"):
+		attribs = host.get_aggregated_attribs()
+	if host.has_method("get_grand_attribs"):
+		grands = host.get_grand_attribs()
+	if attribs.is_empty():
+		attribs = _collect_attribs_from_nodes(host)
 	attributes_changed.emit(skill_id, attribs, grands)
+
+
+func _collect_attribs_from_nodes(root: Node) -> Dictionary:
+	var result: Dictionary = {}
+	if root == null:
+		return result
+	for child in root.get_children():
+		if child.get("attribute") != null:
+			var attr = child.attribute
+			if attr is Dictionary:
+				for k in attr:
+					result[k] = result.get(k, 0) + attr[k]
+			elif attr.get("stat_id") != null:
+				var sid = str(attr.stat_id)
+				var val = attr.get("value") if attr.get("value") != null else 1.0
+				result[sid] = result.get(sid, 0.0) + float(val)
+		var nested := _collect_attribs_from_nodes(child)
+		for k in nested:
+			result[k] = result.get(k, 0) + nested[k]
+	return result
 
 
 func on_level_up(changed_skill_id: String, _level: int) -> void:
