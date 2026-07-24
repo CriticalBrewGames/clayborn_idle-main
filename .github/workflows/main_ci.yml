@@ -1,0 +1,44 @@
+name: "main ci"
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-lint:
+    name: Setup, build, lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Configure private submodule auth
+        env:
+          SUBMODULES_TOKEN: ${{ secrets.SUBMODULES_TOKEN }}
+        run: |
+          if [ -z "$SUBMODULES_TOKEN" ]; then
+            echo "::error::Missing repository secret SUBMODULES_TOKEN. Add a PAT with read access to clayborn_idle-core, clayborn_idle-ui, and clayborn_idle-assetlib."
+            exit 1
+          fi
+          git config --global url."https://x-access-token:${SUBMODULES_TOKEN}@github.com/".insteadOf "https://github.com/"
+
+      - name: Setup submodules (sparse mounts)
+        run: |
+          chmod +x setup.sh
+          ./setup.sh
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.1
+          use-dotnet: false
+
+      - name: Import / build project
+        run: godot --path . --headless --import --quit
+
+      - name: Run GDScript linter
+        continue-on-error: true
+        run: |
+          godot --path . --headless --script res://addons/gdscript-linter/analyzer/analyze-cli.gd -- --github
