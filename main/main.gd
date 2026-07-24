@@ -18,12 +18,14 @@ extends Node
 @onready var inventory_panel: Control = $UI/HBox/VBox/BottomRow/InventoryPanel
 @onready var activity_tracker: Control = $UI/HBox/VBox/BottomRow/Activities
 @onready var popup_ui: Control = $PopupLayer/PopupUi
+@onready var inventory_popup_ui: Control = $PopupLayer/InventoryPopupUi
 
 @onready var side_bar_nav: SideBarNav = $Presenters/SideBarNav
 @onready var side_bar_skills: SideBarSkillsPresenter = $Presenters/SideBarSkills
 @onready var activity_hud: ActivityHudPresenter = $Presenters/ActivityHud
 @onready var popup_io: PopupIoPresenter = $Presenters/PopupIo
 @onready var inventory_wiring: InventoryWiringPresenter = $Presenters/InventoryWiring
+@onready var inventory_popup: InventoryPopupPresenter = $Presenters/InventoryPopup
 
 
 func _ready() -> void:
@@ -43,9 +45,17 @@ func _ready() -> void:
 		effect_manager,
 		player_skill_manager,
 	)
+	inventory_popup.setup(
+		inventory_panel,
+		inventory_popup_ui,
+		player_stats_manager,
+		player_resource_manager,
+	)
 
 	if popup_ui:
 		popup_ui.visible = false
+	if inventory_popup_ui:
+		inventory_popup_ui.visible = false
 
 
 func set_font_multiplier(new_multiplier: float) -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://main/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://main/managers/io_generator.gd" id="2_io"]
@@ -21,13 +21,15 @@
 [ext_resource type="Resource" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
 [ext_resource type="PackedScene" path="res://ui/features/side_bar/side_bar.tscn" id="20_sidebar"]
 [ext_resource type="PackedScene" path="res://ui/features/activity/activities.tscn" id="21_activity"]
-[ext_resource type="PackedScene" path="res://ui/features/inventory/player_inventory_panel.tscn" id="22_invpanel"]
+[ext_resource type="PackedScene" path="res://ui/features/inventory/player_inventory_hud.tscn" id="22_invpanel"]
 [ext_resource type="PackedScene" path="res://ui/features/popup/popup_ui.tscn" id="23_popup"]
+[ext_resource type="PackedScene" path="res://ui/features/inventory/popups/inventory_popup_ui.tscn" id="23_invpopup"]
 [ext_resource type="Script" path="res://main/presenters/side_bar_nav.gd" id="24_nav"]
 [ext_resource type="Script" path="res://main/presenters/side_bar_skills.gd" id="25_skills"]
 [ext_resource type="Script" path="res://main/presenters/activity_hud.gd" id="26_acthud"]
 [ext_resource type="Script" path="res://main/presenters/popup_io.gd" id="27_popupio"]
 [ext_resource type="Script" path="res://main/presenters/inventory_wiring.gd" id="28_invwire"]
+[ext_resource type="Script" path="res://main/presenters/inventory_popup_presenter.gd" id="29_invpopup"]
 
 [sub_resource type="Resource" id="Resource_base_stats"]
 script = ExtResource("17_estat")
@@ -175,6 +177,13 @@ popup_ui = NodePath("../../PopupLayer/PopupUi")
 io_generator = NodePath("../../IOGenerator")
 font_scale_target = NodePath("../..")
 
+[node name="InventoryPopup" type="Node" parent="Presenters" node_paths=PackedStringArray("inventory_hud", "inventory_popup", "player_stats_manager", "player_resource_manager")]
+script = ExtResource("29_invpopup")
+inventory_hud = NodePath("../../UI/HBox/VBox/BottomRow/InventoryPanel")
+inventory_popup = NodePath("../../PopupLayer/InventoryPopupUi")
+player_stats_manager = NodePath("../../PlayerStatsManager")
+player_resource_manager = NodePath("../../PlayerResourceManager")
+
 [node name="InventoryWiring" type="Node" parent="Presenters" node_paths=PackedStringArray("inventory", "player_stats_manager", "player_resource_manager", "effect_manager", "player_skill_manager")]
 script = ExtResource("28_invwire")
 inventory = NodePath("../../Inventory")
@@ -239,3 +248,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="InventoryPopupUi" parent="PopupLayer" instance=ExtResource("23_invpopup")]
+visible = false
