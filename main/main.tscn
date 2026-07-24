@@ -84,7 +84,7 @@ inventory = NodePath("../Inventory")
 
 [node name="UiManager" type="Node" parent="." node_paths=PackedStringArray("content_host")]
 script = ExtResource("3_ui")
-content_host = NodePath("../UI/HBox/VBox/Content")
+content_host = NodePath("../UI/HBox/Content")
 
 [node name="DynamicInventoryStorage" type="Node" parent="."]
 script = ExtResource("4_dyn")
@@ -146,7 +146,7 @@ script = ExtResource("15_act")
 
 [node name="Inventory" type="Node" parent="." node_paths=PackedStringArray("panel", "player_stat_manager", "player_resource_manager", "effect_manager")]
 script = ExtResource("16_inv")
-panel = NodePath("../UI/HBox/VBox/BottomRow/InventoryPanel")
+panel = NodePath("../UI/HBox/RightColumn/InventoryPanel")
 player_stat_manager = NodePath("../PlayerStatsManager")
 player_resource_manager = NodePath("../PlayerResourceManager")
 effect_manager = NodePath("../EffectManager")
@@ -167,7 +167,7 @@ player_skill_manager = NodePath("../../PlayerSkillLevelManager")
 [node name="ActivityHud" type="Node" parent="Presenters" node_paths=PackedStringArray("activity_manager", "activity_tracker")]
 script = ExtResource("26_acthud")
 activity_manager = NodePath("../../ActivityManager")
-activity_tracker = NodePath("../../UI/HBox/VBox/BottomRow/Activities")
+activity_tracker = NodePath("../../UI/HBox/RightColumn/Activities")
 
 [node name="PopupIo" type="Node" parent="Presenters" node_paths=PackedStringArray("popup_ui", "io_generator", "font_scale_target")]
 script = ExtResource("27_popupio")
@@ -198,35 +198,35 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 8
 
 [node name="SideBar" parent="UI/HBox" instance=ExtResource("20_sidebar")]
-custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
 
-[node name="VBox" type="VBoxContainer" parent="UI/HBox"]
+[node name="Content" type="Control" parent="UI/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
 
-[node name="Content" type="Control" parent="UI/HBox/VBox"]
+[node name="RightColumn" type="VBoxContainer" parent="UI/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+size_flags_stretch_ratio = 0.35
+theme_override_constants/separation = 8
 
-[node name="BottomRow" type="HBoxContainer" parent="UI/HBox/VBox"]
-custom_minimum_size = Vector2(0, 200)
+[node name="Activities" parent="UI/HBox/RightColumn" instance=ExtResource("21_activity")]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 0
 
-[node name="InventoryPanel" parent="UI/HBox/VBox/BottomRow" instance=ExtResource("22_invpanel")]
+[node name="InventoryPanel" parent="UI/HBox/RightColumn" instance=ExtResource("22_invpanel")]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Activities" parent="UI/HBox/VBox/BottomRow" instance=ExtResource("21_activity")]
-custom_minimum_size = Vector2(280, 0)
-layout_mode = 2
 size_flags_vertical = 3
 
 [node name="PopupLayer" type="CanvasLayer" parent="."]

@@ -14,9 +14,9 @@ extends Node
 @onready var inventory: MainInventories = $Inventory
 
 @onready var side_bar: Control = $UI/HBox/SideBar
-@onready var content: Control = $UI/HBox/VBox/Content
-@onready var inventory_panel: Control = $UI/HBox/VBox/BottomRow/InventoryPanel
-@onready var activity_tracker: Control = $UI/HBox/VBox/BottomRow/Activities
+@onready var content: Control = $UI/HBox/Content
+@onready var inventory_panel: Control = $UI/HBox/RightColumn/InventoryPanel
+@onready var activity_tracker: Control = $UI/HBox/RightColumn/Activities
 @onready var popup_ui: Control = $PopupLayer/PopupUi
 
 @onready var side_bar_nav: SideBarNav = $Presenters/SideBarNav
