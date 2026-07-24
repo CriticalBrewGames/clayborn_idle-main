@@ -41,9 +41,7 @@ Then open root **`project.godot`** (ClaybornIdleMain).
 
 ## CI
 
-GitHub Actions (`.github/workflows/main_ci.yml`) runs setup, headless Godot import, then the vendored GDScript linter.
-
-Because child repos are private, the workflow needs a repository secret **`SUBMODULES_TOKEN`**: a PAT with read access to `clayborn_idle-core`, `clayborn_idle-ui`, and `clayborn_idle-assetlib`. Without it, submodule checkout fails.
+GitHub Actions (`.github/workflows/main_ci.yml`) checks out public submodules recursively, runs `./setup.sh` (sparse mounts), headless Godot import, then the vendored GDScript linter.
 
 ## Standalone child authoring
 
