@@ -1,4 +1,4 @@
-## Player bag + equipment host. Ports archive MainInventories onto UI panel + Wyvernbox views.
+## Player bag + equipment. Uses the inventory panel placed in main.tscn.
 extends Node
 class_name MainInventories
 
@@ -7,11 +7,11 @@ signal item_removed_to_player(item_stack: ItemStack)
 signal heal(heal_amount: int)
 signal apply_effect(effect_id: String)
 
-const PANEL_SCENE := preload("res://ui/features/inventory/player_inventory_panel.tscn")
 const BAG_SCENE := preload("res://addons/wyvernbox_prefabs/inventories/grid_inventory.tscn")
 const EQUIP_SCENE := preload("res://addons/wyvernbox_prefabs/inventories/equipment_inventory.tscn")
 
-@export var inventory_host_path: NodePath
+## Inventory UI panel already placed in the main scene (not instantiated at runtime).
+@export var panel: Control
 @export var player_stat_manager: PlayerStatsManager:
 	set(value):
 		player_stat_manager = value
@@ -29,7 +29,6 @@ const EQUIP_SCENE := preload("res://addons/wyvernbox_prefabs/inventories/equipme
 		if is_inside_tree():
 			call_deferred("_sync_existing_effects")
 
-var panel: Control
 var player_inventory: InventoryView
 var player_gear: InventoryView
 
@@ -40,7 +39,7 @@ var _pending_gear: Array = []
 
 func _ready() -> void:
 	_ensure_views()
-	_mount_panel()
+	_bind_panel()
 	_wire_stats_and_hp()
 	_connect_effect_manager()
 	call_deferred("_sync_existing_effects")
@@ -60,7 +59,6 @@ func _ensure_views() -> void:
 		if player_inventory.item_scene == null and item_scene:
 			player_inventory.item_scene = item_scene
 		add_child(player_inventory)
-		# Keep views out of layout until mounted into panel hosts.
 		player_inventory.visible = false
 
 	if player_gear == null:
@@ -77,21 +75,10 @@ func _ensure_views() -> void:
 		player_gear.item_stack_removed.connect(_on_equipments_item_stack_removed)
 
 
-func _mount_panel() -> void:
-	var host: Control = null
-	if inventory_host_path:
-		host = get_node_or_null(inventory_host_path) as Control
-	if host == null:
-		host = get_tree().root.find_child("InventoryHost", true, false) as Control
-	if host == null:
-		push_warning("MainInventories: InventoryHost not found")
+func _bind_panel() -> void:
+	if panel == null:
+		push_warning("MainInventories: panel not assigned in main scene")
 		return
-
-	panel = PANEL_SCENE.instantiate()
-	host.add_child(panel)
-	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	player_inventory.visible = true
 	player_gear.visible = true
