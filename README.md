@@ -18,7 +18,14 @@ cd clayborn_idle-main
 .\setup.bat
 ```
 
-Pull latest submodule tips:
+Linux / macOS / CI:
+
+```bash
+./setup.sh
+# optional: ./setup.sh --pull-latest
+```
+
+Pull latest submodule tips (Windows):
 
 ```powershell
 .\setup.ps1 -PullLatest
@@ -26,11 +33,17 @@ Pull latest submodule tips:
 
 Then open root **`project.godot`** (ClaybornIdleMain).
 
-`setup.bat` will:
+`setup.bat` / `setup.sh` will:
 
 1. `git submodule update --init`
 2. Sparse-checkout each child (cone mode — folders only)
 3. Verify mounts exist under `core/`, `ui/`, `assetlib/`
+
+## CI
+
+GitHub Actions (`.github/workflows/main_ci.yml`) runs setup, headless Godot import, then the vendored GDScript linter.
+
+Because child repos are private, the workflow needs a repository secret **`SUBMODULES_TOKEN`**: a PAT with read access to `clayborn_idle-core`, `clayborn_idle-ui`, and `clayborn_idle-assetlib`. Without it, submodule checkout fails.
 
 ## Standalone child authoring
 

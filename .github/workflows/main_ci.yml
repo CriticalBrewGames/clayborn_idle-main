@@ -1,0 +1,36 @@
+name: "main ci"
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-lint:
+    name: Setup, build, lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_TOKEN }}
+          lfs: true
+
+      - name: Setup submodules (sparse mounts)
+        run: |
+          chmod +x setup.sh
+          ./setup.sh
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.1
+          use-dotnet: false
+
+      - name: Import / build project
+        run: godot --path . --headless --import --quit
+
+      - name: Run GDScript linter
+        continue-on-error: true
+        run: |
+          godot --path . --headless --script res://addons/gdscript-linter/analyzer/analyze-cli.gd -- --github
