@@ -1,0 +1,126 @@
+## Wires Core QuestSessionController / QuestKillTracker to UI quest template.
+extends SceneBase
+class_name QuestPresenter
+
+const QUEST_TEMPLATE := preload("res://ui/features/quests/quest_template.tscn")
+
+@export var quest_cards_group: ResourceGroup
+
+var activity_manager: ActivityManager
+var player_level_manager: PlayerSkillLevelManager
+var quest_milestones: QuestMilestones
+var monster_milestones: MonsterMilestones
+
+var card_mediator: CardMediator
+var session: QuestSessionController
+var skill_level_controller: SkillLevelController
+var kill_tracker: QuestKillTracker
+var inventory_communicator: InventoryCommunicator
+
+var _ui: Control
+var _cards: Array = []
+
+
+func _ready() -> void:
+	scene_type = SceneType.QUESTS
+	activity_type = ActivityManager.ActivityType.QUEST
+	_ui = QUEST_TEMPLATE.instantiate()
+	add_child(_ui)
+	_build_core()
+	_load_cards()
+
+
+func _build_core() -> void:
+	inventory_communicator = InventoryCommunicator.new()
+	inventory_communicator.name = "InventoryCommunicator"
+	inventory_communicator.target = "PlayerInventory"
+	add_child(inventory_communicator)
+
+	card_mediator = CardMediator.new()
+	card_mediator.name = "CardMediator"
+	card_mediator.inventory_communicator = inventory_communicator
+	add_child(card_mediator)
+
+	skill_level_controller = SkillLevelController.new()
+	add_child(skill_level_controller)
+
+	kill_tracker = QuestKillTracker.new()
+	kill_tracker.name = "QuestKillTracker"
+	add_child(kill_tracker)
+
+	session = QuestSessionController.new()
+	session.name = "QuestSessionController"
+	add_child(session)
+	session.setup(card_mediator, skill_level_controller, kill_tracker)
+	session.destroy_request.connect(_on_session_destroy)
+	if session.has_signal("kill_display_needed"):
+		session.kill_display_needed.connect(_on_kill_display_needed)
+
+	if not card_mediator.card_started.is_connected(_on_started):
+		card_mediator.card_started.connect(_on_started)
+	if not card_mediator.card_stopped.is_connected(_on_stopped):
+		card_mediator.card_stopped.connect(_on_stopped)
+
+
+func _load_cards() -> void:
+	var group := quest_cards_group
+	if group == null:
+		group = load("res://assetlib/gameplay/groups/quest_group.tres") as ResourceGroup
+	if group == null:
+		return
+	var resources: Array = []
+	group.load_all_into(resources)
+	var grid := _ui.find_child("GridContainer", true, false) as GridContainer
+	if grid == null:
+		# Quest template may use a different content host — fall back to first GridContainer/VBox.
+		grid = _ui.find_child("QuestCards", true, false) as GridContainer
+	var host: Control = grid if grid else (_ui.find_child("SkillMainContent", true, false) as Control)
+	if host == null:
+		host = _ui
+	for card_data in resources:
+		if not (card_data is BaseCardData):
+			continue
+		var adapter := CardAdapter.new()
+		adapter.name = "Quest_%s" % card_data.card_id
+		add_child(adapter)
+		adapter.setup(card_data, host if host is GridContainer else host)
+		_cards.append(adapter)
+	session.wire_cards(_cards)
+
+
+func initialize_dependencies(dependencies: Dictionary) -> void:
+	activity_manager = dependencies.get("activity_manager")
+	player_level_manager = dependencies.get("player_level_manager")
+	quest_milestones = dependencies.get("quest_milestones")
+	monster_milestones = dependencies.get("monster_milestones")
+	session.initialize_dependencies(dependencies)
+
+
+func autostart(content_id: String) -> void:
+	is_node_processing = true
+	session.autostart(content_id)
+
+
+func _on_started(_card_data: BaseCardData, _stop: Callable) -> void:
+	is_node_processing = true
+
+
+func _on_stopped() -> void:
+	is_node_processing = false
+	emit_signal("destroy_request", self)
+
+
+func _on_session_destroy(_controller) -> void:
+	is_node_processing = false
+	emit_signal("destroy_request", self)
+
+
+func _on_kill_display_needed(card_data: BaseCardData, tracker: QuestKillTracker) -> void:
+	# UI quest cards may expose progress labels; push Dictionary progress when available.
+	for card in _cards:
+		if card.get_card_data() == card_data and card.ui_view:
+			var label: Label = card.ui_view.find_child("ProgressLabel", true, false) as Label
+			if label and tracker and tracker.has_method("get_progress_text"):
+				label.text = tracker.get_progress_text()
+			elif label:
+				label.text = "Kill quest active"

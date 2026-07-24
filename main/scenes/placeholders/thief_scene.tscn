@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://main/presenters/gathering_skill_presenter.gd" id="1_script"]
+[ext_resource type="Resource" path="res://assetlib/gameplay/groups/thief_group.tres" id="2_group"]
+
+[node name="ThiefScene" type="Node"]
+script = ExtResource("1_script")
+scene_type = 1
+skill_id = "thief"
+cards_group = ExtResource("2_group")

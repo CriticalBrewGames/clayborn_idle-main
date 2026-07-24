@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://main/presenters/quest_presenter.gd" id="1_script"]
+[ext_resource type="Resource" path="res://assetlib/gameplay/groups/quest_group.tres" id="2_group"]
+
+[node name="QuestScene" type="Node"]
+script = ExtResource("1_script")
+scene_type = 2
+quest_cards_group = ExtResource("2_group")

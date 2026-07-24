@@ -17,7 +17,23 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="ClaybornIdleMain"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.png"
+run/main_scene="res://main/main.tscn"
+
+[autoload]
+
+UiRules="*res://ui/singleton/ui_rules.gd"
+ThemeUpdater="*res://ui/singleton/theme_updater.gd"
+UiEnums="*res://main/globals/ui_enums.gd"
+UiControllerService="*res://main/globals/ui_controller.gd"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gdscript-linter/plugin.cfg", "res://addons/wyvernbox/editor/plugin.cfg")
+enabled=PackedStringArray("res://addons/gdscript-linter/plugin.cfg", "res://addons/godot_resource_groups/plugin.cfg", "res://addons/wyvernbox/editor/plugin.cfg")
+
+[global_group]
+
+scalable_text=""
+
+[godot_resource_groups]
+
+auto_rebuild=true
