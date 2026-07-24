@@ -44,3 +44,7 @@ func set_bank_items(inventory_content: Array):
 
 func set_mob_drops_items(inventory_content: Array):
 	_mob_drop_content = inventory_content
+
+
+func set_mob_drop_items(inventory_content: Array):
+	set_mob_drops_items(inventory_content)

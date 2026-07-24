@@ -98,6 +98,8 @@ func load_data(json: String):
 	if save_dict.has('player_gears'):
 		inventory.set_player_gears(save_dict['player_gears'])
 	dynamic_inventory_storage.set_bank_items(save_dict['bank'])
+	if save_dict.has('drop_inv'):
+		dynamic_inventory_storage.set_mob_drop_items(save_dict['drop_inv'])
 	
 	if save_dict['completed_quests'].size() > 0:
 		var result_array: Array[String]

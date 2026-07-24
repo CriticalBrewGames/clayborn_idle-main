@@ -4,6 +4,8 @@ class_name EffectManager
 
 signal effect_applied(active_effect: ActiveEffect)
 signal effect_expired(active_effect: ActiveEffect)
+signal effect_added
+signal effect_removed
 
 const EFFECT_GROUP = preload("res://assetlib/gameplay/groups/effect_group.tres")
 

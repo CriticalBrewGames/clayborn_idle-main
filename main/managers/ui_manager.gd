@@ -8,6 +8,8 @@ signal new_scene_added
 signal scene_deleted
 signal scene_cached
 
+## Optional Control where active scenes are parented (main ContentHost).
+@export var content_host: Node
 
 var cached_nodes: Array[SceneBase] = []
 var active_node: SceneBase
@@ -28,7 +30,8 @@ func validate_scenes(scene_to_add: PackedScene) -> SceneBase:
 	_queue_free_scenes()
 	
 	active_node = scene_to_add.instantiate()
-	add_child(active_node)
+	var parent_node: Node = content_host if content_host else self
+	parent_node.add_child(active_node)
 	emit_signal("new_scene_added")
 	return active_node
 

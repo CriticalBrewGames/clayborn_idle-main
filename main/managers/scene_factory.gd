@@ -22,6 +22,7 @@ const SCENE_MAPPING: Dictionary = {
 	"combat": "res://main/scenes/placeholders/combat_scene.tscn",
 	"quest": "res://main/scenes/placeholders/quest_scene.tscn",
 	"bank": "res://main/scenes/placeholders/bank_scene.tscn",
+	"shop": "res://main/scenes/shop_scene.tscn",
 }
 
 @export var ui_manager: UiManager

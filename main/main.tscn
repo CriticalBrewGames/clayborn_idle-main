@@ -15,7 +15,7 @@
 [ext_resource type="Script" path="res://main/managers/effect_queue.gd" id="13_eq"]
 [ext_resource type="Script" path="res://main/managers/effect_manager.gd" id="14_em"]
 [ext_resource type="Script" path="res://main/managers/activity_manager.gd" id="15_act"]
-[ext_resource type="Script" path="res://main/stubs/main_inventories.gd" id="16_inv"]
+[ext_resource type="Script" path="res://main/inventories/main_inventories.gd" id="16_inv"]
 [ext_resource type="Script" path="res://assetlib/gameplay/schemas/entity_stats.gd" id="17_estat"]
 [ext_resource type="Resource" path="res://assetlib/gameplay/groups/quest_group.tres" id="18_qgroup"]
 [ext_resource type="Resource" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
@@ -73,8 +73,9 @@ scene_factory = NodePath("../SceneFactory")
 dynamic_inventory_storage = NodePath("../DynamicInventoryStorage")
 inventory = NodePath("../Inventory")
 
-[node name="UiManager" type="Node" parent="."]
+[node name="UiManager" type="Node" parent="." node_paths=PackedStringArray("content_host")]
 script = ExtResource("3_ui")
+content_host = NodePath("../UI/HBox/VBox/ContentHost")
 
 [node name="DynamicInventoryStorage" type="Node" parent="."]
 script = ExtResource("4_dyn")
@@ -134,8 +135,12 @@ main_inventories = NodePath("../Inventory")
 [node name="ActivityManager" type="Node" parent="."]
 script = ExtResource("15_act")
 
-[node name="Inventory" type="Node" parent="."]
+[node name="Inventory" type="Node" parent="." node_paths=PackedStringArray("player_stat_manager", "player_resource_manager", "effect_manager")]
 script = ExtResource("16_inv")
+inventory_host_path = NodePath("../UI/HBox/VBox/BottomRow/InventoryHost")
+player_stat_manager = NodePath("../PlayerStatsManager")
+player_resource_manager = NodePath("../PlayerResourceManager")
+effect_manager = NodePath("../EffectManager")
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 1
@@ -169,7 +174,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="BottomRow" type="HBoxContainer" parent="UI/HBox/VBox"]
-custom_minimum_size = Vector2(0, 160)
+custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_horizontal = 3
 
