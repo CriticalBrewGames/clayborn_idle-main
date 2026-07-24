@@ -1,25 +1,41 @@
 ﻿# Clayborn Idle (Main)
 
-Shipping Godot **4.7** project. Child packages are git submodules with sparse checkout so Main only receives publishable folders (no nested `project.godot`, tests, or mocks).
+Shipping Godot **4.7** project. Child packages are git submodules with sparse checkout (publishable folders only — no nested `project.godot` / tests / mocks).
 
 | Mount | Sparse paths | `res://` |
 |-------|--------------|----------|
-| `core/` | `features/` | `res://core/features/...` |
-| `ui/` | `features/`, `singleton/`, `assets/` | `res://ui/features/...` |
-| `assetlib/` | `art/`, `gameplay/` | `res://assetlib/art/...` |
+| `core/` | `features/` (+ setup scripts) | `res://core/features/...` |
+| `ui/` | `features/`, `singleton/`, `assets/` (+ setup) | `res://ui/...` |
+| `assetlib/` | `art/`, `gameplay/` (+ setup) | `res://assetlib/...` |
 
-## Clone
+**In Main, Core and AssetLib share one Godot project**, so AssetLib schemas can resolve Core types without extra links (multi-module: AssetLib → Core editor dependency is satisfied here).
+
+## Setup (required after clone)
 
 ```powershell
 git clone --recurse-submodules https://github.com/CriticalBrewGames/clayborn_idle-main.git
 cd clayborn_idle-main
-git submodule foreach git sparse-checkout init --cone
-cd core; git sparse-checkout set features; cd ..
-cd ui; git sparse-checkout set features singleton assets; cd ..
-cd assetlib; git sparse-checkout set art gameplay; cd ..
+.\setup.bat
 ```
 
-Open root `project.godot` (ClaybornIdleMain) in Godot 4.7.
+Pull latest submodule tips and re-run setups:
+
+```powershell
+.\setup.ps1 -PullLatest
+```
+
+Then open root **`project.godot`** (ClaybornIdleMain).
+
+`setup.bat` will:
+
+1. `git submodule update --init`
+2. Sparse-checkout each child
+3. Run each child's `setup.ps1` (Main mode: verify layout; no `dev/` junctions)
+
+## Standalone child authoring
+
+Clone Core / UI / AssetLib repos separately and run **their** `setup.bat` to rebuild `dev/` junctions.  
+For AssetLib alone, also clone Core as a sibling (or pass `-CorePath`) so `res://core/features` exists in the AssetLib editor.
 
 ## Child repos
 
@@ -27,4 +43,4 @@ Open root `project.godot` (ClaybornIdleMain) in Godot 4.7.
 - https://github.com/CriticalBrewGames/clayborn_idle-ui
 - https://github.com/CriticalBrewGames/clayborn_idle-assetlib
 
-When a child repo updates, bump the submodule pointer in Main and commit.
+When a child updates, bump the submodule pointer in Main and commit (or use `.\setup.ps1 -PullLatest` then commit the new SHAs).
