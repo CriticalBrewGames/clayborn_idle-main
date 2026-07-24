@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://main/scenes/placeholders/hosted_scene_base.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://ui/features/skills/skill_template.tscn" id="2_ui"]
+
+[node name="FishingScene" type="Node"]
+script = ExtResource("1_script")
+scene_type = 1
+hosted_scene = ExtResource("2_ui")
