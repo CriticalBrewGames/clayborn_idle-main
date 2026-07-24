@@ -32,18 +32,16 @@ func _ready() -> void:
 func _ensure_mob_drop_inventory() -> void:
 	# Prefer an InventoryView already in the combat UI named MobDrop.
 	_mob_drop_view = _ui.find_child("MobDrop", true, false) as InventoryView
-	if _mob_drop_view == null:
-		var host := _ui.find_child("MobDropHost", true, false) as Control
-		_mob_drop_view = InventoryView.new()
-		_mob_drop_view.name = "MobDrop"
-		var grid := GridInventory.new()
-		grid.width = 6
-		grid.height = 4
-		_mob_drop_view.inventory = grid
-		if host:
-			host.add_child(_mob_drop_view)
-		else:
-			add_child(_mob_drop_view)
+	if _mob_drop_view != null:
+		return
+	_mob_drop_view = WyvernboxInventoryMounter.mount_named_grid(
+		_ui,
+		"MobDropHost",
+		"MobDrop",
+		6,
+		4,
+		self
+	)
 
 
 func _try_build_handler() -> void:

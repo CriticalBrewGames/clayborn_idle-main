@@ -62,16 +62,9 @@ func _mount_slot(panel: Control, slot_id: String, view_name: String) -> Inventor
 	var host: Control = null
 	if panel.has_method("get_slot_host"):
 		host = panel.get_slot_host(slot_id)
-	var view := InventoryView.new()
-	view.name = view_name
-	var grid := GridInventory.new()
-	grid.width = 1
-	grid.height = 1
-	view.inventory = grid
-	view.item_scene = load("res://addons/wyvernbox_prefabs/item_stack_view.tscn")
+	var view := WyvernboxInventoryMounter.create_slot_view(view_name)
 	if host:
-		host.add_child(view)
-		view.set_anchors_preset(Control.PRESET_FULL_RECT)
+		WyvernboxInventoryMounter.mount_into_host(host, view)
 	else:
 		panel.add_child(view)
 	return view
