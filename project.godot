@@ -17,3 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="ClaybornIdleMain"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.png"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdscript-linter/plugin.cfg", "res://addons/wyvernbox/editor/plugin.cfg")
