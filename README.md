@@ -2,11 +2,11 @@
 
 Shipping Godot **4.7** project. Child packages are git submodules with sparse checkout (publishable folders only — no nested `project.godot` / tests / mocks).
 
-| Mount | Sparse paths | `res://` |
-|-------|--------------|----------|
-| `core/` | `features/` (+ setup scripts) | `res://core/features/...` |
-| `ui/` | `features/`, `singleton/`, `assets/` (+ setup) | `res://ui/...` |
-| `assetlib/` | `art/`, `gameplay/` (+ setup) | `res://assetlib/...` |
+| Mount | Sparse paths (directories only) | `res://` |
+|-------|--------------------------------|----------|
+| `core/` | `features/` | `res://core/features/...` |
+| `ui/` | `features/`, `singleton/`, `assets/` | `res://ui/...` |
+| `assetlib/` | `art/`, `gameplay/` | `res://assetlib/...` |
 
 **In Main, Core and AssetLib share one Godot project**, so AssetLib schemas can resolve Core types without extra links (multi-module: AssetLib → Core editor dependency is satisfied here).
 
@@ -18,7 +18,7 @@ cd clayborn_idle-main
 .\setup.bat
 ```
 
-Pull latest submodule tips and re-run setups:
+Pull latest submodule tips:
 
 ```powershell
 .\setup.ps1 -PullLatest
@@ -29,8 +29,8 @@ Then open root **`project.godot`** (ClaybornIdleMain).
 `setup.bat` will:
 
 1. `git submodule update --init`
-2. Sparse-checkout each child
-3. Run each child's `setup.ps1` (Main mode: verify layout; no `dev/` junctions)
+2. Sparse-checkout each child (cone mode — folders only)
+3. Verify mounts exist under `core/`, `ui/`, `assetlib/`
 
 ## Standalone child authoring
 

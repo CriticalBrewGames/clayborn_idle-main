@@ -1,15 +1,15 @@
 # Clayborn Idle Main - ultimate local setup
 # 1) Init/update git submodules (optionally --remote for latest tips)
-# 2) Sparse-checkout publishable folders (+ setup scripts)
-# 3) Run each submodule's setup.ps1 (verifies layout / Main-mode no-ops for junctions)
+# 2) Sparse-checkout publishable folders only (cone mode = directories)
+# 3) Verify Main mounts (res://core, res://ui, res://assetlib)
 #
 # Usage:
-#   .\setup.ps1              # init + sparse + child setups
+#   .\setup.ps1              # init + sparse + verify
 #   .\setup.ps1 -PullLatest  # also submodule update --remote
 #
-# Requires Git. Junctions for standalone child repos are created when you clone
-# those repos fully and run their setup.bat - Main itself does not need junctions
-# because sparse mounts already yield res://core, res://ui, res://assetlib.
+# Child setup.bat scripts are for standalone clones of Core/UI/AssetLib.
+# Main does not need them: sparse mounts already yield the correct res:// paths,
+# and Core + AssetLib share this one Godot project (typed schemas resolve).
 
 param(
     [switch]$PullLatest
@@ -25,35 +25,34 @@ function Assert-Git {
     }
 }
 
-function Ensure-Sparse([string]$RelPath, [string[]]$Paths) {
+function Ensure-Sparse([string]$RelPath, [string[]]$Dirs) {
     $abs = Join-Path $Root $RelPath
-    if (-not (Test-Path (Join-Path $abs ".git")) -and -not (Test-Path (Join-Path $Root ".git\modules\$RelPath"))) {
-        Write-Warning "Submodule missing: $RelPath - run from a cloned Main with submodules."
+    $gitFile = Join-Path $abs ".git"
+    $modDir = Join-Path $Root ".git\modules\$RelPath"
+    if (-not (Test-Path $gitFile) -and -not (Test-Path $modDir)) {
+        Write-Warning "Submodule missing: $RelPath - clone Main with --recurse-submodules."
         return
     }
     Push-Location $abs
     try {
-        git sparse-checkout init --cone 2>$null
-        # Always include setup scripts so Main can invoke them
-        $setArgs = $Paths + @("setup.ps1", "setup.bat")
-        git sparse-checkout set @setArgs
-        Write-Host "Sparse $RelPath => $($setArgs -join ', ')"
+        git sparse-checkout init --cone 2>$null | Out-Null
+        # Cone mode only accepts directories (not setup.ps1 files)
+        git sparse-checkout set @Dirs
+        if ($LASTEXITCODE -ne 0) {
+            Write-Error "sparse-checkout failed for $RelPath"
+        }
+        Write-Host "Sparse $RelPath => $($Dirs -join ', ')"
     } finally {
         Pop-Location
     }
 }
 
-function Invoke-ChildSetup([string]$RelPath) {
-    $script = Join-Path $Root "$RelPath\setup.ps1"
-    if (-not (Test-Path $script)) {
-        Write-Warning "No setup.ps1 in $RelPath (sparse may have omitted it - re-run this script)."
-        return
+function Assert-Dir([string]$Rel) {
+    $p = Join-Path $Root $Rel
+    if (-not (Test-Path $p)) {
+        Write-Error "Missing mount after sparse-checkout: $Rel"
     }
-    Write-Host "--- $RelPath setup ---"
-    & powershell -NoProfile -ExecutionPolicy Bypass -File $script
-    if ($LASTEXITCODE -ne 0) {
-        Write-Error "Child setup failed: $RelPath"
-    }
+    Write-Host "  OK $Rel"
 }
 
 Assert-Git
@@ -75,19 +74,18 @@ Ensure-Sparse "core" @("features")
 Ensure-Sparse "ui" @("features", "singleton", "assets")
 Ensure-Sparse "assetlib" @("art", "gameplay")
 
-Write-Host "=== Child setups ==="
-Invoke-ChildSetup "core"
-Invoke-ChildSetup "ui"
-Invoke-ChildSetup "assetlib"
+Write-Host "=== Verify Main mounts ==="
+Assert-Dir "core\features"
+Assert-Dir "ui\features"
+Assert-Dir "ui\singleton"
+Assert-Dir "ui\assets"
+Assert-Dir "assetlib\art"
+Assert-Dir "assetlib\gameplay"
 
-# Main already composes Core + AssetLib in one project:
-#   res://core/features/...
-#   res://assetlib/art|gameplay/...
 Write-Host ""
 Write-Host "Main setup OK."
 Write-Host "  Open: $Root\project.godot  (ClaybornIdleMain)"
-Write-Host "  Core + UI + AssetLib are in the same Godot project (AssetLib can see Core types)."
+Write-Host "  res://core/features  +  res://assetlib/...  share this project (AssetLib can see Core types)."
 Write-Host ""
-Write-Host "Standalone authoring (optional):"
-Write-Host "  Clone child repos fully, then run their setup.bat to recreate dev/ junctions."
-Write-Host "  AssetLib standalone also links sibling Core for editor types."
+Write-Host "Standalone authoring: clone Core/UI/AssetLib fully and run their setup.bat"
+Write-Host "  (recreates dev/ junctions; AssetLib also links sibling Core)."
