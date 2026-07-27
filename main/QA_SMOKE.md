@@ -18,7 +18,7 @@ UI panels (SideBar, InventoryPanel, Activities, PopupUi) are **instanced directl
 
 1. Boot `main/main.tscn` — side bar / inventory / activity / popup present
 2. Click Mining payload → gathering presenter opens in Content; activity HUD progress advances while crafting
-3. Click a combat skill → EnemyList shows monsters; Fight starts combat
+3. Click a combat skill → EnemyList shows monsters; Fight starts combat (HP bars / attack timers tick; Escape ends)
 4. Shop → Buy category stock exchanges gold for items; Sell still uses income/outcome grids
 5. Bestiary → entries from MonsterMilestones with live kill counts
 6. Bank / quest / save-load as before
