@@ -6,21 +6,30 @@ UI side-bar buttons emit small string payloads (`payload_pressed`). Main's `Side
 
 | Payload | Action |
 |---------|--------|
-| mining / smithing / fishing / cooking / thief / thaumaturgy | SceneFactory skill scene |
-| attack / strength / defence / vitality / dexterity | combat scene |
-| quest / shop / bank | utility scenes |
+| mining / smithing / fishing / cooking / thief | SceneFactory gathering/skill scene |
+| attack / strength / defence / vitality / dexterity | combat scene (enemy list populated from MonsterMilestones) |
+| quest / shop / bank / bestiary | utility scenes |
 | save / load / options | PopupIo |
-| achievements / bestiary / alchemy / woodcutting / wishlist | stubs (warn only) |
+| achievements / wishlist / alchemy / woodcutting / crafting / aviation / thaumaturgy | stubs (warn only) |
 
 UI panels (SideBar, InventoryPanel, Activities, PopupUi) are **instanced directly** in `main.tscn` — no runtime Host mounting.
 
 ## Smoke path
 
 1. Boot `main/main.tscn` — side bar / inventory / activity / popup present
-2. Click Mining payload → gathering presenter opens in Content
-3. Smith / equip / fight / bank / quest / save-load as before
+2. Click Mining payload → gathering presenter opens in Content; activity HUD progress advances while crafting
+3. Click a combat skill → EnemyList shows monsters; Fight starts combat
+4. Shop → Buy category stock exchanges gold for items; Sell still uses income/outcome grids
+5. Bestiary → entries from MonsterMilestones with live kill counts
+6. Bank / quest / save-load as before
+
+## Known stubs / previews
+
+- **Thaumaturgy**: no skill-bar button; payload stubbed (empty placeholder scene remains in SceneFactory)
+- **Alchemy / woodcutting / achievements / wishlist / crafting / aviation**: warn-only stubs
+- **Aviation UI**: present under `ui/features/aviation/` for preview only — no Main route
 
 ## Prerequisites
 
-- Submodule tips on `cursor/restore-archive-features-2e72`
+- Initialize submodules (`./setup.sh`) so `core/`, `ui/`, `assetlib/` mounts resolve
 - Do not run `./setup.sh` after bumping feature-branch gitlinks (it re-checks out recorded SHAs)

@@ -56,9 +56,9 @@ func handle_payload(payload: String) -> void:
 			popup_io.open_mode(str(POPUP_PAYLOADS[payload]))
 		return
 
-	# Archive stubs — acknowledge without crashing.
-	if payload in ["achievements", "bestiary", "wishlist", "alchemy", "woodcutting"]:
-		push_warning("SideBarNav: payload '%s' has no scene yet (archive stub)" % payload)
+	# Known stubs — acknowledge without crashing.
+	if payload in ["achievements", "wishlist", "alchemy", "woodcutting", "crafting", "aviation", "thaumaturgy"]:
+		push_warning("SideBarNav: payload '%s' has no playable scene yet (stub)" % payload)
 		return
 
 	var route := str(COMBAT_ALIASES.get(payload, payload))

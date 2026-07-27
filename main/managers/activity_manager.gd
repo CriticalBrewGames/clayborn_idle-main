@@ -42,10 +42,16 @@ func _get_conflicting_activities(new_activity: ActivityType) -> Array[IActivityS
 	var new_conflicts = _activity_conflicts.get(new_activity, [])
 	
 	for act in _active_activitys:
-		if new_conflicts.has(act):
+		if new_conflicts.has(act.get_type()):
 			conflicts.append(act)
 	
 	return conflicts
+
+
+func notify_activity_updated(activity_strategy: IActivityStrategy) -> void:
+	if activity_strategy == null:
+		return
+	emit_signal("activity_updated", activity_strategy)
 
 
 func end_activity(actvity_type: ActivityType, reason: EndReason = EndReason.COMPLETED):
