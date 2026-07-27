@@ -113,21 +113,59 @@ func autostart(monster_id: String) -> void:
 
 
 func _populate_enemy_list() -> void:
-	if monster_milestones == null:
+	if monster_milestones == null or _ui == null:
 		return
 	var list := _ui.find_child("EnemyList", true, false)
-	if list and list.has_method("initialize_dependencies"):
-		list.initialize_dependencies({
-			"monster_milestones": monster_milestones,
-			"quest_milestones": quest_milestones,
-			"player_level_manager": player_level_manager,
-		})
-	# Fallback: wire clickable entries if list exposes selection signal
-	if list and list.has_signal("enemy_selected") and not list.enemy_selected.is_connected(_on_enemy_selected):
+	if list == null:
+		return
+
+	if list.has_method("populate"):
+		var entries: Array = []
+		for monster in monster_milestones.get_all_monster():
+			if monster == null or not monster.load_as_content:
+				continue
+			var data = monster.monster_data
+			if data == null:
+				continue
+			entries.append({
+				"id": str(data.monster_id),
+				"name": str(data.monster_name),
+				"level": int(monster.level),
+				"sprite": data.sprite if "sprite" in data else null,
+				"locked": _is_monster_locked(monster),
+			})
+		entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return int(a.get("level", 0)) < int(b.get("level", 0))
+		)
+		list.populate(entries)
+
+	if list.has_signal("enemy_selected") and not list.enemy_selected.is_connected(_on_enemy_selected):
 		list.enemy_selected.connect(_on_enemy_selected)
 
 
-func _on_enemy_selected(monster_entry: MonsterEntry) -> void:
+func _is_monster_locked(monster: MonsterEntry) -> bool:
+	## Unlock evaluation stays in Main; UI only receives a locked flag.
+	if monster == null or monster.unlock_requirements == null:
+		return false
+	var reqs: CardUnlockRequirements = monster.unlock_requirements
+	if player_level_manager:
+		for skill_req in reqs.skill_lvls:
+			if player_level_manager.get_skill_level(skill_req.skill_id) < skill_req.skill_lvl:
+				return true
+	if quest_milestones:
+		var completed: Array = quest_milestones.get_completed_quests()
+		for quest_id in reqs.quests_id:
+			if quest_id not in completed:
+				return true
+	return false
+
+
+func _on_enemy_selected(monster_id: String) -> void:
+	if monster_milestones == null:
+		return
+	var monster_entry := monster_milestones.get_monster_by_id(monster_id)
+	if monster_entry == null:
+		return
 	_current_monster = monster_entry
 	if combat_handler:
 		combat_handler.set_monster_data(monster_entry)

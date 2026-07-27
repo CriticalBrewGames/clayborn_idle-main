@@ -1,7 +1,7 @@
 extends Node
 class_name SceneBase
 
-enum SceneType { COMBAT, CRAFTING, QUESTS, SHOP, BANK, OTHER }
+enum SceneType { COMBAT, CRAFTING, QUESTS, SHOP, BANK, BESTIARY, OTHER }
 
 signal destroy_request(scene_to_destroy: SceneBase)
 

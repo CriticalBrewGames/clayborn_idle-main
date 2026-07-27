@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://main/widgets/item_miniature/item_miniature_container.gd" id="1_container"]
+
+[node name="ItemMiniatureContainer" type="HBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_constants/separation = 4
+alignment = 1
+script = ExtResource("1_container")

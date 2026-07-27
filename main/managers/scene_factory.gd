@@ -10,7 +10,8 @@ const REQUIRED_DEPENDENCIES: Dictionary = {
 								"resource_manager", "activity_manager", "player_level_manager",
 								"quest_milestones", "monster_milestones", "dynamic_inventory_storage",
 								"effect_queue", "effect_manager"],
-	SceneBase.SceneType.BANK: ["dynamic_inventory_storage"]
+	SceneBase.SceneType.BANK: ["dynamic_inventory_storage"],
+	SceneBase.SceneType.BESTIARY: ["monster_milestones"],
 }
 
 const SCENE_MAPPING: Dictionary = {
@@ -30,6 +31,7 @@ const SCENE_MAPPING: Dictionary = {
 	"bank": "res://main/scenes/placeholders/bank_scene.tscn",
 	"shop": "res://main/scenes/shop_scene.tscn",
 	"sell": "res://main/scenes/shop_scene.tscn",
+	"bestiary": "res://main/scenes/placeholders/bestiary_scene.tscn",
 }
 
 @export var ui_manager: UiManager
