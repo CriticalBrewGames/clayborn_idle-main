@@ -69,8 +69,19 @@ func _on_activity_started(activity: IActivityStrategy) -> void:
 		ActivityManager.ActivityType.COMBAT:
 			var rm = data.get("resource_manager")
 			_bind_combat_hp(rm, type_name)
+			if activity.has_signal("resource_manager_changed") and not activity.resource_manager_changed.is_connected(_on_combat_resource_manager_changed):
+				activity.resource_manager_changed.connect(_on_combat_resource_manager_changed)
 		_:
 			pass
+
+
+func _on_combat_resource_manager_changed(new_rm: Object) -> void:
+	if _bound_hp_manager and _bound_hp_manager.has_signal("hp_changed") and _bound_hp_manager.hp_changed.is_connected(_on_combat_hp):
+		_bound_hp_manager.hp_changed.disconnect(_on_combat_hp)
+	_bound_hp_manager = null
+	if _bound_strategy == null:
+		return
+	_bind_combat_hp(new_rm, _type_name(_bound_strategy))
 
 
 func _on_activity_ended(activity: IActivityStrategy, _reason) -> void:
@@ -138,6 +149,8 @@ func _unbind_current() -> void:
 			_bound_strategy.card_restarted.disconnect(_on_craft_restarted)
 		if _bound_strategy.has_signal("time_updated") and _bound_strategy.time_updated.is_connected(_on_craft_time_updated):
 			_bound_strategy.time_updated.disconnect(_on_craft_time_updated)
+		if _bound_strategy.has_signal("resource_manager_changed") and _bound_strategy.resource_manager_changed.is_connected(_on_combat_resource_manager_changed):
+			_bound_strategy.resource_manager_changed.disconnect(_on_combat_resource_manager_changed)
 	if _bound_hp_manager and _bound_hp_manager.has_signal("hp_changed") and _bound_hp_manager.hp_changed.is_connected(_on_combat_hp):
 		_bound_hp_manager.hp_changed.disconnect(_on_combat_hp)
 	_bound_hp_manager = null
