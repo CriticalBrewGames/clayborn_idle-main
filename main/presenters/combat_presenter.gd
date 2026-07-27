@@ -41,6 +41,7 @@ func _ready() -> void:
 	_build_hud_binding()
 	_build_runtime()
 	_wire_escape_button()
+	_wire_drop_button()
 
 
 func _ensure_mob_drop_inventory() -> void:
@@ -56,7 +57,9 @@ func _ensure_mob_drop_inventory() -> void:
 	_mob_drop_view.inventory = grid
 	if host:
 		host.add_child(_mob_drop_view)
-		_mob_drop_view.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_mob_drop_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_mob_drop_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_mob_drop_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	else:
 		add_child(_mob_drop_view)
 
@@ -74,6 +77,12 @@ func _build_hud_binding() -> void:
 		_layout.player_hp_bar = player_container.find_child("PlayerHp", true, false) as ProgressBar
 		_layout.player_sprite = player_container.find_child("Sprite", true, false) as TextureRect
 		_layout.player_panel = player_container.find_child("CharacterCard", true, false) as Control
+	var style_widget := player_container.find_child("CombatStyleWidget", true, false) as Control if player_container else null
+	var offensive_grid: Node = null
+	var defensive_grid: Node = null
+	if style_widget:
+		offensive_grid = style_widget.find_child("Offensive", true, false)
+		defensive_grid = style_widget.find_child("Defensive", true, false)
 	if enemy_container:
 		_layout.enemy_container = enemy_container
 		_layout.enemy_hp_bar = enemy_container.find_child("PlayerHp", true, false) as ProgressBar
@@ -101,6 +110,8 @@ func _build_hud_binding() -> void:
 	_hud.name = "CombatHudView"
 	_hud.bind_layout(_layout)
 	_combat_ui.add_child(_hud)
+	if _hud.has_method("bind_style_grids"):
+		_hud.bind_style_grids(offensive_grid, defensive_grid)
 
 	if _hud.has_signal("offensive_style_selected") and not _hud.offensive_style_selected.is_connected(_on_offensive_style):
 		_hud.offensive_style_selected.connect(_on_offensive_style)
@@ -146,6 +157,12 @@ func _wire_escape_button() -> void:
 		escape.pressed.connect(_on_escape_pressed)
 
 
+func _wire_drop_button() -> void:
+	var drop := _ui.find_child("DropButton", true, false) as BaseButton
+	if drop and not drop.pressed.is_connected(_on_drop_pressed):
+		drop.pressed.connect(_on_drop_pressed)
+
+
 func initialize_dependencies(dependencies: Dictionary) -> void:
 	player_stat_manager = dependencies.get("player_stat_manager")
 	player_resource_manager = dependencies.get("resource_manager")
@@ -175,6 +192,8 @@ func initialize_dependencies(dependencies: Dictionary) -> void:
 		combat_handler.set_player_data(stats)
 		if player_entity:
 			player_entity.set_combat_style(stats.damage_style, stats.defence_style)
+		if _hud and _hud.has_method("select_styles"):
+			_hud.select_styles(int(stats.damage_style), int(stats.defence_style))
 		if not player_stat_manager.stats_updated.is_connected(_on_player_stats):
 			player_stat_manager.stats_updated.connect(_on_player_stats)
 		_sync_player_hud(stats, true)
@@ -409,3 +428,10 @@ func _on_defensive_style(style: int) -> void:
 func _on_escape_pressed() -> void:
 	if combat_handler:
 		combat_handler.stop_combat()
+
+
+func _on_drop_pressed() -> void:
+	var host := _ui.find_child("MobDropHost", true, false) as Control
+	if host == null:
+		return
+	host.visible = not host.visible

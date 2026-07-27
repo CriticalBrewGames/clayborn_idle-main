@@ -19,9 +19,10 @@ UI panels (SideBar, InventoryPanel, Activities, PopupUi) are **instanced directl
 1. Boot `main/main.tscn` — side bar / inventory / activity / popup present
 2. Click Mining payload → gathering presenter opens in Content; activity HUD progress advances while crafting
 3. Click a combat skill → EnemyList shows monsters; Fight starts combat (HP bars / attack timers tick; Escape ends)
-4. Shop → Buy category stock exchanges gold for items; Sell still uses income/outcome grids
-5. Bestiary → entries from MonsterMilestones with live kill counts
-6. Bank / quest / save-load as before
+4. Combat style buttons (Attack/Strength/Defence/Agility) change stance; Drop button toggles MobDropHost loot panel
+5. Shop → Buy category stock exchanges gold for items; Sell still uses income/outcome grids
+6. Bestiary → entries from MonsterMilestones with live kill counts (`forrest_bug`, `cave_rat`, …)
+7. Bank / quest / save-load as before
 
 ## Known stubs / previews
 
@@ -32,4 +33,5 @@ UI panels (SideBar, InventoryPanel, Activities, PopupUi) are **instanced directl
 ## Prerequisites
 
 - Initialize submodules (`./setup.sh`) so `core/`, `ui/`, `assetlib/` mounts resolve
+- Run `git lfs pull` in AssetLib (at least `art/monsters/**`) so combat sprites are real binaries
 - Do not run `./setup.sh` after bumping feature-branch gitlinks (it re-checks out recorded SHAs)
