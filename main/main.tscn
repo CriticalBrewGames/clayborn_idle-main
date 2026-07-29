@@ -1,33 +1,32 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene format=3 uid="uid://62aduauqcufn"]
 
-[ext_resource type="Script" path="res://main/main.gd" id="1_main"]
-[ext_resource type="Script" path="res://main/managers/io_generator.gd" id="2_io"]
-[ext_resource type="Script" path="res://main/managers/ui_manager.gd" id="3_ui"]
-[ext_resource type="Script" path="res://main/managers/dynamic_inventory_storage.gd" id="4_dyn"]
-[ext_resource type="Script" path="res://main/managers/scene_factory.gd" id="5_factory"]
-[ext_resource type="Script" path="res://main/managers/monster_milestones.gd" id="6_monster"]
-[ext_resource type="Script" path="res://core/features/crafting/controllers/skill_trees.gd" id="7_trees"]
-[ext_resource type="Script" path="res://core/features/quests/controllers/quest_milestones.gd" id="8_quest"]
-[ext_resource type="Script" path="res://core/features/skills/controllers/player_skill_level_manager.gd" id="9_skills"]
-[ext_resource type="Script" path="res://main/managers/player_stats_manager.gd" id="10_stats"]
-[ext_resource type="Script" path="res://main/managers/player_resource_manager.gd" id="11_res"]
-[ext_resource type="Script" path="res://main/managers/entity_wrapper.gd" id="12_wrap"]
-[ext_resource type="Script" path="res://main/managers/effect_queue.gd" id="13_eq"]
-[ext_resource type="Script" path="res://main/managers/effect_manager.gd" id="14_em"]
-[ext_resource type="Script" path="res://main/managers/activity_manager.gd" id="15_act"]
-[ext_resource type="Script" path="res://main/inventories/main_inventories.gd" id="16_inv"]
-[ext_resource type="Script" path="res://assetlib/gameplay/schemas/entity_stats.gd" id="17_estat"]
-[ext_resource type="Resource" path="res://assetlib/gameplay/groups/quest_group.tres" id="18_qgroup"]
-[ext_resource type="Resource" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
-[ext_resource type="PackedScene" path="res://ui/features/side_bar/side_bar.tscn" id="20_sidebar"]
-[ext_resource type="PackedScene" path="res://ui/features/activity/activities.tscn" id="21_activity"]
-[ext_resource type="PackedScene" path="res://ui/features/inventory/player_inventory_panel.tscn" id="22_invpanel"]
-[ext_resource type="PackedScene" path="res://ui/features/popup/popup_ui.tscn" id="23_popup"]
-[ext_resource type="Script" path="res://main/presenters/side_bar_nav.gd" id="24_nav"]
-[ext_resource type="Script" path="res://main/presenters/side_bar_skills.gd" id="25_skills"]
-[ext_resource type="Script" path="res://main/presenters/activity_hud.gd" id="26_acthud"]
-[ext_resource type="Script" path="res://main/presenters/popup_io.gd" id="27_popupio"]
-[ext_resource type="Script" path="res://main/presenters/inventory_wiring.gd" id="28_invwire"]
+[ext_resource type="Script" uid="uid://cdhxldosuf473" path="res://main/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://cpad644sgv4ui" path="res://main/managers/io_generator.gd" id="2_io"]
+[ext_resource type="Script" uid="uid://m3c6walj1wla" path="res://main/managers/ui_manager.gd" id="3_ui"]
+[ext_resource type="Script" uid="uid://5xdoqrmqc4ag" path="res://main/managers/dynamic_inventory_storage.gd" id="4_dyn"]
+[ext_resource type="Script" uid="uid://15hqnyvka0i3" path="res://main/managers/scene_factory.gd" id="5_factory"]
+[ext_resource type="Script" uid="uid://bmh60usienvvl" path="res://main/managers/monster_milestones.gd" id="6_monster"]
+[ext_resource type="Script" uid="uid://cqbdte1isbna8" path="res://core/features/crafting/controllers/skill_trees.gd" id="7_trees"]
+[ext_resource type="Script" uid="uid://rrkpnildlrx8" path="res://core/features/quests/controllers/quest_milestones.gd" id="8_quest"]
+[ext_resource type="Script" uid="uid://c5eo5m6oau1uh" path="res://core/features/skills/controllers/player_skill_level_manager.gd" id="9_skills"]
+[ext_resource type="Script" uid="uid://8c6kc5al6cvv" path="res://main/managers/player_stats_manager.gd" id="10_stats"]
+[ext_resource type="Script" uid="uid://c1oqvwg804m13" path="res://main/managers/player_resource_manager.gd" id="11_res"]
+[ext_resource type="Script" uid="uid://dvmla6xlb8phc" path="res://main/managers/entity_wrapper.gd" id="12_wrap"]
+[ext_resource type="Script" uid="uid://cmw6vgnmh5ivv" path="res://main/managers/effect_queue.gd" id="13_eq"]
+[ext_resource type="Script" uid="uid://cay6jlk078eol" path="res://main/managers/effect_manager.gd" id="14_em"]
+[ext_resource type="Script" uid="uid://cdkuo04kylduw" path="res://main/managers/activity_manager.gd" id="15_act"]
+[ext_resource type="Script" uid="uid://cdc1s6p3eqd0o" path="res://main/inventories/main_inventories.gd" id="16_inv"]
+[ext_resource type="Script" uid="uid://75puvfoe0ud" path="res://assetlib/gameplay/schemas/entity_stats.gd" id="17_estat"]
+[ext_resource type="Resource" uid="uid://cjbfdub8fu3tx" path="res://assetlib/gameplay/groups/quest_group.tres" id="18_qgroup"]
+[ext_resource type="Resource" uid="uid://d2ynkerx4df5i" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
+[ext_resource type="PackedScene" uid="uid://d0koh2gqejhhh" path="res://ui/features/side_bar/side_bar.tscn" id="20_sidebar"]
+[ext_resource type="PackedScene" uid="uid://w6yn774oymie" path="res://ui/features/popup/popup_ui.tscn" id="23_popup"]
+[ext_resource type="Script" uid="uid://dpoidpdrdundh" path="res://main/presenters/side_bar_nav.gd" id="24_nav"]
+[ext_resource type="Script" uid="uid://bx41c3xtknws7" path="res://main/presenters/side_bar_skills.gd" id="25_skills"]
+[ext_resource type="Script" uid="uid://ctoaaapex08sx" path="res://main/presenters/activity_hud.gd" id="26_acthud"]
+[ext_resource type="PackedScene" uid="uid://dju1mgch30u17" path="res://ui/features/left_side_bar/left_side_bar.tscn" id="26_d8vpj"]
+[ext_resource type="Script" uid="uid://bko2q41lh0cjc" path="res://main/presenters/popup_io.gd" id="27_popupio"]
+[ext_resource type="Script" uid="uid://gmpmu80mbxw4" path="res://main/presenters/inventory_wiring.gd" id="28_invwire"]
 
 [sub_resource type="Resource" id="Resource_base_stats"]
 script = ExtResource("17_estat")
@@ -58,11 +57,9 @@ utility = {
 "mana_regen": 1,
 "parry_chance": 0.0
 }
-is_melee = false
 damage_style = 1
-defence_style = 0
 
-[node name="Main" type="Control"]
+[node name="Main" type="Control" unique_id=2115138106]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,7 +68,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 
-[node name="IOGenerator" type="Node" parent="." node_paths=PackedStringArray("monster_milestons", "quest_milestones", "player_skill_manager", "player_resourse_manager", "activity_manager", "scene_factory", "dynamic_inventory_storage", "inventory")]
+[node name="IOGenerator" type="Node" parent="." unique_id=1757938487 node_paths=PackedStringArray("monster_milestons", "quest_milestones", "player_skill_manager", "player_resourse_manager", "activity_manager", "scene_factory", "dynamic_inventory_storage", "inventory")]
 script = ExtResource("2_io")
 monster_milestons = NodePath("../MonsterMilestones")
 quest_milestones = NodePath("../QuestMilestones")
@@ -82,14 +79,14 @@ scene_factory = NodePath("../SceneFactory")
 dynamic_inventory_storage = NodePath("../DynamicInventoryStorage")
 inventory = NodePath("../Inventory")
 
-[node name="UiManager" type="Node" parent="." node_paths=PackedStringArray("content_host")]
+[node name="UiManager" type="Node" parent="." unique_id=1246645937 node_paths=PackedStringArray("content_host")]
 script = ExtResource("3_ui")
-content_host = NodePath("../UI/HBox/VBox/Content")
+content_host = NodePath("../UI/HBox/Content")
 
-[node name="DynamicInventoryStorage" type="Node" parent="."]
+[node name="DynamicInventoryStorage" type="Node" parent="." unique_id=13542999]
 script = ExtResource("4_dyn")
 
-[node name="SceneFactory" type="Node" parent="." node_paths=PackedStringArray("ui_manager", "player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
+[node name="SceneFactory" type="Node" parent="." unique_id=92074044 node_paths=PackedStringArray("ui_manager", "player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
 script = ExtResource("5_factory")
 ui_manager = NodePath("../UiManager")
 player_level_manager = NodePath("../PlayerSkillLevelManager")
@@ -103,79 +100,79 @@ effect_queue = NodePath("../EffectQueue")
 effect_manager = NodePath("../EffectManager")
 skill_trees = NodePath("../SkillTrees")
 
-[node name="MonsterMilestones" type="Node" parent="."]
+[node name="MonsterMilestones" type="Node" parent="." unique_id=83930578]
 script = ExtResource("6_monster")
 
-[node name="SkillTrees" type="Node" parent="."]
+[node name="SkillTrees" type="Node" parent="." unique_id=531674971]
 script = ExtResource("7_trees")
 
-[node name="QuestMilestones" type="Node" parent="."]
+[node name="QuestMilestones" type="Node" parent="." unique_id=1693626161]
 script = ExtResource("8_quest")
 quest_resource_group = ExtResource("18_qgroup")
 
-[node name="PlayerSkillLevelManager" type="Node" parent="."]
+[node name="PlayerSkillLevelManager" type="Node" parent="." unique_id=2115065764]
 script = ExtResource("9_skills")
 skills = ExtResource("19_sgroup")
 
-[node name="PlayerStatsManager" type="Node" parent="."]
+[node name="PlayerStatsManager" type="Node" parent="." unique_id=1968299407]
 script = ExtResource("10_stats")
 _base_stats = SubResource("Resource_base_stats")
 
-[node name="PlayerResourceManager" type="Node" parent="." node_paths=PackedStringArray("player_stats_manager")]
+[node name="PlayerResourceManager" type="Node" parent="." unique_id=1881071620 node_paths=PackedStringArray("player_stats_manager")]
 script = ExtResource("11_res")
 player_stats_manager = NodePath("../PlayerStatsManager")
 
-[node name="EntityWrapper" type="Node" parent="." node_paths=PackedStringArray("skill_level_manager", "stat_manager", "resource_manager")]
+[node name="EntityWrapper" type="Node" parent="." unique_id=837232492 node_paths=PackedStringArray("skill_level_manager", "stat_manager", "resource_manager")]
 script = ExtResource("12_wrap")
 skill_level_manager = NodePath("../PlayerSkillLevelManager")
 stat_manager = NodePath("../PlayerStatsManager")
 resource_manager = NodePath("../PlayerResourceManager")
 
-[node name="EffectQueue" type="Node" parent="." node_paths=PackedStringArray("main_inventories", "effect_source")]
+[node name="EffectQueue" type="Node" parent="." unique_id=342214671 node_paths=PackedStringArray("main_inventories", "effect_source")]
 script = ExtResource("13_eq")
 main_inventories = NodePath("../Inventory")
 effect_source = NodePath("../EntityWrapper")
 
-[node name="EffectManager" type="Node" parent="." node_paths=PackedStringArray("entity_wrapper", "main_inventories")]
+[node name="EffectManager" type="Node" parent="." unique_id=257537617 node_paths=PackedStringArray("entity_wrapper", "main_inventories")]
 script = ExtResource("14_em")
 entity_wrapper = NodePath("../EntityWrapper")
 main_inventories = NodePath("../Inventory")
 
-[node name="ActivityManager" type="Node" parent="."]
+[node name="ActivityManager" type="Node" parent="." unique_id=404640941]
 script = ExtResource("15_act")
 
-[node name="Inventory" type="Node" parent="." node_paths=PackedStringArray("panel", "player_stat_manager", "player_resource_manager", "effect_manager")]
+[node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("panel", "player_stat_manager", "player_resource_manager", "effect_manager")]
 script = ExtResource("16_inv")
-panel = NodePath("../UI/HBox/VBox/BottomRow/InventoryPanel")
+panel = NodePath("")
 player_stat_manager = NodePath("../PlayerStatsManager")
 player_resource_manager = NodePath("../PlayerResourceManager")
 effect_manager = NodePath("../EffectManager")
 
-[node name="Presenters" type="Node" parent="."]
+[node name="Presenters" type="Node" parent="." unique_id=2018624532]
 
-[node name="SideBarNav" type="Node" parent="Presenters" node_paths=PackedStringArray("side_bar", "scene_factory", "popup_io")]
+[node name="SideBarNav" type="Node" parent="Presenters" unique_id=1409260906 node_paths=PackedStringArray("side_bar", "scene_factory", "popup_io")]
 script = ExtResource("24_nav")
 side_bar = NodePath("../../UI/HBox/SideBar")
 scene_factory = NodePath("../../SceneFactory")
 popup_io = NodePath("../PopupIo")
 
-[node name="SideBarSkills" type="Node" parent="Presenters" node_paths=PackedStringArray("side_bar", "player_skill_manager")]
+[node name="SideBarSkills" type="Node" parent="Presenters" unique_id=1644145649 node_paths=PackedStringArray("side_bar", "player_skill_manager")]
 script = ExtResource("25_skills")
 side_bar = NodePath("../../UI/HBox/SideBar")
 player_skill_manager = NodePath("../../PlayerSkillLevelManager")
 
-[node name="ActivityHud" type="Node" parent="Presenters" node_paths=PackedStringArray("activity_manager", "activity_tracker")]
+[node name="ActivityHud" type="Node" parent="Presenters" unique_id=947522630 node_paths=PackedStringArray("activity_manager", "activity_tracker")]
 script = ExtResource("26_acthud")
 activity_manager = NodePath("../../ActivityManager")
-activity_tracker = NodePath("../../UI/HBox/VBox/BottomRow/Activities")
+activity_tracker = NodePath("")
 
-[node name="PopupIo" type="Node" parent="Presenters" node_paths=PackedStringArray("popup_ui", "io_generator", "font_scale_target")]
+[node name="PopupIo" type="Node" parent="Presenters" unique_id=1744172478 node_paths=PackedStringArray("popup_ui", "io_generator", "font_scale_target")]
 script = ExtResource("27_popupio")
 popup_ui = NodePath("../../PopupLayer/PopupUi")
 io_generator = NodePath("../../IOGenerator")
 font_scale_target = NodePath("../..")
 
-[node name="InventoryWiring" type="Node" parent="Presenters" node_paths=PackedStringArray("inventory", "player_stats_manager", "player_resource_manager", "effect_manager", "player_skill_manager")]
+[node name="InventoryWiring" type="Node" parent="Presenters" unique_id=567063727 node_paths=PackedStringArray("inventory", "player_stats_manager", "player_resource_manager", "effect_manager", "player_skill_manager")]
 script = ExtResource("28_invwire")
 inventory = NodePath("../../Inventory")
 player_stats_manager = NodePath("../../PlayerStatsManager")
@@ -183,7 +180,7 @@ player_resource_manager = NodePath("../../PlayerResourceManager")
 effect_manager = NodePath("../../EffectManager")
 player_skill_manager = NodePath("../../PlayerSkillLevelManager")
 
-[node name="UI" type="Control" parent="."]
+[node name="UI" type="Control" parent="." unique_id=816004884]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -191,7 +188,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBox" type="HBoxContainer" parent="UI"]
+[node name="HBox" type="HBoxContainer" parent="UI" unique_id=303341761]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -199,43 +196,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SideBar" parent="UI/HBox" instance=ExtResource("20_sidebar")]
+[node name="SideBar" parent="UI/HBox" unique_id=1231372591 instance=ExtResource("20_sidebar")]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBox" type="VBoxContainer" parent="UI/HBox"]
+[node name="Content" type="Control" parent="UI/HBox" unique_id=2068994799]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Content" type="Control" parent="UI/HBox/VBox"]
+[node name="Side" parent="UI/HBox" unique_id=1096975682 instance=ExtResource("26_d8vpj")]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
 
-[node name="BottomRow" type="HBoxContainer" parent="UI/HBox/VBox"]
-custom_minimum_size = Vector2(0, 200)
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="InventoryPanel" parent="UI/HBox/VBox/BottomRow" instance=ExtResource("22_invpanel")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Activities" parent="UI/HBox/VBox/BottomRow" instance=ExtResource("21_activity")]
-custom_minimum_size = Vector2(280, 0)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="PopupLayer" type="CanvasLayer" parent="."]
+[node name="PopupLayer" type="CanvasLayer" parent="." unique_id=602217553]
 layer = 10
 
-[node name="PopupUi" parent="PopupLayer" instance=ExtResource("23_popup")]
+[node name="PopupUi" parent="PopupLayer" unique_id=348929846 instance=ExtResource("23_popup")]
 visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
