@@ -95,8 +95,8 @@ func _load_cards() -> void:
 
 
 func _sort_cards(a, b) -> bool:
-	var ai := a.index_in_page if a is CraftingCardData else 0
-	var bi := b.index_in_page if b is CraftingCardData else 0
+	var ai: int = a.index_in_page if a is CraftingCardData else 0
+	var bi: int = b.index_in_page if b is CraftingCardData else 0
 	if ai == bi:
 		return str(a.card_id) < str(b.card_id)
 	return ai < bi
