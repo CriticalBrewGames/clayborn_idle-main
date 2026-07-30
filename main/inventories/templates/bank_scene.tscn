@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c3okm3t8my1oi"]
+
+[ext_resource type="PackedScene" uid="uid://dk2b3ordhblc2" path="res://addons/wyvernbox_prefabs/inventories/grid_inventory.tscn" id="3_aorrj"]
+[ext_resource type="Script" uid="uid://x44616hdokxc" path="res://addons/wyvernbox/inventories/grid_inventory.gd" id="4_fx5f8"]
+
+[sub_resource type="Resource" id="Resource_rskp0"]
+script = ExtResource("4_fx5f8")
+height = 120
+width = 22
+metadata/_custom_type_script = "uid://x44616hdokxc"
+
+[node name="BankScene" type="Node" unique_id=1256341261]
+
+[node name="IncomeInventory" parent="." unique_id=618771437 instance=ExtResource("3_aorrj")]
+custom_minimum_size = Vector2(704, 3840)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -352.0
+offset_right = 352.0
+offset_bottom = 3840.0
+grow_horizontal = 2
+inventory = SubResource("Resource_rskp0")
+cell_size = Vector2(32, 32)
+autosave_intensity = 0
+
+[connection signal="item_stack_added" from="IncomeInventory" to="." method="_on_income_inventory_item_stack_added"]
+[connection signal="item_stack_changed" from="IncomeInventory" to="." method="_on_income_inventory_item_stack_changed"]
+[connection signal="item_stack_removed" from="IncomeInventory" to="." method="_on_income_inventory_item_stack_removed"]

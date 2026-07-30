@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://mbvhv58q0yp6"]
+
+[ext_resource type="Script" uid="uid://blqwbahybhjct" path="res://scenes/bank/bank_scene.gd" id="1_627uw"]
+[ext_resource type="Script" uid="uid://crk45dpa8wwmi" path="res://ui_components/popup/popup.gd" id="2_627uw"]
+[ext_resource type="StyleBox" uid="uid://d0ovkjdjkcflw" path="res://assets/theme/panels/deep_panel.tres" id="3_627uw"]
+[ext_resource type="PackedScene" uid="uid://dk2b3ordhblc2" path="res://addons/wyvernbox_prefabs/inventories/grid_inventory.tscn" id="3_aorrj"]
+[ext_resource type="StyleBox" uid="uid://c706p4s0k40ju" path="res://assets/ui/ui_componenets/base_panel.tres" id="3_fx5f8"]
+[ext_resource type="Script" uid="uid://x44616hdokxc" path="res://addons/wyvernbox/inventories/grid_inventory.gd" id="4_fx5f8"]
+[ext_resource type="StyleBox" uid="uid://u8krheyde3nn" path="res://assets/ui/large_panel_rim.tres" id="5_ng5ux"]
+[ext_resource type="Texture2D" uid="uid://k6fkfdqyfnwg" path="res://assets/ui/button/bg/clay.webp" id="6_ch0s8"]
+
+[sub_resource type="Resource" id="Resource_rskp0"]
+script = ExtResource("4_fx5f8")
+height = 30
+miniature_mode = false
+width = 14
+metadata/_custom_type_script = "uid://x44616hdokxc"
+
+[node name="BankScene" type="Node"]
+script = ExtResource("1_627uw")
+scene_type = 4
+metadata/_custom_type_script = "uid://bvghidea4oj72"
+
+[node name="Popup" type="Control" parent="."]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -294.0
+offset_top = -405.5
+offset_right = 294.0
+offset_bottom = 405.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_627uw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Popup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Content" type="Panel" parent="Popup/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+theme_override_styles/panel = ExtResource("3_fx5f8")
+
+[node name="Content2" type="Panel" parent="Popup/VBoxContainer/Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("5_ng5ux")
+
+[node name="TextureRect" type="TextureRect" parent="Popup/VBoxContainer/Content"]
+modulate = Color(0.0823529, 0.207843, 0.34902, 0.329412)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -813.587
+offset_right = 2350.59
+offset_bottom = 915.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_ch0s8")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Popup/VBoxContainer/Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = -36.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("3_627uw")
+
+[node name="IncomeInventory" parent="Popup/VBoxContainer/Content/ScrollContainer" instance=ExtResource("3_aorrj")]
+custom_minimum_size = Vector2(448, 960)
+layout_mode = 2
+inventory = SubResource("Resource_rskp0")
+cell_size = Vector2(32, 32)
+autosave_intensity = 0
+
+[connection signal="item_stack_added" from="Popup/VBoxContainer/Content/ScrollContainer/IncomeInventory" to="." method="_on_income_inventory_item_stack_added"]
+[connection signal="item_stack_changed" from="Popup/VBoxContainer/Content/ScrollContainer/IncomeInventory" to="." method="_on_income_inventory_item_stack_changed"]
+[connection signal="item_stack_removed" from="Popup/VBoxContainer/Content/ScrollContainer/IncomeInventory" to="." method="_on_income_inventory_item_stack_removed"]
