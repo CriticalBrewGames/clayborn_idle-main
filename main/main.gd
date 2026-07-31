@@ -32,7 +32,6 @@ func _ready() -> void:
 
 	ui_manager.content_host = content
 
-	popup_io.setup(popup_ui, io_generator, self)
 	side_bar_nav.setup(side_bar, scene_factory, popup_io)
 	side_bar_skills.setup(side_bar, player_skill_manager)
 	activity_hud.setup(activity_manager, activity_tracker)
