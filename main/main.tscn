@@ -140,17 +140,20 @@ main_inventories = NodePath("../Inventory")
 [node name="ActivityManager" type="Node" parent="." unique_id=404640941]
 script = ExtResource("15_act")
 
-[node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("player_stat_manager", "player_resource_manager", "effect_manager")]
+[node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("panel", "popup_io", "player_stat_manager", "player_resource_manager", "effect_manager")]
 script = ExtResource("16_inv")
+panel = NodePath("../UI/HBox/Side")
+popup_io = NodePath("../Presenters/PopupIo")
 player_stat_manager = NodePath("../PlayerStatsManager")
 player_resource_manager = NodePath("../PlayerResourceManager")
 effect_manager = NodePath("../EffectManager")
 
 [node name="Presenters" type="Node" parent="." unique_id=2018624532]
 
-[node name="SideBarNav" type="Node" parent="Presenters" unique_id=1409260906 node_paths=PackedStringArray("side_bar", "scene_factory", "popup_io")]
+[node name="SideBarNav" type="Node" parent="Presenters" unique_id=1409260906 node_paths=PackedStringArray("side_bar", "inventory_hud", "scene_factory", "popup_io")]
 script = ExtResource("24_nav")
 side_bar = NodePath("../../UI/HBox/SideBar")
+inventory_hud = NodePath("../../UI/HBox/Side")
 scene_factory = NodePath("../../SceneFactory")
 popup_io = NodePath("../PopupIo")
 
@@ -163,11 +166,9 @@ player_skill_manager = NodePath("../../PlayerSkillLevelManager")
 script = ExtResource("26_acthud")
 activity_manager = NodePath("../../ActivityManager")
 
-[node name="PopupIo" type="Node" parent="Presenters" unique_id=1744172478 node_paths=PackedStringArray("popup_ui", "io_generator", "font_scale_target", "popup_layer")]
+[node name="PopupIo" type="Node" parent="Presenters" unique_id=1744172478 node_paths=PackedStringArray("io_generator", "popup_layer")]
 script = ExtResource("27_popupio")
-popup_ui = NodePath("")
 io_generator = NodePath("../../IOGenerator")
-font_scale_target = NodePath("../..")
 popup_layer = NodePath("../../PopupLayer")
 
 [node name="InventoryWiring" type="Node" parent="Presenters" unique_id=567063727 node_paths=PackedStringArray("inventory", "player_stats_manager", "player_resource_manager", "effect_manager", "player_skill_manager")]

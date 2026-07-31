@@ -17,9 +17,14 @@ const POPUP_PAYLOADS := {
 	"save": "save",
 	"load": "load",
 	"options": "options",
+	"inventory": "inventory",
+	"gear": "gear",
 }
 
 @export var side_bar: Control
+## Left side column (or the inventory HUD itself); quick buttons emit
+## inventory/gear/stats payloads on small breakpoints.
+@export var inventory_hud: Control
 @export var scene_factory: SceneFactory
 @export var popup_io: PopupIoPresenter
 
@@ -37,6 +42,7 @@ func setup(
 
 func _ready() -> void:
 	_connect_side_bar()
+	_connect_inventory_hud()
 
 
 func _connect_side_bar() -> void:
@@ -45,6 +51,17 @@ func _connect_side_bar() -> void:
 	if side_bar.has_signal("payload_pressed"):
 		if not side_bar.payload_pressed.is_connected(handle_payload):
 			side_bar.payload_pressed.connect(handle_payload)
+
+
+func _connect_inventory_hud() -> void:
+	if inventory_hud == null:
+		return
+	var hud: Control = inventory_hud
+	if hud.has_method("get_inventory_hud"):
+		hud = hud.get_inventory_hud()
+	if hud and hud.has_signal("payload_pressed"):
+		if not hud.payload_pressed.is_connected(handle_payload):
+			hud.payload_pressed.connect(handle_payload)
 
 
 func handle_payload(payload: String) -> void:
@@ -58,7 +75,7 @@ func handle_payload(payload: String) -> void:
 		return
 
 	# Known stubs — acknowledge without crashing.
-	if payload in ["achievements", "wishlist", "alchemy", "woodcutting", "crafting", "aviation", "thaumaturgy"]:
+	if payload in ["achievements", "wishlist", "alchemy", "woodcutting", "crafting", "aviation", "thaumaturgy", "stats"]:
 		push_warning("SideBarNav: payload '%s' has no playable scene yet (stub)" % payload)
 		return
 
