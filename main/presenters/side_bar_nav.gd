@@ -53,7 +53,8 @@ func handle_payload(payload: String) -> void:
 
 	if POPUP_PAYLOADS.has(payload):
 		if popup_io:
-			popup_io.open_mode(str(POPUP_PAYLOADS[payload]))
+			popup_io.match_resource(POPUP_PAYLOADS[payload])
+			#popup_io.open_mode(str(POPUP_PAYLOADS[payload]))
 		return
 
 	# Known stubs — acknowledge without crashing.

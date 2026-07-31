@@ -20,7 +20,6 @@
 [ext_resource type="Resource" uid="uid://cjbfdub8fu3tx" path="res://assetlib/gameplay/groups/quest_group.tres" id="18_qgroup"]
 [ext_resource type="Resource" uid="uid://d2ynkerx4df5i" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
 [ext_resource type="PackedScene" uid="uid://d0koh2gqejhhh" path="res://ui/features/side_bar/side_bar.tscn" id="20_sidebar"]
-[ext_resource type="PackedScene" uid="uid://w6yn774oymie" path="res://ui/features/popup/popup_ui.tscn" id="23_popup"]
 [ext_resource type="Script" uid="uid://dpoidpdrdundh" path="res://main/presenters/side_bar_nav.gd" id="24_nav"]
 [ext_resource type="Script" uid="uid://bx41c3xtknws7" path="res://main/presenters/side_bar_skills.gd" id="25_skills"]
 [ext_resource type="Script" uid="uid://ctoaaapex08sx" path="res://main/presenters/activity_hud.gd" id="26_acthud"]
@@ -141,9 +140,8 @@ main_inventories = NodePath("../Inventory")
 [node name="ActivityManager" type="Node" parent="." unique_id=404640941]
 script = ExtResource("15_act")
 
-[node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("panel", "player_stat_manager", "player_resource_manager", "effect_manager")]
+[node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("player_stat_manager", "player_resource_manager", "effect_manager")]
 script = ExtResource("16_inv")
-panel = NodePath("")
 player_stat_manager = NodePath("../PlayerStatsManager")
 player_resource_manager = NodePath("../PlayerResourceManager")
 effect_manager = NodePath("../EffectManager")
@@ -161,16 +159,16 @@ script = ExtResource("25_skills")
 side_bar = NodePath("../../UI/HBox/SideBar")
 player_skill_manager = NodePath("../../PlayerSkillLevelManager")
 
-[node name="ActivityHud" type="Node" parent="Presenters" unique_id=947522630 node_paths=PackedStringArray("activity_manager", "activity_tracker")]
+[node name="ActivityHud" type="Node" parent="Presenters" unique_id=947522630 node_paths=PackedStringArray("activity_manager")]
 script = ExtResource("26_acthud")
 activity_manager = NodePath("../../ActivityManager")
-activity_tracker = NodePath("")
 
-[node name="PopupIo" type="Node" parent="Presenters" unique_id=1744172478 node_paths=PackedStringArray("popup_ui", "io_generator", "font_scale_target")]
+[node name="PopupIo" type="Node" parent="Presenters" unique_id=1744172478 node_paths=PackedStringArray("popup_ui", "io_generator", "font_scale_target", "popup_layer")]
 script = ExtResource("27_popupio")
-popup_ui = NodePath("../../PopupLayer/PopupUi")
+popup_ui = NodePath("")
 io_generator = NodePath("../../IOGenerator")
 font_scale_target = NodePath("../..")
+popup_layer = NodePath("../../PopupLayer")
 
 [node name="InventoryWiring" type="Node" parent="Presenters" unique_id=567063727 node_paths=PackedStringArray("inventory", "player_stats_manager", "player_resource_manager", "effect_manager", "player_skill_manager")]
 script = ExtResource("28_invwire")
@@ -213,6 +211,3 @@ size_flags_stretch_ratio = 0.4
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=602217553]
 layer = 10
-
-[node name="PopupUi" parent="PopupLayer" unique_id=348929846 instance=ExtResource("23_popup")]
-visible = false
