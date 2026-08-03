@@ -14,10 +14,8 @@ extends Node
 @onready var inventory: MainInventories = $Inventory
 
 @onready var side_bar: Control = $UI/HBox/SideBar
-@onready var content: Control = $UI/HBox/VBox/Content
-@onready var inventory_panel: Control = $UI/HBox/VBox/BottomRow/InventoryPanel
-@onready var activity_tracker: Control = $UI/HBox/VBox/BottomRow/Activities
-@onready var popup_ui: Control = $PopupLayer/PopupUi
+@onready var content: Control = $UI/HBox/Content
+@onready var activity_tracker: Control = $UI/HBox/Side/Activities
 
 @onready var side_bar_nav: SideBarNav = $Presenters/SideBarNav
 @onready var side_bar_skills: SideBarSkillsPresenter = $Presenters/SideBarSkills
@@ -42,9 +40,6 @@ func _ready() -> void:
 		effect_manager,
 		player_skill_manager,
 	)
-
-	if popup_ui:
-		popup_ui.visible = false
 
 
 func set_font_multiplier(new_multiplier: float) -> void:

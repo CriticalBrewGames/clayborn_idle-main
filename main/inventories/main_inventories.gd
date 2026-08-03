@@ -10,8 +10,14 @@ signal apply_effect(effect_id: String)
 const BAG_SCENE := preload("res://addons/wyvernbox_prefabs/inventories/grid_inventory.tscn")
 const EQUIP_SCENE := preload("res://addons/wyvernbox_prefabs/inventories/equipment_inventory.tscn")
 
+const INVENTORY_POPUP := &"inventory_popup"
+const GEAR_POPUP := &"gear_popup"
+
 ## Inventory UI panel already placed in the main scene (not instantiated at runtime).
+## May point at a wrapper exposing get_inventory_hud(); resolved in _bind_panel.
 @export var panel: Control
+## Optional: popup presenter, so bag/gear views can be re-hosted into SM/MD popups.
+@export var popup_io: PopupIoPresenter
 @export var player_stat_manager: PlayerStatsManager:
 	set(value):
 		player_stat_manager = value
@@ -35,13 +41,17 @@ var player_gear: InventoryView
 var _effect_icon_map: Dictionary = {}
 var _pending_bag: Array = []
 var _pending_gear: Array = []
+var _last_stats_data: Dictionary = {}
 
 
 func _ready() -> void:
 	_ensure_views()
-	_bind_panel()
-	_wire_stats_and_hp()
+	# The UI subtree readies after this node; defer so the panel's own
+	# @onready children exist before views are mounted into it.
+	call_deferred("_bind_panel")
+	call_deferred("_wire_stats_and_hp")
 	_connect_effect_manager()
+	_connect_popup_io()
 	call_deferred("_sync_existing_effects")
 	call_deferred("_apply_pending_loads")
 
@@ -76,6 +86,8 @@ func _ensure_views() -> void:
 
 
 func _bind_panel() -> void:
+	if panel and panel.has_method("get_inventory_hud"):
+		panel = panel.get_inventory_hud()
 	if panel == null:
 		push_warning("MainInventories: panel not assigned in main scene")
 		return
@@ -119,6 +131,48 @@ func _connect_effect_manager() -> void:
 		effect_manager.effect_applied.connect(_on_effect_applied)
 	if not effect_manager.effect_expired.is_connected(_on_effect_expired):
 		effect_manager.effect_expired.connect(_on_effect_expired)
+
+
+func _connect_popup_io() -> void:
+	if popup_io == null:
+		return
+	if not popup_io.popup_opened.is_connected(_on_popup_opened):
+		popup_io.popup_opened.connect(_on_popup_opened)
+	if not popup_io.popup_closed.is_connected(_on_popup_closed):
+		popup_io.popup_closed.connect(_on_popup_closed)
+
+
+## SM/MD popups reuse the single live views: reparent into the popup content
+## while it is open, and back into the desktop panel when it closes.
+func _on_popup_opened(popup_name: StringName, content: Control) -> void:
+	if content == null:
+		return
+	match popup_name:
+		INVENTORY_POPUP:
+			if content.has_method("mount_bag_inventory"):
+				content.mount_bag_inventory(player_inventory)
+		GEAR_POPUP:
+			if content.has_method("mount_equipment_inventory"):
+				content.mount_equipment_inventory(player_gear)
+			if content.has_method("set_stats"):
+				content.set_stats(_last_stats_data)
+			if content.has_method("set_hp") and player_resource_manager:
+				content.set_hp(
+					player_resource_manager.current_hp,
+					player_resource_manager.max_hp if "max_hp" in player_resource_manager else -1
+				)
+
+
+func _on_popup_closed(popup_name: StringName) -> void:
+	if panel == null:
+		return
+	match popup_name:
+		INVENTORY_POPUP:
+			if panel.has_method("mount_bag_inventory"):
+				panel.mount_bag_inventory(player_inventory)
+		GEAR_POPUP:
+			if panel.has_method("mount_equipment_inventory"):
+				panel.mount_equipment_inventory(player_gear)
 
 
 func _sync_existing_effects() -> void:
@@ -181,8 +235,6 @@ func set_player_inventory(player_inv: Array) -> void:
 
 
 func _on_stats_updated(stats: EntityStat) -> void:
-	if panel == null or not panel.has_method("set_stats"):
-		return
 	# UI expects nested Dictionary — dump EntityStat fields when available.
 	var data: Dictionary = {}
 	if stats:
@@ -192,7 +244,9 @@ func _on_stats_updated(stats: EntityStat) -> void:
 			"damage": stats.damage.duplicate() if stats.damage else {},
 			"utility": stats.utility.duplicate() if stats.utility else {},
 		}
-	panel.set_stats(data)
+	_last_stats_data = data
+	if panel and panel.has_method("set_stats"):
+		panel.set_stats(data)
 
 
 func _on_hp_changed(current_hp: int, _old_hp: int = 0) -> void:
