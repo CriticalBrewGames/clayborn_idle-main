@@ -20,9 +20,11 @@ UI panels (SideBar, InventoryPanel, Activities, PopupUi) are **instanced directl
 2. Click Mining payload → gathering presenter opens in Content; activity HUD progress advances while crafting
 3. Click a combat skill → EnemyList shows monsters; Fight starts combat (HP bars / attack timers tick; Escape ends)
 4. Combat style buttons (Attack/Strength/Defence/Agility) change stance; Drop button toggles MobDropHost loot panel
-5. Shop → Buy category stock exchanges gold for items; Sell still uses income/outcome grids
-6. Bestiary → entries from MonsterMilestones with live kill counts (`forrest_bug`, `cave_rat`, …)
-7. Bank / quest / save-load as before
+5. Shop → Buy category stock exchanges gold for items; Sell income/outcome grids inject via `InventoryInjector` + WyvenboxTemplate
+6. Bank → `BANK_INVENTORY_GRID` template receives a grid InventoryView through the same injector
+7. Smithing specials → combinator/discovery slots use `InventoryInjector.inject_slot` into UI `get_slot_host` panels
+8. Bestiary → entries from MonsterMilestones with live kill counts (`forrest_bug`, `cave_rat`, …)
+9. Quest / save-load as before
 
 ## Known stubs / previews
 

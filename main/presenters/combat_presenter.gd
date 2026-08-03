@@ -48,19 +48,22 @@ func _ensure_mob_drop_inventory() -> void:
 	_mob_drop_view = _ui.find_child("MobDrop", true, false) as InventoryView
 	if _mob_drop_view != null:
 		return
-	var host := _ui.find_child("MobDropHost", true, false) as Control
-	_mob_drop_view = InventoryView.new()
-	_mob_drop_view.name = "MobDrop"
-	var grid := GridInventory.new()
-	grid.width = 6
-	grid.height = 4
-	_mob_drop_view.inventory = grid
-	if host:
-		host.add_child(_mob_drop_view)
-		_mob_drop_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_mob_drop_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_mob_drop_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
+	var host := InventoryInjector.find_template(_ui, "COMBAT_MOB_DROP")
+	if host == null:
+		host = _ui.find_child("MobDropHost", true, false) as Control
+
+	if host and InventoryInjector.is_injectable_host(host):
+		_mob_drop_view = InventoryInjector.inject_grid(host, 6, 4, "MobDrop")
+	elif host:
+		_mob_drop_view = InventoryInjector.inject_slot(host as Control, "MobDrop", 6, 4)
 	else:
+		_mob_drop_view = InventoryView.new()
+		_mob_drop_view.name = "MobDrop"
+		var grid := GridInventory.new()
+		grid.width = 6
+		grid.height = 4
+		_mob_drop_view.inventory = grid
 		add_child(_mob_drop_view)
 
 

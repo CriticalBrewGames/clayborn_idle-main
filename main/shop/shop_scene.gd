@@ -3,7 +3,6 @@ extends SceneBase
 class_name ShopSceneController
 
 const SHOP_TEMPLATE := preload("res://ui/features/shop/shop_template.tscn")
-const GRID_INV := preload("res://addons/wyvernbox_prefabs/inventories/grid_inventory.tscn")
 const CARD := preload("res://ui/features/shop/widgets/shop_item_card/shop_item_card.tscn")
 const GOLD_ITEM := preload("res://assetlib/gameplay/definitions/items/gold.tres")
 
@@ -131,36 +130,27 @@ func _on_buy_pressed(item: ItemType) -> void:
 
 func _mount_sell_inventories() -> void:
 	var sell_panel: Control = _ui.find_child("SellPanel", true, false) as Control
-	if sell_panel == null:
+	var search_root: Node = sell_panel if sell_panel else _ui
+
+	income_inv = InventoryInjector.inject_by_name(
+		search_root,
+		"SHOP_INCOME_INVENTORY",
+		null,
+		"IncomeInventory",
+	)
+	outcome_inv = InventoryInjector.inject_by_name(
+		search_root,
+		"SHOP_GOLD_INVENTORY",
+		null,
+		"OutcomeInventory",
+	)
+
+	if income_inv == null or outcome_inv == null:
+		push_warning(
+			"ShopScene: WyvenboxTemplate inject incomplete (income=%s outcome=%s)"
+			% [income_inv != null, outcome_inv != null]
+		)
 		return
-	var income_host: Control = sell_panel.find_child("IncomeInventoryHost", true, false) as Control
-	var outcome_host: Control = sell_panel.find_child("OutcomeInventoryHost", true, false) as Control
-
-	income_inv = GRID_INV.instantiate() as InventoryView
-	income_inv.name = "IncomeInventory"
-	if income_inv.inventory == null:
-		var g := GridInventory.new()
-		g.width = 13
-		g.height = 8
-		income_inv.inventory = g
-	if income_host:
-		income_host.add_child(income_inv)
-		income_inv.set_anchors_preset(Control.PRESET_FULL_RECT)
-	else:
-		sell_panel.add_child(income_inv)
-
-	outcome_inv = GRID_INV.instantiate() as InventoryView
-	outcome_inv.name = "OutcomeInventory"
-	if outcome_inv.inventory == null:
-		var g2 := GridInventory.new()
-		g2.width = 4
-		g2.height = 4
-		outcome_inv.inventory = g2
-	if outcome_host:
-		outcome_host.add_child(outcome_inv)
-		outcome_inv.set_anchors_preset(Control.PRESET_FULL_RECT)
-	else:
-		sell_panel.add_child(outcome_inv)
 
 	var calc := SellingCalculation.new()
 	calc.name = "SellingCalculation"
