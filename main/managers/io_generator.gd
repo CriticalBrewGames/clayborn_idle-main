@@ -23,6 +23,7 @@ var save_data: Dictionary = {
 @export var player_resourse_manager: PlayerResourceManager
 @export var activity_manager: ActivityManager
 @export var scene_factory: SceneFactory
+@export var router: Router
 @export var dynamic_inventory_storage: DynamicInventoryStorage
 @export var inventory: MainInventories
 
@@ -114,8 +115,12 @@ func load_data(json: String):
 	
 	# Purge all cached and active scenes before loading new ones to prevent crashes
 	# when cacheable scenes are actively open during load
-	scene_factory.ui_manager.purge()
-	
+	if scene_factory and scene_factory.cache_manager:
+		scene_factory.cache_manager.purge()
+
 	for activity in save_dict['current_actvities'].keys():
 		var content_id: String = save_dict['current_actvities'][activity]
-		scene_factory.open_based_on_string(activity, content_id)
+		if router:
+			router.navigate(StringName(activity), content_id)
+		elif scene_factory:
+			scene_factory.open_based_on_string(activity, content_id)

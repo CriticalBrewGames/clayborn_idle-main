@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Route" format=3]
+
+[ext_resource type="Script" uid="uid://k8v49h2dhkp1c" path="res://main/router/route.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://main/scenes/placeholders/combat_scene.tscn" id="1_scene"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"combat"
+scene = ExtResource("1_scene")
+deps = Array[StringName]([&"player_stat_manager", &"resource_manager", &"activity_manager", &"player_level_manager", &"quest_milestones", &"monster_milestones", &"dynamic_inventory_storage", &"effect_queue", &"effect_manager"])
+aliases = Array[StringName]([&"attack", &"strength", &"defence", &"vitality", &"dexterity"])

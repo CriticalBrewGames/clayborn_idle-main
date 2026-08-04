@@ -4,8 +4,9 @@ extends Node
 @export var font_multiplier: float = 1.0
 
 @onready var io_generator: IOGenerator = $IOGenerator
-@onready var ui_manager: UiManager = $UiManager
+@onready var cache_manager: CacheManager = $CacheManager
 @onready var scene_factory: SceneFactory = $SceneFactory
+@onready var router: Router = $Router
 @onready var player_skill_manager: PlayerSkillLevelManager = $PlayerSkillLevelManager
 @onready var player_stats_manager: PlayerStatsManager = $PlayerStatsManager
 @onready var player_resource_manager: PlayerResourceManager = $PlayerResourceManager
@@ -28,9 +29,12 @@ func _ready() -> void:
 	scale_all_fonts(get_tree().root)
 	get_tree().node_added.connect(_on_node_added)
 
-	ui_manager.content_host = content
+	cache_manager.content_host = content
+	var cached := get_node_or_null("UI/Cached") as Node
+	if cached:
+		cache_manager.cached_host = cached
 
-	side_bar_nav.setup(side_bar, scene_factory, popup_io)
+	side_bar_nav.setup(side_bar, router, popup_io)
 	side_bar_skills.setup(side_bar, player_skill_manager)
 	activity_hud.setup(activity_manager, activity_tracker)
 	inventory_wiring.setup(
