@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cdhxldosuf473" path="res://main/main.gd" id="1_main"]
 [ext_resource type="Script" uid="uid://cpad644sgv4ui" path="res://main/managers/io_generator.gd" id="2_io"]
-[ext_resource type="Script" uid="uid://m3c6walj1wla" path="res://main/managers/ui_manager.gd" id="3_ui"]
+[ext_resource type="Script" uid="uid://91n17tivwix13" path="res://main/managers/cache_manager.gd" id="3_cache"]
 [ext_resource type="Script" uid="uid://5xdoqrmqc4ag" path="res://main/managers/dynamic_inventory_storage.gd" id="4_dyn"]
 [ext_resource type="Script" uid="uid://15hqnyvka0i3" path="res://main/managers/scene_factory.gd" id="5_factory"]
 [ext_resource type="Script" uid="uid://bmh60usienvvl" path="res://main/managers/monster_milestones.gd" id="6_monster"]
@@ -20,6 +20,9 @@
 [ext_resource type="Resource" uid="uid://cjbfdub8fu3tx" path="res://assetlib/gameplay/groups/quest_group.tres" id="18_qgroup"]
 [ext_resource type="Resource" uid="uid://d2ynkerx4df5i" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
 [ext_resource type="PackedScene" uid="uid://d0koh2gqejhhh" path="res://ui/features/side_bar/side_bar.tscn" id="20_sidebar"]
+[ext_resource type="Script" uid="uid://nq64aba4rsv7r" path="res://main/router/router.gd" id="21_router"]
+[ext_resource type="Resource" path="res://main/router/routes.tres" id="22_routes"]
+[ext_resource type="Script" uid="uid://l5dizi2c23iej" path="res://main/router/payload_resolver.gd" id="23_payload"]
 [ext_resource type="Script" uid="uid://dpoidpdrdundh" path="res://main/presenters/side_bar_nav.gd" id="24_nav"]
 [ext_resource type="Script" uid="uid://bx41c3xtknws7" path="res://main/presenters/side_bar_skills.gd" id="25_skills"]
 [ext_resource type="Script" uid="uid://ctoaaapex08sx" path="res://main/presenters/activity_hud.gd" id="26_acthud"]
@@ -67,7 +70,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
 
-[node name="IOGenerator" type="Node" parent="." unique_id=1757938487 node_paths=PackedStringArray("monster_milestons", "quest_milestones", "player_skill_manager", "player_resourse_manager", "activity_manager", "scene_factory", "dynamic_inventory_storage", "inventory")]
+[node name="IOGenerator" type="Node" parent="." unique_id=1757938487 node_paths=PackedStringArray("monster_milestons", "quest_milestones", "player_skill_manager", "player_resourse_manager", "activity_manager", "scene_factory", "router", "dynamic_inventory_storage", "inventory")]
 script = ExtResource("2_io")
 monster_milestons = NodePath("../MonsterMilestones")
 quest_milestones = NodePath("../QuestMilestones")
@@ -75,19 +78,22 @@ player_skill_manager = NodePath("../PlayerSkillLevelManager")
 player_resourse_manager = NodePath("../PlayerResourceManager")
 activity_manager = NodePath("../ActivityManager")
 scene_factory = NodePath("../SceneFactory")
+router = NodePath("../Router")
 dynamic_inventory_storage = NodePath("../DynamicInventoryStorage")
 inventory = NodePath("../Inventory")
 
-[node name="UiManager" type="Node" parent="." unique_id=1246645937 node_paths=PackedStringArray("content_host")]
-script = ExtResource("3_ui")
+[node name="CacheManager" type="Node" parent="." unique_id=1246645937 node_paths=PackedStringArray("content_host", "cached_host")]
+script = ExtResource("3_cache")
 content_host = NodePath("../UI/HBox/Content")
+cached_host = NodePath("../UI/Cached")
 
 [node name="DynamicInventoryStorage" type="Node" parent="." unique_id=13542999]
 script = ExtResource("4_dyn")
 
-[node name="SceneFactory" type="Node" parent="." unique_id=92074044 node_paths=PackedStringArray("ui_manager", "player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
+[node name="SceneFactory" type="Node" parent="." unique_id=92074044 node_paths=PackedStringArray("cache_manager", "router", "player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
 script = ExtResource("5_factory")
-ui_manager = NodePath("../UiManager")
+cache_manager = NodePath("../CacheManager")
+router = NodePath("../Router")
 player_level_manager = NodePath("../PlayerSkillLevelManager")
 player_stat_manager = NodePath("../PlayerStatsManager")
 player_resource_manager = NodePath("../PlayerResourceManager")
@@ -98,6 +104,16 @@ dynamic_inventory_storage = NodePath("../DynamicInventoryStorage")
 effect_queue = NodePath("../EffectQueue")
 effect_manager = NodePath("../EffectManager")
 skill_trees = NodePath("../SkillTrees")
+
+[node name="Router" type="Node" parent="." unique_id=876505522 node_paths=PackedStringArray("scene_factory")]
+script = ExtResource("21_router")
+scene_factory = NodePath("../SceneFactory")
+routes_group = ExtResource("22_routes")
+
+[node name="PayloadResolver" type="Node" parent="." unique_id=654321098 node_paths=PackedStringArray("router", "cache_manager")]
+script = ExtResource("23_payload")
+router = NodePath("../Router")
+cache_manager = NodePath("../CacheManager")
 
 [node name="MonsterMilestones" type="Node" parent="." unique_id=83930578]
 script = ExtResource("6_monster")
@@ -150,11 +166,11 @@ effect_manager = NodePath("../EffectManager")
 
 [node name="Presenters" type="Node" parent="." unique_id=2018624532]
 
-[node name="SideBarNav" type="Node" parent="Presenters" unique_id=1409260906 node_paths=PackedStringArray("side_bar", "inventory_hud", "scene_factory", "popup_io")]
+[node name="SideBarNav" type="Node" parent="Presenters" unique_id=1409260906 node_paths=PackedStringArray("side_bar", "inventory_hud", "router", "popup_io")]
 script = ExtResource("24_nav")
 side_bar = NodePath("../../UI/HBox/SideBar")
 inventory_hud = NodePath("../../UI/HBox/Side")
-scene_factory = NodePath("../../SceneFactory")
+router = NodePath("../../Router")
 popup_io = NodePath("../PopupIo")
 
 [node name="SideBarSkills" type="Node" parent="Presenters" unique_id=1644145649 node_paths=PackedStringArray("side_bar", "player_skill_manager")]
@@ -209,6 +225,16 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
+
+[node name="Cached" type="Control" parent="UI" unique_id=999667530]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=602217553]
 layer = 10
