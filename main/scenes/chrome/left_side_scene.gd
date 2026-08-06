@@ -1,4 +1,5 @@
 ## Main SceneBase for the left column chrome (activity tracker + inventory HUD).
+## Root of left_side_chrome.tscn is a Control (layout); this script extends SceneBase.
 extends SceneBase
 class_name LeftSideScene
 
@@ -7,25 +8,20 @@ var _ui: Control
 var _activity_hud: ActivityHudPresenter
 
 
-func mount_ui(ui: Node) -> void:
-	_ui = ui as Control
+func _ready() -> void:
+	_ui = get_node_or_null("Side") as Control
 	if _ui == null:
-		return
-	add_child(_ui)
-	_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_ui.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_ui.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		for child in get_children():
+			if child is Control:
+				_ui = child as Control
+				break
 	_wire_payloads()
+	super._ready()
+	_wire_activity_hud()
 
 
 func initialize_dependencies(dependencies: Dictionary) -> void:
 	activity_manager = dependencies.get(&"activity_manager") as ActivityManager
-	_wire_activity_hud()
-
-
-func _ready() -> void:
-	super._ready()
-	_wire_payloads()
 	_wire_activity_hud()
 
 

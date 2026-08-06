@@ -10,6 +10,7 @@ enum CachePolicy {
 enum RouteType {
 	SCENE,
 	POPUP,
+	CHROME,
 }
 
 @export var id: StringName
@@ -24,3 +25,7 @@ enum RouteType {
 var is_popup: bool:
 	get:
 		return route_type == RouteType.POPUP
+
+var is_chrome: bool:
+	get:
+		return route_type == RouteType.CHROME

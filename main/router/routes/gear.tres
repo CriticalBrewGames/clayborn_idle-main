@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Route" format=3]
+
+[ext_resource type="Script" path="res://main/router/route.gd" id="1_script"]
+[ext_resource type="Resource" path="res://main/popups/describers/gear.tres" id="2_desc"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"gear"
+popup_describer = ExtResource("2_desc")
+route_type = 1

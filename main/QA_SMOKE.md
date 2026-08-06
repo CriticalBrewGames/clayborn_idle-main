@@ -2,7 +2,7 @@
 
 ## Payload routing
 
-UI side-bar / inventory HUD buttons emit small `StringName` payloads (`payload_pressed`). Main's **GameShell** is the chrome front door:
+UI side-bar / inventory HUD buttons emit small `StringName` payloads (`payload_pressed`). Chrome SceneBases forward them as `new_page_request`; Router is the front door.
 
 | Payload | Action |
 |---------|--------|
@@ -10,21 +10,23 @@ UI side-bar / inventory HUD buttons emit small `StringName` payloads (`payload_p
 | attack / strength / defence / vitality / dexterity | combat route (aliases on `combat.tres`) |
 | quest / shop / bank / bestiary | utility routes |
 | sell | shop route alias |
-| save / inventory / gear | PopupIo via `PopupLinks` allowlist on GameShell |
-| load / options / achievements / wishlist / alchemy / woodcutting / crafting / aviation / thaumaturgy / stats | stubs (warn only) |
+| save / inventory / gear | popup routes (`RouteType.POPUP`) → PopupIo |
+| load / options / achievements / wishlist / alchemy / woodcutting / crafting / aviation / thaumaturgy / stats | unknown / stub (Router warns) |
 | unknown id | Router `UNKNOWN_PAYLOAD` warning |
 
-Route table: `main/router/routes.tres` (ResourceGroup) → `main/router/routes/*.tres` (content only).
+Route table: `main/router/routes.tres` → `main/router/routes/*.tres`.
 
-Chrome routes (not in the navigate table): `main/scenes/chrome/side_bar_route.tres`, `left_side_route.tres` — used by `SceneFactory.create_scene` when GameShell boots.
+Chrome routes (`RouteType.CHROME`, always kept):
+- `side_bar.tres` → `side_bar_chrome.tscn` (UI `side_bar.tscn` + deps)
+- `left_side.tres` → `left_side_chrome.tscn` (UI `left_side_bar.tscn` + deps)
 
-Flow: `GameShell` → `Router.navigate` / `ActionDispatcher.dispatch` → `SceneFactory.create_scene` → `CacheManager` (Content / Cached hosts under GameShell).
+Boot: GameShell registers `SideBarHost` / `SideHost` with Router, then `navigate(&"side_bar")` and `navigate(&"left_side")`. Content pages still use CacheManager Content / Cached hosts under GameShell.
 
-`ServiceRegistry` supplies deps for SceneFactory and ActionDispatcher. Content scenes emit `new_page_request` / `action_request`; Router binds both on create.
+Flow: chrome / content `new_page_request` → `Router.navigate` → `SceneFactory.create_scene` (deps from `ServiceRegistry`) → CacheManager (SCENE) or chrome host (CHROME) or PopupIo (POPUP). `action_request` → `ActionDispatcher`.
 
 ## Smoke path
 
-1. Boot `main/main.tscn` — GameShell boots side bar + left HUD; inventory / activity / popup layer present
+1. Boot `main/main.tscn` — side bar + left HUD appear via chrome routes; inventory / activity / popup layer present
 2. Click Mining payload → gathering presenter opens in Content; activity HUD progress advances while crafting
 3. Navigate away while mining processes → scene stays in `GameShell/Cached` (`KEEP_IF_PROCESSING`); return restores the same instance
 4. Click a combat skill → EnemyList shows monsters; Fight starts combat (HP bars / attack timers tick; Escape ends)

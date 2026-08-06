@@ -1,8 +1,6 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://main/scenes/game_shell.gd" id="1_shell"]
-[ext_resource type="Resource" path="res://main/scenes/chrome/side_bar_route.tres" id="2_sb_route"]
-[ext_resource type="Resource" path="res://main/scenes/chrome/left_side_route.tres" id="3_ls_route"]
 
 [node name="GameShell" type="HBoxContainer"]
 anchors_preset = 15
@@ -11,8 +9,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_shell")
-side_bar_route = ExtResource("2_sb_route")
-left_side_route = ExtResource("3_ls_route")
 
 [node name="SideBarHost" type="Control" parent="."]
 custom_minimum_size = Vector2(120, 0)

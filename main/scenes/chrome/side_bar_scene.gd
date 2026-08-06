@@ -1,5 +1,5 @@
 ## Main SceneBase for the skill / utility side bar chrome.
-## Mounts the UI packed scene and pushes skill state from player_level_manager.
+## Root of side_bar_chrome.tscn is a Control (layout); this script extends SceneBase.
 extends SceneBase
 class_name SideBarScene
 
@@ -7,26 +7,22 @@ var player_level_manager: PlayerSkillLevelManager
 var _ui: Control
 
 
-func mount_ui(ui: Node) -> void:
-	_ui = ui as Control
+func _ready() -> void:
+	_ui = get_node_or_null("SideBar") as Control
 	if _ui == null:
-		return
-	add_child(_ui)
-	_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_ui.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_ui.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if _ui.has_signal("payload_pressed"):
+		for child in get_children():
+			if child is Control:
+				_ui = child as Control
+				break
+	if _ui and _ui.has_signal("payload_pressed"):
 		if not _ui.payload_pressed.is_connected(_on_ui_payload):
 			_ui.payload_pressed.connect(_on_ui_payload)
+	super._ready()
+	_connect_skills()
 
 
 func initialize_dependencies(dependencies: Dictionary) -> void:
 	player_level_manager = dependencies.get(&"player_level_manager") as PlayerSkillLevelManager
-	_connect_skills()
-
-
-func _ready() -> void:
-	super._ready()
 	_connect_skills()
 
 
