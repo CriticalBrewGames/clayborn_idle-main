@@ -16,7 +16,7 @@ const REQUIRED_DEPENDENCIES: Dictionary = {
 
 @export var cache_manager: CacheManager
 @export var router: Router
-
+@export_category("Dependencies")
 @export var player_level_manager: PlayerSkillLevelManager
 @export var player_stat_manager: PlayerStatsManager
 @export var player_resource_manager: IEntityResourceManager

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ResourceGroup" format=3]
+[gd_resource type="Resource" script_class="ResourceGroup" format=3 uid="uid://w7qcdvv67ppt"]
 
 [ext_resource type="Script" uid="uid://cy6re7hve05pd" path="res://addons/godot_resource_groups/resource_group.gd" id="1_rg"]
 
@@ -6,4 +6,4 @@
 script = ExtResource("1_rg")
 base_folder = "res://main/router/routes"
 includes = Array[String](["*.tres"])
-paths = Array[String](["res://main/router/routes/mining.tres", "res://main/router/routes/fishing.tres", "res://main/router/routes/cooking.tres", "res://main/router/routes/thief.tres", "res://main/router/routes/smithing.tres", "res://main/router/routes/combat.tres", "res://main/router/routes/quest.tres", "res://main/router/routes/bank.tres", "res://main/router/routes/shop.tres", "res://main/router/routes/bestiary.tres", "res://main/router/routes/missing_page.tres", "res://main/router/routes/default.tres"])
+paths = Array[String](["res://main/router/routes/bank.tres", "res://main/router/routes/bestiary.tres", "res://main/router/routes/combat.tres", "res://main/router/routes/cooking.tres", "res://main/router/routes/fishing.tres", "res://main/router/routes/mining.tres", "res://main/router/routes/quest.tres", "res://main/router/routes/shop.tres", "res://main/router/routes/smithing.tres", "res://main/router/routes/thief.tres"])

@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Route" format=3]
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://fe6piluln0de"]
 
-[ext_resource type="Script" uid="uid://k8v49h2dhkp1c" path="res://main/router/route.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://main/scenes/placeholders/fishing_scene.tscn" id="1_scene"]
+[ext_resource type="Script" uid="uid://di3e3d7uc5yis" path="res://main/router/route.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")

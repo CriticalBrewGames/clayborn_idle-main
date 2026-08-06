@@ -4,6 +4,7 @@ extends Node
 signal navigated(url: StringName)
 
 @export var scene_factory: SceneFactory
+@export var popup_presenter: PopupPresenter
 @export var routes_group: ResourceGroup
 
 var _by_id: Dictionary = {}  # StringName -> Route
@@ -46,24 +47,21 @@ func navigate(payload: StringName, content_id: String = "") -> void:
 	var route: Route = _by_id.get(payload) as Route
 	if route == null:
 		push_warning("Router: unknown payload '%s'" % payload)
-		route = _by_id.get(&"missing_page") as Route
-		if route == null:
-			push_warning("Router: missing_page fallback not registered")
-			return
-
+	
 	if route.scene == null:
-		var def_route: Route = _by_id.get(&"default") as Route
-		if def_route == null or def_route.scene == null:
-			push_warning("Router: route '%s' has no scene and default fallback missing" % route.id)
-			return
-		# Present the default scene under the requested id for address-style feedback.
-		var wrapper := def_route.duplicate() as Route
-		wrapper.id = route.id
-		route = wrapper
-
+		push_warning("Router: route '%s' has no scene and default fallback missing" % route.id)
+		return
+	
 	if scene_factory == null:
 		push_warning("Router: SceneFactory missing for payload=%s" % payload)
 		return
-
-	scene_factory.open_scene(route, content_id)
+	
 	navigated.emit(route.id)
+
+
+func _navigate_to_scene(route, content_id: String = ""):
+	scene_factory.open_scene(route, content_id)
+
+
+func _navigate_to_popup(route):
+	popup_presenter.match_resource(route)

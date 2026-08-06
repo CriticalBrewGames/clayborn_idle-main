@@ -7,8 +7,15 @@ enum CachePolicy {
 	ALWAYS_KEEP,
 }
 
+enum RouteType {
+	SCENE,
+	POPUP,
+}
+
 @export var id: StringName
 @export var scene: PackedScene
+@export var popup_describer: PopupDescriber
 @export var deps: Array[StringName] = []
 @export var aliases: Array[StringName] = []
+@export var route_type: RouteType
 @export var cache_policy: CachePolicy = CachePolicy.KEEP_IF_PROCESSING
