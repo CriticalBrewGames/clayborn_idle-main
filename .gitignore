@@ -4,6 +4,11 @@
 **/android/
 .nomedia
 
+# Local child repo mounts (setup.sh clones or links siblings here)
+/core/
+/ui/
+/assetlib/
+
 # Exports / secrets
 export.cfg
 export_credentials.cfg

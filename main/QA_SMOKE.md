@@ -40,6 +40,5 @@ UI panels (SideBar, InventoryPanel, Activities, PopupUi) are **instanced directl
 
 ## Prerequisites
 
-- Initialize submodules (`./setup.sh`) so `core/`, `ui/`, `assetlib/` mounts resolve
+- Run `./setup.sh` (or `.\setup.bat`) so `core/`, `ui/`, `assetlib/` are cloned/linked and on latest `main`
 - Run `git lfs pull` in AssetLib (at least `art/monsters/**`) so combat sprites are real binaries
-- Do not run `./setup.sh` after bumping feature-branch gitlinks (it re-checks out recorded SHAs)

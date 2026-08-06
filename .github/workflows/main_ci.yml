@@ -9,13 +9,12 @@ jobs:
     name: Setup, build, lint
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout Main
         uses: actions/checkout@v4
         with:
-          submodules: recursive
           lfs: true
 
-      - name: Setup submodules (sparse mounts)
+      - name: Setup child repos (clone + pull latest)
         run: |
           chmod +x setup.sh
           ./setup.sh
