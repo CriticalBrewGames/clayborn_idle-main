@@ -1,5 +1,4 @@
-## Opens UI popups from payload describers and announces their content nodes.
-class_name PopupPresenter extends Node
+class_name PopupIoPresenter extends Node
 
 
 signal popup_opened(popup_name: StringName, content: Control)

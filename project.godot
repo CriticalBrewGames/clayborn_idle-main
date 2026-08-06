@@ -25,6 +25,7 @@ UiRules="*res://ui/singleton/ui_rules.gd"
 ThemeUpdater="*res://ui/singleton/theme_updater.gd"
 UiEnums="*res://main/globals/ui_enums.gd"
 UiControllerService="*res://main/globals/ui_controller.gd"
+ErrorBus="*uid://2rane8puh6u7"
 
 [editor_plugins]
 

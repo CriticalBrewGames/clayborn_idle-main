@@ -21,9 +21,33 @@
 [ext_resource type="PackedScene" uid="uid://d0koh2gqejhhh" path="res://ui/features/side_bar/side_bar.tscn" id="20_sidebar"]
 [ext_resource type="Script" uid="uid://b5yih4jd27axh" path="res://main/router/router.gd" id="21_router"]
 [ext_resource type="Resource" uid="uid://w7qcdvv67ppt" path="res://main/router/routes.tres" id="22_routes"]
-[ext_resource type="Script" uid="uid://j4v8dblehu38" path="res://main/router/payload_resolver.gd" id="23_payload"]
 [ext_resource type="PackedScene" uid="uid://dju1mgch30u17" path="res://ui/features/left_side_bar/left_side_bar.tscn" id="26_d8vpj"]
 [ext_resource type="Script" uid="uid://bko2q41lh0cjc" path="res://main/presenters/popup_io.gd" id="27_popupio"]
+
+[sub_resource type="GDScript" id="GDScript_re7it"]
+script/source = "class_name PayloadResolver
+extends Node
+
+@export var router: Router
+@export var cache_manager: CacheManager
+
+
+func _ready() -> void:
+	if cache_manager and not cache_manager.new_scene_added.is_connected(_on_new_scene_added):
+		cache_manager.new_scene_added.connect(_on_new_scene_added)
+
+
+func _on_new_scene_added(new_page: SceneBase) -> void:
+	if new_page == null or not is_instance_valid(new_page):
+		return
+	if not new_page.new_page_request.is_connected(_on_page_request):
+		new_page.new_page_request.connect(_on_page_request)
+
+
+func _on_page_request(payload: StringName) -> void:
+	if router:
+		router.navigate(payload)
+"
 
 [sub_resource type="Resource" id="Resource_base_stats"]
 script = ExtResource("17_estat")
@@ -83,7 +107,7 @@ script = ExtResource("21_router")
 routes_group = ExtResource("22_routes")
 
 [node name="PayloadResolver" type="Node" parent="." unique_id=654321098 node_paths=PackedStringArray("router")]
-script = ExtResource("23_payload")
+script = SubResource("GDScript_re7it")
 router = NodePath("../Router")
 
 [node name="MonsterMilestones" type="Node" parent="." unique_id=83930578]
@@ -136,16 +160,16 @@ effect_manager = NodePath("../EffectManager")
 
 [node name="Presenters" type="Node" parent="." unique_id=2018624532]
 
-[node name="Router" type="Node" parent="Presenters" unique_id=1052272953 node_paths=PackedStringArray("scene_factory", "popup_presenter")]
+[node name="Router" type="Node" parent="Presenters" unique_id=1052272953 node_paths=PackedStringArray("scene_factory", "cache_manager", "popup_presenter")]
 script = ExtResource("21_router")
 scene_factory = NodePath("../SceneFactory")
+cache_manager = NodePath("../CacheManager")
 popup_presenter = NodePath("../PopupPresenter")
 routes_group = ExtResource("22_routes")
 metadata/_custom_type_script = "uid://b5yih4jd27axh"
 
-[node name="SceneFactory" type="Node" parent="Presenters" unique_id=1646553285 node_paths=PackedStringArray("router", "player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
+[node name="SceneFactory" type="Node" parent="Presenters" unique_id=1646553285 node_paths=PackedStringArray("player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
 script = ExtResource("5_factory")
-router = NodePath("../../Router")
 player_level_manager = NodePath("../../PlayerSkillLevelManager")
 player_stat_manager = NodePath("../../PlayerStatsManager")
 player_resource_manager = NodePath("../../PlayerResourceManager")
@@ -158,17 +182,11 @@ effect_manager = NodePath("../../EffectManager")
 skill_trees = NodePath("../../SkillTrees")
 metadata/_custom_type_script = "uid://15hqnyvka0i3"
 
-[node name="CacheManager" type="Node" parent="Presenters/SceneFactory" unique_id=1480867509 node_paths=PackedStringArray("content_host", "cached_host")]
+[node name="CacheManager" type="Node" parent="Presenters" unique_id=1480867509 node_paths=PackedStringArray("content_host", "cached_host")]
 script = ExtResource("3_cache")
-content_host = NodePath("../../../UI/HBox/Content")
-cached_host = NodePath("../../../UI/Cached")
+content_host = NodePath("../../UI/HBox/Content")
+cached_host = NodePath("../../UI/HBox/Cached")
 metadata/_custom_type_script = "uid://d4e3id5vevxyy"
-
-[node name="PayloadResolver" type="Node" parent="Presenters" unique_id=1973051787 node_paths=PackedStringArray("router", "cache_manager")]
-script = ExtResource("23_payload")
-router = NodePath("../Router")
-cache_manager = NodePath("../SceneFactory/CacheManager")
-metadata/_custom_type_script = "uid://j4v8dblehu38"
 
 [node name="PopupPresenter" type="Node" parent="Presenters" unique_id=1846738505 node_paths=PackedStringArray("popup_layer")]
 script = ExtResource("27_popupio")
@@ -196,6 +214,11 @@ custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="Cached" type="Control" parent="UI/HBox" unique_id=999667530]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
 [node name="Content" type="Control" parent="UI/HBox" unique_id=2068994799]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -205,16 +228,6 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
-
-[node name="Cached" type="Control" parent="UI" unique_id=999667530]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=602217553]
 layer = 10

@@ -1,5 +1,4 @@
 @icon("res://assetlib/art/editor_icons/ui_manager.svg")
-## Cache / swap host for content SceneBase nodes (replaces UiManager).
 extends BaseManager
 class_name CacheManager
 
@@ -7,45 +6,42 @@ signal new_scene_added(node: SceneBase)
 signal scene_deleted(node: SceneBase)
 signal scene_cached(node: SceneBase)
 
-## Optional Control where active scenes are parented (main Content area).
+const DOMAIN: StringName = &"CacheManager"
+
 @export var content_host: Node
-## Optional hidden host for cached scenes (reparent while inactive).
 @export var cached_host: Node
 
 var cached_nodes: Array[SceneBase] = []
 var active_node: SceneBase
 
 
-## Instantiate or switch to the given packed scene under the content host.
-## Returns the new SceneBase when freshly created; null if already active or restored from cache.
-func validate_scenes(scene_to_add: PackedScene, cache_policy: Route.CachePolicy) -> SceneBase:
-	if scene_to_add == null:
-		return null
-
-	if _is_active_the_same_scene(scene_to_add):
-		return null
-
-	var cached_instance := _find_cached_node(scene_to_add)
+func try_activate_cached(packed_scene: PackedScene) -> bool:
+	if packed_scene == null:
+		return false
+	
+	if _is_active_the_same_scene(packed_scene):
+		return true
+	
+	var cached_instance := _find_cached_node(packed_scene)
 	if cached_instance != null:
 		_switch_to_cached_scene(cached_instance)
-		# Match prior UiManager: no re-DI / autostart on cache restore.
-		return null
+		return true
+	
+	return false
 
+
+## Registers and displays a freshly instantiated scene node.
+func display_new_scene(new_scene: SceneBase) -> void:
 	_release_active_node()
-
-	active_node = scene_to_add.instantiate() as SceneBase
-	if active_node == null:
-		push_error("CacheManager: packed scene root is not SceneBase: %s" % scene_to_add.resource_path)
-		return null
-
-	active_node.cache_policy = cache_policy
+	
+	active_node = new_scene
 	_connect_page_signals(active_node)
-
+	
 	var target_parent := content_host if content_host else self
 	target_parent.add_child(active_node)
-
+	
 	new_scene_added.emit(active_node)
-	return active_node
+
 
 
 func _release_active_node() -> void:
@@ -83,8 +79,7 @@ func _add_to_cache(scene: SceneBase) -> void:
 	cached_nodes.append(scene)
 	if cached_host and scene.get_parent() != cached_host:
 		scene.reparent(cached_host)
-	elif scene.has_method("hide_ui"):
-		scene.hide_ui()
+	scene.reparent(cached_host)
 	scene_cached.emit(scene)
 
 
@@ -97,8 +92,7 @@ func _switch_to_cached_scene(node_to_focus: SceneBase) -> void:
 	var target_parent := content_host if content_host else self
 	if node_to_focus.get_parent() != target_parent:
 		node_to_focus.reparent(target_parent)
-	if node_to_focus.has_method("show_ui"):
-		node_to_focus.show_ui()
+	node_to_focus.reparent(content_host)
 
 
 func _on_immediate_destroy_request(scene: SceneBase) -> void:
