@@ -22,5 +22,5 @@ func _init(p_domain: StringName, p_code: int, p_message: String, p_context: Dict
 	severity = p_severity
 	
 
-func to_string() -> String:
+func _to_string() -> String:
 	return "[%s Error #%d - %s]: %s | Context: %s" % [domain, code, Severity.keys()[severity], message, context]

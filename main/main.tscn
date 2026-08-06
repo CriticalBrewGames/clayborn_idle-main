@@ -25,29 +25,6 @@
 [ext_resource type="Script" uid="uid://bko2q41lh0cjc" path="res://main/presenters/popup_io.gd" id="27_popupio"]
 
 [sub_resource type="GDScript" id="GDScript_re7it"]
-script/source = "class_name PayloadResolver
-extends Node
-
-@export var router: Router
-@export var cache_manager: CacheManager
-
-
-func _ready() -> void:
-	if cache_manager and not cache_manager.new_scene_added.is_connected(_on_new_scene_added):
-		cache_manager.new_scene_added.connect(_on_new_scene_added)
-
-
-func _on_new_scene_added(new_page: SceneBase) -> void:
-	if new_page == null or not is_instance_valid(new_page):
-		return
-	if not new_page.new_page_request.is_connected(_on_page_request):
-		new_page.new_page_request.connect(_on_page_request)
-
-
-func _on_page_request(payload: StringName) -> void:
-	if router:
-		router.navigate(payload)
-"
 
 [sub_resource type="Resource" id="Resource_base_stats"]
 script = ExtResource("17_estat")
@@ -106,9 +83,8 @@ script = ExtResource("4_dyn")
 script = ExtResource("21_router")
 routes_group = ExtResource("22_routes")
 
-[node name="PayloadResolver" type="Node" parent="." unique_id=654321098 node_paths=PackedStringArray("router")]
+[node name="PayloadResolver" type="Node" parent="." unique_id=654321098]
 script = SubResource("GDScript_re7it")
-router = NodePath("../Router")
 
 [node name="MonsterMilestones" type="Node" parent="." unique_id=83930578]
 script = ExtResource("6_monster")

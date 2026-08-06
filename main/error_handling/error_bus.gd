@@ -29,11 +29,11 @@ func publish(error: AppError) -> void:
 	
 	match error.severity:
 		AppError.Severity.INFO:
-			print_rich("[color=cyan]%s[/color]" % error.to_string())
+			print_rich("[color=cyan]%s[/color]" % error._to_string())
 		AppError.Severity.WARNING:
-			push_warning(error.to_string())
+			push_warning(error._to_string())
 		AppError.Severity.ERROR, AppError.Severity.FATAL:
-			push_error(error.to_string())
+			push_error(error._to_string())
 
 	error_raised.emit(error)
 
