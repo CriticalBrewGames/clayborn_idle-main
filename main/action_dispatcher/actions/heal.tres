@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ActionDef" format=3 uid="uid://d18c4oe0nfbph"]
+
+[ext_resource type="Script" uid="uid://budb6j28wqhv5" path="res://main/action_dispatcher/action_def.gd" id="1_e6b6r"]
+[ext_resource type="Script" uid="uid://c8l3wppqibs1k" path="res://main/action_dispatcher/snippets/new_script.gd" id="1_eioej"]
+
+[resource]
+script = ExtResource("1_e6b6r")
+id = &"heal"
+execution_script = ExtResource("1_eioej")
+metadata/_custom_type_script = "uid://budb6j28wqhv5"

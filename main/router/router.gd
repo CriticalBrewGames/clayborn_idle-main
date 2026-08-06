@@ -10,6 +10,7 @@ const DOMAIN: StringName = &"Router"
 @export var cache_manager: CacheManager
 @export var popup_presenter: PopupIoPresenter
 @export var routes_group: ResourceGroup
+@export var action_dispatcher: ActionDispatcher
 
 var _by_id: Dictionary[StringName, Route] = {}
 
@@ -129,8 +130,10 @@ func _navigate_to_scene(route: Route, content_id: String) -> Result:
 
 		scene = factory_result.value() as SceneBase
 		
-		if scene.has_signal("new_page_request"):
+		if scene.has_signal(&"new_page_request"):
 			scene.new_page_request.connect(navigate)
+		if scene.has_signal(&"action_request"):
+			scene.action_request.connect(action_dispatcher.dispatch)
 		
 		cache_manager.display_new_scene(scene)
 

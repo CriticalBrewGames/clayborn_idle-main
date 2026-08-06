@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://b5yih4jd27axh" path="res://main/router/router.gd" id="21_router"]
 [ext_resource type="Script" uid="uid://cx3hjrupr58u1" path="res://main/service_registry/service_registry.gd" id="22_oagth"]
 [ext_resource type="Resource" uid="uid://w7qcdvv67ppt" path="res://main/router/routes.tres" id="22_routes"]
+[ext_resource type="Script" uid="uid://bdak4eqw5ydr8" path="res://main/action_dispatcher/action_dispatcher.gd" id="23_n53tw"]
 [ext_resource type="PackedScene" uid="uid://dju1mgch30u17" path="res://ui/features/left_side_bar/left_side_bar.tscn" id="26_d8vpj"]
 [ext_resource type="Script" uid="uid://bko2q41lh0cjc" path="res://main/presenters/popup_io.gd" id="27_popupio"]
 
@@ -174,6 +175,10 @@ effect_queue = NodePath("../../EffectQueue")
 effect_manager = NodePath("../../EffectManager")
 skill_trees = NodePath("../../SkillTrees")
 metadata/_custom_type_script = "uid://cx3hjrupr58u1"
+
+[node name="ActionDispatcher" type="Node" parent="Presenters" unique_id=1050959138]
+script = ExtResource("23_n53tw")
+metadata/_custom_type_script = "uid://bdak4eqw5ydr8"
 
 [node name="UI" type="Control" parent="." unique_id=816004884]
 layout_mode = 1

@@ -5,7 +5,7 @@ signal destroy_request(scene_to_destroy: SceneBase)
 signal delayed_destroy(scene: SceneBase)
 ## Emitted by content scenes that want the Router to open another payload.
 signal new_page_request(payload: StringName, content_id: String)
-signal action_request(action: StringName, content_id: String, parms: Dictionary)
+signal action_request(action: StringName, parms: Dictionary)
 
 var cache_policy: Route.CachePolicy = Route.CachePolicy.KEEP_IF_PROCESSING
 var is_pending_destruction: bool = false
@@ -38,8 +38,8 @@ func _ready() -> void:
 func send_request(payload: StringName, content_id: String = ""):
 	new_page_request.emit(payload, content_id)
 
-func send_action(payload: StringName, content_id: String = "", parms: Dictionary = {}):
-	action_request.emit(payload, content_id, parms)
+func send_action(payload: StringName, parms: Dictionary = {}):
+	action_request.emit(payload, parms)
 
 
 func initialize_dependencies(dependencies: Dictionary):

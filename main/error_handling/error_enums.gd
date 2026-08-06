@@ -24,3 +24,10 @@ enum CacheManager {
 	NULL_PACKED_SCENE = 301,
 	ROOT_NOT_SCENE_BASE = 302,
 }
+
+
+enum ActionDispatcher {
+	NULL_ACTION = 401,
+	UNKNOWN_ACTION = 402,
+	
+}
