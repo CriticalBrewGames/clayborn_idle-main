@@ -19,3 +19,4 @@ enum RouteType {
 @export var aliases: Array[StringName] = []
 @export var route_type: RouteType
 @export var cache_policy: CachePolicy = CachePolicy.KEEP_IF_PROCESSING
+@export var presenter: Script
