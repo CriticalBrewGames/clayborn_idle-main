@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://d2ynkerx4df5i" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
 [ext_resource type="PackedScene" uid="uid://d0koh2gqejhhh" path="res://ui/features/side_bar/side_bar.tscn" id="20_sidebar"]
 [ext_resource type="Script" uid="uid://b5yih4jd27axh" path="res://main/router/router.gd" id="21_router"]
+[ext_resource type="Script" uid="uid://cx3hjrupr58u1" path="res://main/service_registry/service_registry.gd" id="22_oagth"]
 [ext_resource type="Resource" uid="uid://w7qcdvv67ppt" path="res://main/router/routes.tres" id="22_routes"]
 [ext_resource type="PackedScene" uid="uid://dju1mgch30u17" path="res://ui/features/left_side_bar/left_side_bar.tscn" id="26_d8vpj"]
 [ext_resource type="Script" uid="uid://bko2q41lh0cjc" path="res://main/presenters/popup_io.gd" id="27_popupio"]
@@ -144,18 +145,9 @@ popup_presenter = NodePath("../PopupPresenter")
 routes_group = ExtResource("22_routes")
 metadata/_custom_type_script = "uid://b5yih4jd27axh"
 
-[node name="SceneFactory" type="Node" parent="Presenters" unique_id=1646553285 node_paths=PackedStringArray("player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
+[node name="SceneFactory" type="Node" parent="Presenters" unique_id=1646553285 node_paths=PackedStringArray("service_registry")]
 script = ExtResource("5_factory")
-player_level_manager = NodePath("../../PlayerSkillLevelManager")
-player_stat_manager = NodePath("../../PlayerStatsManager")
-player_resource_manager = NodePath("../../PlayerResourceManager")
-activity_manager = NodePath("../../ActivityManager")
-quest_milestones = NodePath("../../QuestMilestones")
-monster_milestones = NodePath("../../MonsterMilestones")
-dynamic_inventory_storage = NodePath("../../DynamicInventoryStorage")
-effect_queue = NodePath("../../EffectQueue")
-effect_manager = NodePath("../../EffectManager")
-skill_trees = NodePath("../../SkillTrees")
+service_registry = NodePath("../ServiceRegistry")
 metadata/_custom_type_script = "uid://15hqnyvka0i3"
 
 [node name="CacheManager" type="Node" parent="Presenters" unique_id=1480867509 node_paths=PackedStringArray("content_host", "cached_host")]
@@ -168,6 +160,20 @@ metadata/_custom_type_script = "uid://d4e3id5vevxyy"
 script = ExtResource("27_popupio")
 popup_layer = NodePath("../../PopupLayer")
 metadata/_custom_type_script = "uid://bko2q41lh0cjc"
+
+[node name="ServiceRegistry" type="Node" parent="Presenters" unique_id=571731669 node_paths=PackedStringArray("player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
+script = ExtResource("22_oagth")
+player_level_manager = NodePath("../../PlayerSkillLevelManager")
+player_stat_manager = NodePath("../../PlayerStatsManager")
+player_resource_manager = NodePath("../../PlayerResourceManager")
+activity_manager = NodePath("../../ActivityManager")
+quest_milestones = NodePath("../../QuestMilestones")
+monster_milestones = NodePath("../../MonsterMilestones")
+dynamic_inventory_storage = NodePath("../../DynamicInventoryStorage")
+effect_queue = NodePath("../../EffectQueue")
+effect_manager = NodePath("../../EffectManager")
+skill_trees = NodePath("../../SkillTrees")
+metadata/_custom_type_script = "uid://cx3hjrupr58u1"
 
 [node name="UI" type="Control" parent="." unique_id=816004884]
 layout_mode = 1

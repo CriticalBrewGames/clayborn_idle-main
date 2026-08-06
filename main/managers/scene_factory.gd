@@ -4,34 +4,19 @@ class_name SceneFactory
 
 const DOMAIN: StringName = &"SceneFactory"
 
-@export_category("Dependencies")
-@export var player_level_manager: PlayerSkillLevelManager
-@export var player_stat_manager: PlayerStatsManager
-@export var player_resource_manager: IEntityResourceManager
-@export var activity_manager: ActivityManager
-@export var quest_milestones: QuestMilestones
-@export var monster_milestones: MonsterMilestones
-@export var dynamic_inventory_storage: DynamicInventoryStorage
-@export var effect_queue: EffectQueue
-@export var effect_manager: EffectManager
-@export var skill_trees: SkillTrees
+@export var service_registry: ServiceRegistry
 
-var _services: Dictionary[StringName, Node] = {}
-
-
-func _ready() -> void:
-	_services = {
-		&"player_stat_manager": player_stat_manager,
-		&"resource_manager": player_resource_manager,
-		&"activity_manager": activity_manager,
-		&"player_level_manager": player_level_manager,
-		&"quest_milestones": quest_milestones,
-		&"monster_milestones": monster_milestones,
-		&"dynamic_inventory_storage": dynamic_inventory_storage,
-		&"effect_queue": effect_queue,
-		&"effect_manager": effect_manager,
-		&"skill_trees": skill_trees,
-	}
+static func instatiation_error(id: StringName, path: String) -> Result :
+	var err = AppError.new(
+		DOMAIN, 
+		AppErrorCodes.SceneFactory.INSTANTIATION_FAILED,
+		"Route presenter script did not produce a SceneBase.",
+		{"route_id": id, "presenter": path},
+		AppError.Severity.ERROR
+	)
+	
+	ErrorBus.publish(err)
+	return Result.err(err)
 
 
 ## Creates and initializes a scene for a given Route.
@@ -47,29 +32,37 @@ func create_scene(route: Route) -> Result:
 		)
 		ErrorBus.publish(err)
 		return Result.err(err)
-
-	# 1. Instantiate
-	var new_ui_node := route.scene.instantiate() as SceneBase
-	if new_ui_node == null or not is_instance_valid(new_ui_node):
-		var err := AppError.new(
-			DOMAIN,
-			AppErrorCodes.SceneFactory.INSTANTIATION_FAILED,
-			"Packed scene root node does not inherit from SceneBase.",
-			{"route_id": route.id},
-			AppError.Severity.ERROR
-		)
-		ErrorBus.publish(err)
-		return Result.err(err)
-
-	new_ui_node.cache_policy = route.cache_policy
-
-	# 2. Inject Dependencies
-	var inject_result := _inject_dependencies(new_ui_node, route)
+	
+	var inst_error: Result = instatiation_error(route.id, route.presenter.resource_path)
+	var host: SceneBase
+	
+	if route.presenter != null:
+		var instance = route.presenter.new()
+		host = instance as SceneBase
+		
+		if host == null or not is_instance_valid(host):
+			if instance is Node:
+				(instance as Node).free()
+			return inst_error
+		var ui := route.scene.instantiate()
+		
+		if ui == null or not is_instance_valid(ui):
+			host.free()
+			return inst_error
+		
+		if host.has_method("mount_ui"):
+			host.mount_ui(ui)
+		else:
+			host.add_child(ui)
+	
+	host.cache_policy = route.cache_policy
+	
+	var inject_result := _inject_dependencies(host, route)
 	if inject_result.is_err():
-		new_ui_node.free() # Clean up allocated node on DI failure
+		host.free()
 		return inject_result
-
-	return Result.ok(new_ui_node)
+	
+	return Result.ok(host)
 
 
 func _inject_dependencies(new_ui_node: SceneBase, route: Route) -> Result:
@@ -89,7 +82,7 @@ func _inject_dependencies(new_ui_node: SceneBase, route: Route) -> Result:
 
 
 func _resolve_dependency(key: StringName) -> Result:
-	if not _services.has(key):
+	if not service_registry.has_service(key):
 		var err := AppError.new(
 			DOMAIN,
 			AppErrorCodes.SceneFactory.MISSING_DEPENDENCY_KEY,
@@ -100,7 +93,7 @@ func _resolve_dependency(key: StringName) -> Result:
 		ErrorBus.publish(err)
 		return Result.err(err)
 
-	var service: Node = _services.get(key)
+	var service: Node = service_registry.get_service(key)
 	if service == null or not is_instance_valid(service):
 		var err := AppError.new(
 			DOMAIN,
