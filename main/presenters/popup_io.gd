@@ -10,8 +10,16 @@ signal popup_closed(popup_name: StringName)
 var _popups: Dictionary[StringName, PopupUi]
 
 
-func match_resource(route: Route):
-	var resource = route.popup_describer
+func match_resource(route: Route) -> void:
+	if route == null or route.popup_describer == null:
+		push_warning("PopupIoPresenter: route missing popup_describer.")
+		return
+	open_describer(route.popup_describer)
+
+
+func open_describer(resource: PopupDescriber) -> void:
+	if resource == null:
+		return
 	if resource.popup_name not in _popups.keys():
 		var popup_instance = popup_base.instantiate()
 		popup_layer.add_child(popup_instance)

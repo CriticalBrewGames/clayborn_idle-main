@@ -129,12 +129,12 @@ func _navigate_to_scene(route: Route, content_id: String) -> Result:
 			return factory_result
 
 		scene = factory_result.value() as SceneBase
-		
+
 		if scene.has_signal(&"new_page_request"):
 			scene.new_page_request.connect(navigate)
-		if scene.has_signal(&"action_request"):
+		if action_dispatcher != null and scene.has_signal(&"action_request"):
 			scene.action_request.connect(action_dispatcher.dispatch)
-		
+
 		cache_manager.display_new_scene(scene)
 
 	# 3. Handle optional autostart (works for both cached & fresh scenes)

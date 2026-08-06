@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Route" format=3]
+
+[ext_resource type="Script" path="res://main/router/route.gd" id="1_script"]
+[ext_resource type="Script" path="res://main/scenes/chrome/left_side_scene.gd" id="2_presenter"]
+[ext_resource type="PackedScene" uid="uid://dju1mgch30u17" path="res://ui/features/left_side_bar/left_side_bar.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"left_side"
+scene = ExtResource("3_scene")
+deps = Array[StringName]([&"activity_manager"])
+route_type = 0
+cache_policy = 2
+presenter = ExtResource("2_presenter")

@@ -5,7 +5,7 @@ signal destroy_request(scene_to_destroy: SceneBase)
 signal delayed_destroy(scene: SceneBase)
 ## Emitted by content scenes that want the Router to open another payload.
 signal new_page_request(payload: StringName, content_id: String)
-signal action_request(action: StringName, parms: Dictionary)
+signal action_request(action: StringName, params: Dictionary)
 
 var cache_policy: Route.CachePolicy = Route.CachePolicy.KEEP_IF_PROCESSING
 var is_pending_destruction: bool = false
@@ -30,16 +30,25 @@ func _ready() -> void:
 			continue
 		match button.handleing:
 			PayloadButton.Handleing.REQUEST:
-				button.payload_pressed.connect(new_page_request.emit)
+				button.payload_pressed.connect(_on_payload_button_request)
 			PayloadButton.Handleing.ACTION:
-				button.action_request.connect(action_request.emit)
+				button.action_request.connect(_on_payload_button_action)
+
+
+func _on_payload_button_request(payload: StringName) -> void:
+	new_page_request.emit(payload, "")
+
+
+func _on_payload_button_action(action: StringName) -> void:
+	action_request.emit(action, {})
 
 
 func send_request(payload: StringName, content_id: String = ""):
 	new_page_request.emit(payload, content_id)
 
-func send_action(payload: StringName, parms: Dictionary = {}):
-	action_request.emit(payload, parms)
+
+func send_action(payload: StringName, params: Dictionary = {}):
+	action_request.emit(payload, params)
 
 
 func initialize_dependencies(dependencies: Dictionary):

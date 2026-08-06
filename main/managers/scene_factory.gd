@@ -32,37 +32,50 @@ func create_scene(route: Route) -> Result:
 		)
 		ErrorBus.publish(err)
 		return Result.err(err)
-	
-	var inst_error: Result = instatiation_error(route.id, route.presenter.resource_path)
+
 	var host: SceneBase
-	
+	var presenter_path := ""
 	if route.presenter != null:
+		presenter_path = route.presenter.resource_path
+		var inst_error: Result = instatiation_error(route.id, presenter_path)
 		var instance = route.presenter.new()
 		host = instance as SceneBase
-		
+
 		if host == null or not is_instance_valid(host):
 			if instance is Node:
 				(instance as Node).free()
 			return inst_error
+
 		var ui := route.scene.instantiate()
-		
 		if ui == null or not is_instance_valid(ui):
 			host.free()
 			return inst_error
-		
+
 		if host.has_method("mount_ui"):
 			host.mount_ui(ui)
 		else:
 			host.add_child(ui)
-	
+	else:
+		var instance := route.scene.instantiate()
+		host = instance as SceneBase
+		if host == null or not is_instance_valid(host):
+			if instance is Node:
+				(instance as Node).free()
+			return instatiation_error(route.id, route.scene.resource_path)
+
 	host.cache_policy = route.cache_policy
-	
-	var inject_result := _inject_dependencies(host, route)
+
+	var inject_result := inject_route_dependencies(host, route)
 	if inject_result.is_err():
 		host.free()
 		return inject_result
-	
+
 	return Result.ok(host)
+
+
+## Injects ServiceRegistry deps listed on the Route into an existing SceneBase.
+func inject_route_dependencies(host: SceneBase, route: Route) -> Result:
+	return _inject_dependencies(host, route)
 
 
 func _inject_dependencies(new_ui_node: SceneBase, route: Route) -> Result:
