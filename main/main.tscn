@@ -162,7 +162,7 @@ script = ExtResource("27_popupio")
 popup_layer = NodePath("../../PopupLayer")
 metadata/_custom_type_script = "uid://bko2q41lh0cjc"
 
-[node name="ServiceRegistry" type="Node" parent="Presenters" unique_id=571731669 node_paths=PackedStringArray("player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees")]
+[node name="ServiceRegistry" type="Node" parent="Presenters" unique_id=571731669 node_paths=PackedStringArray("player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees", "router")]
 script = ExtResource("22_oagth")
 player_level_manager = NodePath("../../PlayerSkillLevelManager")
 player_stat_manager = NodePath("../../PlayerStatsManager")
@@ -174,6 +174,7 @@ dynamic_inventory_storage = NodePath("../../DynamicInventoryStorage")
 effect_queue = NodePath("../../EffectQueue")
 effect_manager = NodePath("../../EffectManager")
 skill_trees = NodePath("../../SkillTrees")
+router = NodePath("../Router")
 metadata/_custom_type_script = "uid://cx3hjrupr58u1"
 
 [node name="ActionDispatcher" type="Node" parent="Presenters" unique_id=1050959138]

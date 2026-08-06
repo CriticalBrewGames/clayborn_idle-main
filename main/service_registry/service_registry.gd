@@ -12,6 +12,7 @@ class_name ServiceRegistry extends Node
 @export var effect_queue: EffectQueue
 @export var effect_manager: EffectManager
 @export var skill_trees: SkillTrees
+@export var router: Router
 
 var _services: Dictionary[StringName, Node] = {}
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 		&"effect_queue": effect_queue,
 		&"effect_manager": effect_manager,
 		&"skill_trees": skill_trees,
+		&"router": router,
 	}
 
 
