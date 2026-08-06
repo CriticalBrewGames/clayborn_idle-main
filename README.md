@@ -1,19 +1,19 @@
 ﻿# Clayborn Idle (Main)
 
-Shipping Godot **4.7** project. Child packages are git submodules with sparse checkout (publishable folders only — no nested `project.godot` / tests / mocks).
+Shipping Godot **4.7** project. Child packages live as **local clones or sibling links** under `core/`, `ui/`, and `assetlib/` (gitignored — not submodules).
 
-| Mount | Sparse paths (directories only) | `res://` |
-|-------|--------------------------------|----------|
+| Mount | Publishable folders | `res://` |
+|-------|---------------------|----------|
 | `core/` | `features/` | `res://core/features/...` |
 | `ui/` | `features/`, `singleton/`, `assets/` | `res://ui/...` |
 | `assetlib/` | `art/`, `gameplay/` | `res://assetlib/...` |
 
-**In Main, Core and AssetLib share one Godot project**, so AssetLib schemas can resolve Core types without extra links (multi-module: AssetLib → Core editor dependency is satisfied here).
+**In Main, Core and AssetLib share one Godot project**, so AssetLib schemas can resolve Core types without extra links.
 
 ## Setup (required after clone)
 
 ```powershell
-git clone --recurse-submodules https://github.com/CriticalBrewGames/clayborn_idle-main.git
+git clone https://github.com/CriticalBrewGames/clayborn_idle-main.git
 cd clayborn_idle-main
 .\setup.bat
 ```
@@ -21,32 +21,31 @@ cd clayborn_idle-main
 Linux / macOS / CI:
 
 ```bash
+git clone https://github.com/CriticalBrewGames/clayborn_idle-main.git
+cd clayborn_idle-main
 ./setup.sh
-# optional: ./setup.sh --pull-latest
-```
-
-Pull latest submodule tips (Windows):
-
-```powershell
-.\setup.ps1 -PullLatest
 ```
 
 Then open root **`project.godot`** (ClaybornIdleMain).
 
 `setup.bat` / `setup.sh` will:
 
-1. `git submodule update --init`
-2. Sparse-checkout each child (cone mode — folders only)
+1. Use sibling repos when present (`../clayborn_idle-core`, etc.) or clone into `core/`, `ui/`, `assetlib/`
+2. **`git fetch` + pull latest** on each child (always sync — no lock file)
 3. Verify mounts exist under `core/`, `ui/`, `assetlib/`
+
+Skip pull when offline: `./setup.sh --no-pull` or `.\setup.ps1 -NoPull`
+
+Override paths: `CLAYBORN_CORE_PATH`, `CLAYBORN_UI_PATH`, `CLAYBORN_ASSETLIB_PATH`
 
 ## CI
 
-GitHub Actions (`.github/workflows/main_ci.yml`) checks out public submodules recursively, runs `./setup.sh` (sparse mounts), headless Godot import, then the vendored GDScript linter.
+GitHub Actions checks out Main only, runs `./setup.sh` (clone + pull + verify), then headless Godot import and lint.
 
 ## Standalone child authoring
 
 Clone Core / UI / AssetLib repos separately and run **their** `setup.bat` to rebuild `dev/` junctions.  
-For AssetLib alone, also clone Core as a sibling (or pass `-CorePath`) so `res://core/features` exists in the AssetLib editor.
+For AssetLib alone, also link Core so `res://core/features` exists in the AssetLib editor.
 
 ## Child repos
 
@@ -54,4 +53,4 @@ For AssetLib alone, also clone Core as a sibling (or pass `-CorePath`) so `res:/
 - https://github.com/CriticalBrewGames/clayborn_idle-ui
 - https://github.com/CriticalBrewGames/clayborn_idle-assetlib
 
-When a child updates, bump the submodule pointer in Main and commit (or use `.\setup.ps1 -PullLatest` then commit the new SHAs).
+Re-run setup after pulling Main to refresh child repos to latest `main`.
