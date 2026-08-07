@@ -1,6 +1,5 @@
-## Main SceneBase for the left column chrome (activity tracker + inventory HUD).
-## Root of left_side_chrome.tscn is a Control (layout); this script extends SceneBase.
-extends SceneBase
+## Left column chrome (activity tracker + inventory HUD). Extends InjectableScene, not SceneBase.
+extends InjectableScene
 class_name LeftSideScene
 
 var activity_manager: ActivityManager

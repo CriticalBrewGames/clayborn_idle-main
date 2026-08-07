@@ -1,6 +1,6 @@
 ## Layout shell: hosts for chrome + content/cached.
 ## Registers chrome hosts with Router and boots side_bar / left_side via navigate.
-extends SceneBase
+extends InjectableScene
 class_name GameShell
 
 @export var router: Router
@@ -59,11 +59,11 @@ func _boot_chrome() -> void:
 		push_error("GameShell: failed to open left_side chrome route.")
 
 
-func _chrome_scene(route_id: StringName) -> SceneBase:
+func _chrome_scene(route_id: StringName) -> InjectableScene:
 	if side_bar_host == null or side_host == null:
 		return null
 	var host: Node = side_bar_host if route_id == &"side_bar" else side_host
 	for child in host.get_children():
-		if child is SceneBase:
-			return child as SceneBase
+		if child is InjectableScene:
+			return child as InjectableScene
 	return null

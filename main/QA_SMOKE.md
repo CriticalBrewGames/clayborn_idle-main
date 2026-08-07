@@ -24,6 +24,8 @@ Boot: GameShell registers `SideBarHost` / `SideHost` with Router, then `navigate
 
 Flow: chrome / content `new_page_request` → `Router.navigate` → `SceneFactory.create_scene` (deps from `ServiceRegistry`) → CacheManager (SCENE) or chrome host (CHROME) or PopupIo (POPUP). `action_request` → `ActionDispatcher`.
 
+Hierarchy: `InjectableScene` (DI + outbound signals) ← `SceneBase` (cache/lifecycle for content) ; chrome (`SideBarScene` / `LeftSideScene` / `GameShell`) extends `InjectableScene` directly.
+
 ## Smoke path
 
 1. Boot `main/main.tscn` — side bar + left HUD appear via chrome routes; inventory / activity / popup layer present

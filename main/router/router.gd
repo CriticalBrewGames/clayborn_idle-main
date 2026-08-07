@@ -15,7 +15,7 @@ const DOMAIN: StringName = &"Router"
 var _by_id: Dictionary[StringName, Route] = {}
 ## Persistent chrome hosts keyed by route id (e.g. &"side_bar", &"left_side").
 var _chrome_hosts: Dictionary[StringName, Node] = {}
-var _chrome_scenes: Dictionary[StringName, SceneBase] = {}
+var _chrome_scenes: Dictionary[StringName, InjectableScene] = {}
 
 
 func _ready() -> void:
@@ -155,7 +155,7 @@ func _navigate_to_chrome(route: Route) -> Result:
 		ErrorBus.publish(err)
 		return Result.err(err)
 
-	var existing: SceneBase = _chrome_scenes.get(route.id)
+	var existing: InjectableScene = _chrome_scenes.get(route.id)
 	if existing != null and is_instance_valid(existing):
 		return Result.ok(existing)
 
@@ -175,7 +175,7 @@ func _navigate_to_chrome(route: Route) -> Result:
 	if factory_result.is_err():
 		return factory_result
 
-	var scene := factory_result.value() as SceneBase
+	var scene := factory_result.value() as InjectableScene
 	_bind_outbound(scene)
 	host.add_child(scene)
 	_chrome_scenes[route.id] = scene
@@ -198,11 +198,10 @@ func _navigate_to_popup(route: Route) -> Result:
 	return Result.ok(route)
 
 
-func _bind_outbound(scene: SceneBase) -> void:
+func _bind_outbound(scene: InjectableScene) -> void:
 	if scene == null:
 		return
-	if scene.has_signal(&"new_page_request") and not scene.new_page_request.is_connected(navigate):
+	if not scene.new_page_request.is_connected(navigate):
 		scene.new_page_request.connect(navigate)
-	if action_dispatcher != null and scene.has_signal(&"action_request") \
-			and not scene.action_request.is_connected(action_dispatcher.dispatch):
+	if action_dispatcher != null and not scene.action_request.is_connected(action_dispatcher.dispatch):
 		scene.action_request.connect(action_dispatcher.dispatch)

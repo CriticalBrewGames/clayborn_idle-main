@@ -6,21 +6,21 @@ const DOMAIN: StringName = &"SceneFactory"
 
 @export var service_registry: ServiceRegistry
 
-static func instatiation_error(id: StringName, path: String) -> Result :
+static func instatiation_error(id: StringName, path: String) -> Result:
 	var err = AppError.new(
-		DOMAIN, 
+		DOMAIN,
 		AppErrorCodes.SceneFactory.INSTANTIATION_FAILED,
-		"Route presenter script did not produce a SceneBase.",
+		"Route presenter script did not produce an InjectableScene.",
 		{"route_id": id, "presenter": path},
 		AppError.Severity.ERROR
 	)
-	
+
 	ErrorBus.publish(err)
 	return Result.err(err)
 
 
 ## Creates and initializes a scene for a given Route.
-## Returns Result.ok(SceneBase) on success, or Result.err(AppError) on failure.
+## Returns Result.ok(InjectableScene) on success, or Result.err(AppError) on failure.
 func create_scene(route: Route) -> Result:
 	if route == null or route.scene == null:
 		var err := AppError.new(
@@ -33,13 +33,13 @@ func create_scene(route: Route) -> Result:
 		ErrorBus.publish(err)
 		return Result.err(err)
 
-	var host: SceneBase
+	var host: InjectableScene
 	var presenter_path := ""
 	if route.presenter != null:
 		presenter_path = route.presenter.resource_path
 		var inst_error: Result = instatiation_error(route.id, presenter_path)
 		var instance = route.presenter.new()
-		host = instance as SceneBase
+		host = instance as InjectableScene
 
 		if host == null or not is_instance_valid(host):
 			if instance is Node:
@@ -57,13 +57,14 @@ func create_scene(route: Route) -> Result:
 			host.add_child(ui)
 	else:
 		var instance := route.scene.instantiate()
-		host = instance as SceneBase
+		host = instance as InjectableScene
 		if host == null or not is_instance_valid(host):
 			if instance is Node:
 				(instance as Node).free()
 			return instatiation_error(route.id, route.scene.resource_path)
 
-	host.cache_policy = route.cache_policy
+	if host is SceneBase:
+		(host as SceneBase).cache_policy = route.cache_policy
 
 	var inject_result := inject_route_dependencies(host, route)
 	if inject_result.is_err():
@@ -73,13 +74,13 @@ func create_scene(route: Route) -> Result:
 	return Result.ok(host)
 
 
-## Injects ServiceRegistry deps listed on the Route into an existing SceneBase.
-func inject_route_dependencies(host: SceneBase, route: Route) -> Result:
+## Injects ServiceRegistry deps listed on the Route into an existing InjectableScene.
+func inject_route_dependencies(host: InjectableScene, route: Route) -> Result:
 	return _inject_dependencies(host, route)
 
 
-func _inject_dependencies(new_ui_node: SceneBase, route: Route) -> Result:
-	if not new_ui_node.has_method("initialize_dependencies"):
+func _inject_dependencies(node: InjectableScene, route: Route) -> Result:
+	if not node.has_method("initialize_dependencies"):
 		return Result.ok()
 
 	var dependencies_to_inject: Dictionary[StringName, Node] = {}
@@ -87,10 +88,10 @@ func _inject_dependencies(new_ui_node: SceneBase, route: Route) -> Result:
 		var res: Result = _resolve_dependency(dep_key)
 		if res.is_err():
 			return res
-			
+
 		dependencies_to_inject[dep_key] = res.value() as Node
 
-	new_ui_node.initialize_dependencies(dependencies_to_inject)
+	node.initialize_dependencies(dependencies_to_inject)
 	return Result.ok()
 
 

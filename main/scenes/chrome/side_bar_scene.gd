@@ -1,6 +1,5 @@
-## Main SceneBase for the skill / utility side bar chrome.
-## Root of side_bar_chrome.tscn is a Control (layout); this script extends SceneBase.
-extends SceneBase
+## Skill / utility side bar chrome. Extends InjectableScene (DI + outbound), not SceneBase.
+extends InjectableScene
 class_name SideBarScene
 
 var player_level_manager: PlayerSkillLevelManager
