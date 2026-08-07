@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="PopupDescriber" format=3 uid="uid://cpqhlg473pygf"]
 
-[ext_resource type="Script" uid="uid://bsbl81ye7dq57" path="res://ui/features/utils/popup/popup_describer.gd" id="1_agdxd"]
+[ext_resource type="Script" path="res://main/popups/popup_describer.gd" id="1_desc"]
 [ext_resource type="PackedScene" uid="uid://dxg8p74ywov0w" path="res://main/popups/scenes/save_popup.tscn" id="1_rrmvr"]
 
 [resource]
-script = ExtResource("1_agdxd")
+script = ExtResource("1_desc")
 popup_title = "SAVE_POPUP"
 popup_name = &"save_popup"
 content = ExtResource("1_rrmvr")
 position = Vector2(0.5, 0.5)
-metadata/_custom_type_script = "uid://bsbl81ye7dq57"

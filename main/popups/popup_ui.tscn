@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://w6yn774oymie"]
+
+[ext_resource type="Texture2D" uid="uid://bltjd5bcnn1af" path="res://ui/assets/close_button.png" id="1_12xwd"]
+[ext_resource type="FontFile" uid="uid://dsg22w75k1nun" path="res://ui/assets/font/fredoka/Fredoka-Medium.ttf" id="1_uw104"]
+[ext_resource type="Script" path="res://main/popups/popup_ui.gd" id="2_popup"]
+[ext_resource type="Script" path="res://main/popups/drag_and_drop.gd" id="3_k1x4y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uw104"]
+bg_color = Color(0.09803922, 0.31764707, 0.42352942, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.09803922)
+shadow_size = 15
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1x4y"]
+bg_color = Color(0.105882354, 0.1764706, 0.23137255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[node name="PopupUi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_popup")
+
+[node name="MainPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uw104")
+
+[node name="TilePanel" type="Panel" parent="."]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(-1, 25)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1x4y")
+
+[node name="Label" type="Label" parent="TilePanel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -8.5
+offset_right = 120.0
+offset_bottom = 8.5
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.89411765, 0.85882354, 0.7490196, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_uw104")
+theme_override_font_sizes/font_size = 12
+text = "POPUP_PANEL_NAME"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="TilePanel"]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = -8.0
+offset_right = -7.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 6
+icon = ExtResource("1_12xwd")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ContentHost" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 36.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DragAndDrop" type="Node" parent="." node_paths=PackedStringArray("grabbable", "moveable")]
+script = ExtResource("3_k1x4y")
+grabbable = NodePath("../TilePanel")
+moveable = NodePath("..")

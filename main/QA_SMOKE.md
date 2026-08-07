@@ -26,7 +26,7 @@ Flow: chrome / content `new_page_request` → `Router.navigate` → `SceneFactor
 
 Hierarchy: `InjectableScene` (DI + outbound signals) ← `SceneBase` (cache/lifecycle for content) ; chrome (`SideBarScene` / `LeftSideScene` / `GameShell`) extends `InjectableScene` directly.
 
-Popups: `PopupUi` (window) → `PopupScene` (`InjectableScene`) → content PackedScene. `PopupIoPresenter` injects `route.deps` via `ServiceRegistry.resolve_dependencies`; Router binds popup outbound signals.
+Popups: Main `PopupUi` (window chrome) → `PopupScene` (`InjectableScene`) → content PackedScene (UI panels). `PopupIoPresenter` injects `route.deps` via `ServiceRegistry.resolve_dependencies`; Router binds popup outbound signals.
 
 ## Smoke path
 
