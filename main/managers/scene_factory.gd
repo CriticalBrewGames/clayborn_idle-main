@@ -82,6 +82,17 @@ func inject_route_dependencies(host: InjectableScene, route: Route) -> Result:
 		host.initialize_dependencies({})
 		return Result.ok()
 
+	if service_registry == null:
+		var err := AppError.new(
+			DOMAIN,
+			AppErrorCodes.SceneFactory.EXPORT_DEPENDENCY_MISSING,
+			"SceneFactory.service_registry is missing; cannot inject deps.",
+			{"route_id": route.id},
+			AppError.Severity.ERROR
+		)
+		ErrorBus.publish(err)
+		return Result.err(err)
+
 	var resolved := service_registry.resolve_dependencies(route.deps)
 	if resolved.is_err():
 		return resolved

@@ -40,7 +40,10 @@ func get_service(service_key: StringName) -> Node:
 
 
 func has_service(service_key: StringName) -> bool:
-	return _services.has(service_key)
+	if not _services.has(service_key):
+		return false
+	var service: Node = _services[service_key]
+	return service != null and is_instance_valid(service)
 
 
 ## Resolve a list of service keys into a dependency dictionary for InjectableScene.
