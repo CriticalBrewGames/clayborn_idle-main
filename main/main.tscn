@@ -119,9 +119,10 @@ main_inventories = NodePath("../Inventory")
 [node name="ActivityManager" type="Node" parent="." unique_id=404640941]
 script = ExtResource("15_act")
 
-[node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("panel", "player_stat_manager", "player_resource_manager", "effect_manager")]
+[node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("panel", "popup_io", "player_stat_manager", "player_resource_manager", "effect_manager")]
 script = ExtResource("16_inv")
 panel = NodePath("../UI/GameShell")
+popup_io = NodePath("../Presenters/PopupPresenter")
 player_stat_manager = NodePath("../PlayerStatsManager")
 player_resource_manager = NodePath("../PlayerResourceManager")
 effect_manager = NodePath("../EffectManager")
