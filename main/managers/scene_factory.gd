@@ -76,47 +76,15 @@ func create_scene(route: Route) -> Result:
 
 ## Injects ServiceRegistry deps listed on the Route into an existing InjectableScene.
 func inject_route_dependencies(host: InjectableScene, route: Route) -> Result:
-	return _inject_dependencies(host, route)
-
-
-func _inject_dependencies(node: InjectableScene, route: Route) -> Result:
-	if not node.has_method("initialize_dependencies"):
+	if host == null or route == null:
+		return Result.ok()
+	if route.deps.is_empty():
+		host.initialize_dependencies({})
 		return Result.ok()
 
-	var dependencies_to_inject: Dictionary[StringName, Node] = {}
-	for dep_key: StringName in route.deps:
-		var res: Result = _resolve_dependency(dep_key)
-		if res.is_err():
-			return res
+	var resolved := service_registry.resolve_dependencies(route.deps)
+	if resolved.is_err():
+		return resolved
 
-		dependencies_to_inject[dep_key] = res.value() as Node
-
-	node.initialize_dependencies(dependencies_to_inject)
+	host.initialize_dependencies(resolved.value() as Dictionary)
 	return Result.ok()
-
-
-func _resolve_dependency(key: StringName) -> Result:
-	if not service_registry.has_service(key):
-		var err := AppError.new(
-			DOMAIN,
-			AppErrorCodes.SceneFactory.MISSING_DEPENDENCY_KEY,
-			"SceneFactory asked to resolve unknown dependency key: '%s'." % key,
-			{"requested_key": key},
-			AppError.Severity.ERROR
-		)
-		ErrorBus.publish(err)
-		return Result.err(err)
-
-	var service: Node = service_registry.get_service(key)
-	if service == null or not is_instance_valid(service):
-		var err := AppError.new(
-			DOMAIN,
-			AppErrorCodes.SceneFactory.INVALID_DEPENDENCY_INSTANCE,
-			"Dependency key '%s' resolved to a null or invalid Node instance." % key,
-			{"requested_key": key},
-			AppError.Severity.ERROR
-		)
-		ErrorBus.publish(err)
-		return Result.err(err)
-
-	return Result.ok(service)

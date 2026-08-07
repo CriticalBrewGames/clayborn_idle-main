@@ -34,6 +34,9 @@ enum ActionDispatcher {
 	MISSING_DEPENDENCY = 404,
 	INVALID_DEPENDENCY = 405,
 	EMPTY_ACTION = 406,
-	
-	
+}
+
+enum ServiceRegistry {
+	UNKNOWN_KEY = 501,
+	INVALID_INSTANCE = 502,
 }

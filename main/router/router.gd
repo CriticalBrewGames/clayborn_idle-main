@@ -194,7 +194,9 @@ func _navigate_to_popup(route: Route) -> Result:
 		ErrorBus.publish(err)
 		return Result.err(err)
 
-	popup_presenter.match_resource(route)
+	var injectable := popup_presenter.match_resource(route)
+	if injectable != null:
+		_bind_outbound(injectable)
 	return Result.ok(route)
 
 

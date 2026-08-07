@@ -148,9 +148,10 @@ content_host = NodePath("../../UI/GameShell/Content")
 cached_host = NodePath("../../UI/GameShell/Cached")
 metadata/_custom_type_script = "uid://d4e3id5vevxyy"
 
-[node name="PopupPresenter" type="Node" parent="Presenters" unique_id=1846738505 node_paths=PackedStringArray("popup_layer")]
+[node name="PopupPresenter" type="Node" parent="Presenters" unique_id=1846738505 node_paths=PackedStringArray("popup_layer", "service_registry")]
 script = ExtResource("27_popupio")
 popup_layer = NodePath("../../PopupLayer")
+service_registry = NodePath("../ServiceRegistry")
 metadata/_custom_type_script = "uid://bko2q41lh0cjc"
 
 [node name="ServiceRegistry" type="Node" parent="Presenters" unique_id=571731669 node_paths=PackedStringArray("player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees", "router")]
