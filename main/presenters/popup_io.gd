@@ -6,7 +6,7 @@ signal popup_closed(popup_name: StringName)
 
 const POPUP_SCENE := preload("res://main/popups/popup_scene.tscn")
 
-@onready var popup_base: PackedScene = preload("res://ui/features/popup/popup_ui.tscn")
+@onready var popup_base: PackedScene = preload("res://main/popups/popup_ui.tscn")
 @export var popup_layer: CanvasLayer
 @export var service_registry: ServiceRegistry
 

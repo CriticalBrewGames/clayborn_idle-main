@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PopupDescriber" format=3]
 
-[ext_resource type="Script" uid="uid://bsbl81ye7dq57" path="res://ui/features/utils/popup/popup_describer.gd" id="1_desc"]
+[ext_resource type="Script" path="res://main/popups/popup_describer.gd" id="1_desc"]
 [ext_resource type="PackedScene" uid="uid://dqplpp41f73l8" path="res://ui/features/inventory/panels/gear_panel.tscn" id="2_panel"]
 
 [resource]
@@ -10,4 +10,3 @@ popup_name = &"gear_popup"
 content = ExtResource("2_panel")
 size = Vector2(364, 570)
 position = Vector2(130, 30)
-metadata/_custom_type_script = "uid://bsbl81ye7dq57"
