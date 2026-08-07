@@ -8,6 +8,7 @@ enum Router {
 	FACTORY_FAILED = 104,
 	POPUP_PRESENTER_MISSING = 105,
 	RESOURCE_GROUP_MISSING = 106,
+	CHROME_HOST_MISSING = 107,
 }
 
 enum SceneFactory {
@@ -33,6 +34,9 @@ enum ActionDispatcher {
 	MISSING_DEPENDENCY = 404,
 	INVALID_DEPENDENCY = 405,
 	EMPTY_ACTION = 406,
-	
-	
+}
+
+enum ServiceRegistry {
+	UNKNOWN_KEY = 501,
+	INVALID_INSTANCE = 502,
 }

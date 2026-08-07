@@ -6,21 +6,21 @@ const DOMAIN: StringName = &"SceneFactory"
 
 @export var service_registry: ServiceRegistry
 
-static func instatiation_error(id: StringName, path: String) -> Result :
+static func instatiation_error(id: StringName, path: String) -> Result:
 	var err = AppError.new(
-		DOMAIN, 
+		DOMAIN,
 		AppErrorCodes.SceneFactory.INSTANTIATION_FAILED,
-		"Route presenter script did not produce a SceneBase.",
+		"Route presenter script did not produce an InjectableScene.",
 		{"route_id": id, "presenter": path},
 		AppError.Severity.ERROR
 	)
-	
+
 	ErrorBus.publish(err)
 	return Result.err(err)
 
 
 ## Creates and initializes a scene for a given Route.
-## Returns Result.ok(SceneBase) on success, or Result.err(AppError) on failure.
+## Returns Result.ok(InjectableScene) on success, or Result.err(AppError) on failure.
 func create_scene(route: Route) -> Result:
 	if route == null or route.scene == null:
 		var err := AppError.new(
@@ -32,77 +32,59 @@ func create_scene(route: Route) -> Result:
 		)
 		ErrorBus.publish(err)
 		return Result.err(err)
-	
-	var inst_error: Result = instatiation_error(route.id, route.presenter.resource_path)
-	var host: SceneBase
-	
+
+	var host: InjectableScene
+	var presenter_path := ""
 	if route.presenter != null:
+		presenter_path = route.presenter.resource_path
+		var inst_error: Result = instatiation_error(route.id, presenter_path)
 		var instance = route.presenter.new()
-		host = instance as SceneBase
-		
+		host = instance as InjectableScene
+
 		if host == null or not is_instance_valid(host):
 			if instance is Node:
 				(instance as Node).free()
 			return inst_error
+
 		var ui := route.scene.instantiate()
-		
 		if ui == null or not is_instance_valid(ui):
 			host.free()
 			return inst_error
-		
+
 		if host.has_method("mount_ui"):
 			host.mount_ui(ui)
 		else:
 			host.add_child(ui)
-	
-	host.cache_policy = route.cache_policy
-	
-	var inject_result := _inject_dependencies(host, route)
+	else:
+		var instance := route.scene.instantiate()
+		host = instance as InjectableScene
+		if host == null or not is_instance_valid(host):
+			if instance is Node:
+				(instance as Node).free()
+			return instatiation_error(route.id, route.scene.resource_path)
+
+	if host is SceneBase:
+		(host as SceneBase).cache_policy = route.cache_policy
+
+	var inject_result := inject_route_dependencies(host, route)
 	if inject_result.is_err():
 		host.free()
 		return inject_result
-	
+
 	return Result.ok(host)
 
 
-func _inject_dependencies(new_ui_node: SceneBase, route: Route) -> Result:
-	if not new_ui_node.has_method("initialize_dependencies"):
+## Injects ServiceRegistry deps listed on the Route into an existing InjectableScene.
+func inject_route_dependencies(host: InjectableScene, route: Route) -> Result:
+	if host == null or route == null:
+		return Result.ok()
+	if route.deps.is_empty():
+		host.initialize_dependencies({})
 		return Result.ok()
 
-	var dependencies_to_inject: Dictionary[StringName, Node] = {}
-	for dep_key: StringName in route.deps:
-		var res: Result = _resolve_dependency(dep_key)
-		if res.is_err():
-			return res
-			
-		dependencies_to_inject[dep_key] = res.value() as Node
+	var resolved := service_registry.resolve_dependencies(route.deps)
+	if resolved.is_err():
+		return resolved
 
-	new_ui_node.initialize_dependencies(dependencies_to_inject)
+	host.initialize_dependencies(resolved.value() as Dictionary)
 	return Result.ok()
-
-
-func _resolve_dependency(key: StringName) -> Result:
-	if not service_registry.has_service(key):
-		var err := AppError.new(
-			DOMAIN,
-			AppErrorCodes.SceneFactory.MISSING_DEPENDENCY_KEY,
-			"SceneFactory asked to resolve unknown dependency key: '%s'." % key,
-			{"requested_key": key},
-			AppError.Severity.ERROR
-		)
-		ErrorBus.publish(err)
-		return Result.err(err)
-
-	var service: Node = service_registry.get_service(key)
-	if service == null or not is_instance_valid(service):
-		var err := AppError.new(
-			DOMAIN,
-			AppErrorCodes.SceneFactory.INVALID_DEPENDENCY_INSTANCE,
-			"Dependency key '%s' resolved to a null or invalid Node instance." % key,
-			{"requested_key": key},
-			AppError.Severity.ERROR
-		)
-		ErrorBus.publish(err)
-		return Result.err(err)
-
-	return Result.ok(service)

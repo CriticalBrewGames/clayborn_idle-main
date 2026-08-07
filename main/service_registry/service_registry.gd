@@ -1,6 +1,8 @@
 class_name ServiceRegistry extends Node
 
 
+const DOMAIN: StringName = &"ServiceRegistry"
+
 @export_category("Services")
 @export var player_level_manager: PlayerSkillLevelManager
 @export var player_stat_manager: PlayerStatsManager
@@ -39,3 +41,35 @@ func get_service(service_key: StringName) -> Node:
 
 func has_service(service_key: StringName) -> bool:
 	return _services.has(service_key)
+
+
+## Resolve a list of service keys into a dependency dictionary for InjectableScene.
+func resolve_dependencies(keys: Array[StringName]) -> Result:
+	var dependencies: Dictionary[StringName, Node] = {}
+	for key: StringName in keys:
+		if not has_service(key):
+			var err := AppError.new(
+				DOMAIN,
+				AppErrorCodes.ServiceRegistry.UNKNOWN_KEY,
+				"Unknown service key: '%s'." % key,
+				{"requested_key": key},
+				AppError.Severity.ERROR
+			)
+			ErrorBus.publish(err)
+			return Result.err(err)
+
+		var service: Node = get_service(key)
+		if service == null or not is_instance_valid(service):
+			var err := AppError.new(
+				DOMAIN,
+				AppErrorCodes.ServiceRegistry.INVALID_INSTANCE,
+				"Service key '%s' resolved to a null or invalid Node." % key,
+				{"requested_key": key},
+				AppError.Severity.ERROR
+			)
+			ErrorBus.publish(err)
+			return Result.err(err)
+
+		dependencies[key] = service
+
+	return Result.ok(dependencies)

@@ -18,15 +18,12 @@
 [ext_resource type="Script" uid="uid://75puvfoe0ud" path="res://assetlib/gameplay/schemas/entity_stats.gd" id="17_estat"]
 [ext_resource type="Resource" uid="uid://cjbfdub8fu3tx" path="res://assetlib/gameplay/groups/quest_group.tres" id="18_qgroup"]
 [ext_resource type="Resource" uid="uid://d2ynkerx4df5i" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
-[ext_resource type="PackedScene" uid="uid://d0koh2gqejhhh" path="res://ui/features/side_bar/side_bar.tscn" id="20_sidebar"]
 [ext_resource type="Script" uid="uid://b5yih4jd27axh" path="res://main/router/router.gd" id="21_router"]
 [ext_resource type="Script" uid="uid://cx3hjrupr58u1" path="res://main/service_registry/service_registry.gd" id="22_oagth"]
 [ext_resource type="Resource" uid="uid://w7qcdvv67ppt" path="res://main/router/routes.tres" id="22_routes"]
 [ext_resource type="Script" uid="uid://bdak4eqw5ydr8" path="res://main/action_dispatcher/action_dispatcher.gd" id="23_n53tw"]
-[ext_resource type="PackedScene" uid="uid://dju1mgch30u17" path="res://ui/features/left_side_bar/left_side_bar.tscn" id="26_d8vpj"]
+[ext_resource type="PackedScene" path="res://main/scenes/game_shell.tscn" id="26_shell"]
 [ext_resource type="Script" uid="uid://bko2q41lh0cjc" path="res://main/presenters/popup_io.gd" id="27_popupio"]
-
-[sub_resource type="GDScript" id="GDScript_re7it"]
 
 [sub_resource type="Resource" id="Resource_base_stats"]
 script = ExtResource("17_estat")
@@ -74,19 +71,12 @@ quest_milestones = NodePath("../QuestMilestones")
 player_skill_manager = NodePath("../PlayerSkillLevelManager")
 player_resourse_manager = NodePath("../PlayerResourceManager")
 activity_manager = NodePath("../ActivityManager")
-router = NodePath("../Router")
+router = NodePath("../Presenters/Router")
 dynamic_inventory_storage = NodePath("../DynamicInventoryStorage")
 inventory = NodePath("../Inventory")
 
 [node name="DynamicInventoryStorage" type="Node" parent="." unique_id=13542999]
 script = ExtResource("4_dyn")
-
-[node name="Router" type="Node" parent="." unique_id=876505522]
-script = ExtResource("21_router")
-routes_group = ExtResource("22_routes")
-
-[node name="PayloadResolver" type="Node" parent="." unique_id=654321098]
-script = SubResource("GDScript_re7it")
 
 [node name="MonsterMilestones" type="Node" parent="." unique_id=83930578]
 script = ExtResource("6_monster")
@@ -131,19 +121,20 @@ script = ExtResource("15_act")
 
 [node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("panel", "player_stat_manager", "player_resource_manager", "effect_manager")]
 script = ExtResource("16_inv")
-panel = NodePath("../UI/HBox/Side")
+panel = NodePath("../UI/GameShell")
 player_stat_manager = NodePath("../PlayerStatsManager")
 player_resource_manager = NodePath("../PlayerResourceManager")
 effect_manager = NodePath("../EffectManager")
 
 [node name="Presenters" type="Node" parent="." unique_id=2018624532]
 
-[node name="Router" type="Node" parent="Presenters" unique_id=1052272953 node_paths=PackedStringArray("scene_factory", "cache_manager", "popup_presenter")]
+[node name="Router" type="Node" parent="Presenters" unique_id=1052272953 node_paths=PackedStringArray("scene_factory", "cache_manager", "popup_presenter", "action_dispatcher")]
 script = ExtResource("21_router")
 scene_factory = NodePath("../SceneFactory")
 cache_manager = NodePath("../CacheManager")
 popup_presenter = NodePath("../PopupPresenter")
 routes_group = ExtResource("22_routes")
+action_dispatcher = NodePath("../ActionDispatcher")
 metadata/_custom_type_script = "uid://b5yih4jd27axh"
 
 [node name="SceneFactory" type="Node" parent="Presenters" unique_id=1646553285 node_paths=PackedStringArray("service_registry")]
@@ -153,13 +144,14 @@ metadata/_custom_type_script = "uid://15hqnyvka0i3"
 
 [node name="CacheManager" type="Node" parent="Presenters" unique_id=1480867509 node_paths=PackedStringArray("content_host", "cached_host")]
 script = ExtResource("3_cache")
-content_host = NodePath("../../UI/HBox/Content")
-cached_host = NodePath("../../UI/HBox/Cached")
+content_host = NodePath("../../UI/GameShell/Content")
+cached_host = NodePath("../../UI/GameShell/Cached")
 metadata/_custom_type_script = "uid://d4e3id5vevxyy"
 
-[node name="PopupPresenter" type="Node" parent="Presenters" unique_id=1846738505 node_paths=PackedStringArray("popup_layer")]
+[node name="PopupPresenter" type="Node" parent="Presenters" unique_id=1846738505 node_paths=PackedStringArray("popup_layer", "service_registry")]
 script = ExtResource("27_popupio")
 popup_layer = NodePath("../../PopupLayer")
+service_registry = NodePath("../ServiceRegistry")
 metadata/_custom_type_script = "uid://bko2q41lh0cjc"
 
 [node name="ServiceRegistry" type="Node" parent="Presenters" unique_id=571731669 node_paths=PackedStringArray("player_level_manager", "player_stat_manager", "player_resource_manager", "activity_manager", "quest_milestones", "monster_milestones", "dynamic_inventory_storage", "effect_queue", "effect_manager", "skill_trees", "router")]
@@ -177,8 +169,9 @@ skill_trees = NodePath("../../SkillTrees")
 router = NodePath("../Router")
 metadata/_custom_type_script = "uid://cx3hjrupr58u1"
 
-[node name="ActionDispatcher" type="Node" parent="Presenters" unique_id=1050959138]
+[node name="ActionDispatcher" type="Node" parent="Presenters" unique_id=1050959138 node_paths=PackedStringArray("service_registry")]
 script = ExtResource("23_n53tw")
+service_registry = NodePath("../ServiceRegistry")
 metadata/_custom_type_script = "uid://bdak4eqw5ydr8"
 
 [node name="UI" type="Control" parent="." unique_id=816004884]
@@ -189,33 +182,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBox" type="HBoxContainer" parent="UI" unique_id=303341761]
+[node name="GameShell" parent="UI" unique_id=303341761 instance=ExtResource("26_shell") node_paths=PackedStringArray("router")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="SideBar" parent="UI/HBox" unique_id=1231372591 instance=ExtResource("20_sidebar")]
-custom_minimum_size = Vector2(120, 0)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Cached" type="Control" parent="UI/HBox" unique_id=999667530]
-visible = false
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Content" type="Control" parent="UI/HBox" unique_id=2068994799]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Side" parent="UI/HBox" unique_id=1096975682 instance=ExtResource("26_d8vpj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.4
+router = NodePath("../../Presenters/Router")
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=602217553]
 layer = 10

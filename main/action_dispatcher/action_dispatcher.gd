@@ -25,19 +25,19 @@ func _load_actions() -> void:
 	group.load_all_into(loaded)
 	for item in loaded:
 		var def := item as ActionDef
-		if def == null or def.handler_script == null:
+		if def == null or def.execution_script == null:
 			continue
 
 		_by_id[def.id] = def
 		for alias in def.aliases:
 			_by_id[alias] = def
 
-		var snippet := def.handler_script.new() as Snippet
+		var snippet := def.execution_script.new() as Snippet
 		if snippet == null:
 			var err := AppError.new(
 				DOMAIN,
 				AppErrorCodes.ActionDispatcher.INVALID_HANDLER,
-				"handler_script for '%s' does not extend Snippet." % def.id,
+				"execution_script for '%s' does not extend Snippet." % def.id,
 				{"action": def.id},
 				AppError.Severity.ERROR
 			)
@@ -47,7 +47,7 @@ func _load_actions() -> void:
 		var deps: Dictionary[StringName, Node] = {}
 		var deps_ok := true
 		for key: StringName in def.deps:
-			if not service_registry.has_service(key):
+			if service_registry == null or not service_registry.has_service(key):
 				var err := AppError.new(
 					DOMAIN,
 					AppErrorCodes.ActionDispatcher.MISSING_DEPENDENCY,

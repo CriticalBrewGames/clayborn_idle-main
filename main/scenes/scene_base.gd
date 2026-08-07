@@ -1,11 +1,10 @@
-class_name SceneBase extends Node
+## Content page base: cache policy, processing, and destroy lifecycle on top of InjectableScene.
+class_name SceneBase
+extends InjectableScene
 
 signal destroy_request(scene_to_destroy: SceneBase)
-## Delayed destroy only destory the scene if it's cached/next time beeing cached
+## Delayed destroy only destroys the scene if it's cached / next time being cached.
 signal delayed_destroy(scene: SceneBase)
-## Emitted by content scenes that want the Router to open another payload.
-signal new_page_request(payload: StringName, content_id: String)
-signal action_request(action: StringName, parms: Dictionary)
 
 var cache_policy: Route.CachePolicy = Route.CachePolicy.KEEP_IF_PROCESSING
 var is_pending_destruction: bool = false
@@ -23,33 +22,11 @@ var is_node_processing: bool:
 			request_delayed_destroy()
 
 
-func _ready() -> void:
-	var buttons = find_children("", "PayloadButton", true, false)
-	for button in buttons:
-		if not button.button_export:
-			continue
-		match button.handleing:
-			PayloadButton.Handleing.REQUEST:
-				button.payload_pressed.connect(new_page_request.emit)
-			PayloadButton.Handleing.ACTION:
-				button.action_request.connect(action_request.emit)
-
-
-func send_request(payload: StringName, content_id: String = ""):
-	new_page_request.emit(payload, content_id)
-
-func send_action(payload: StringName, parms: Dictionary = {}):
-	action_request.emit(payload, parms)
-
-
-func initialize_dependencies(dependencies: Dictionary):
+func connect_method_to_page_request(_signal_name: StringName, _callable: Callable, _flags: int = 0) -> void:
 	pass
 
 
-func connect_method_to_page_request(signal_name: StringName, callable: Callable, flags: int = 0):
-	pass
-
-func autostart(_content_id: String):
+func autostart(_content_id: String) -> void:
 	pass
 
 
