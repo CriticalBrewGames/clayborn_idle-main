@@ -16,17 +16,24 @@ UI side-bar / inventory HUD buttons emit small `StringName` payloads (`payload_p
 
 Route table: `main/router/routes.tres` → `main/router/routes/*.tres`.
 
-Chrome routes (`RouteType.CHROME`, always kept):
-- `side_bar.tres` → `side_bar_chrome.tscn` (UI `side_bar.tscn` + deps)
-- `left_side.tres` → `left_side_chrome.tscn` (UI `left_side_bar.tscn` + deps)
+Chrome routes (`RouteType.CHROME`, always kept) — packed presenter+UI, scene-only:
+- `side_bar.tres` → `side_bar_chrome.tscn` (`SideBarScene` + `$SideBar` UI)
+- `left_side.tres` → `left_side_chrome.tscn` (`LeftSideScene` + `$Side` UI)
 
 Boot: GameShell registers `SideBarHost` / `SideHost` with Router, then `navigate(&"side_bar")` and `navigate(&"left_side")`. Content pages still use CacheManager Content / Cached hosts under GameShell.
 
 Flow: chrome / content `new_page_request` → `Router.navigate` → `SceneFactory.create_scene` (deps from `ServiceRegistry`) → CacheManager (SCENE) or chrome host (CHROME) or PopupIo (POPUP). `action_request` → `ActionDispatcher`.
 
-Hierarchy: `InjectableScene` (DI + outbound signals) ← `SceneBase` (cache/lifecycle for content) ; chrome (`SideBarScene` / `LeftSideScene` / `GameShell`) extends `InjectableScene` directly.
+Hierarchy (packed when the pair is stable):
+```
+Host Control (layout slot)
+└── InjectableScene / SceneBase (Node: DI + signals + logic)
+    └── UI Control (known child, known API)
+```
+Chrome (`SideBarScene` / `LeftSideScene` / `GameShell`) extends `InjectableScene` directly. Typed `$` paths push DTOs into UI; PayloadButtons talk to InjectableScene — no `_ui` hunting / `has_method` / `mount_ui` for fixed pairs.
 
-Popups: Main `PopupUi` (window chrome) → `PopupScene` (`InjectableScene`) → content PackedScene (UI panels). `PopupIoPresenter` injects `route.deps` via `ServiceRegistry.resolve_dependencies`; Router binds popup outbound signals.
+Popups (packed): `route.scene` → `main/popups/packed/*_popup_chrome.tscn` =
+`PopupUi` → `PopupScene` (`InjectableScene`) → content. `PopupIoPresenter` instantiates the packed scene and injects `route.deps`. `PopupDescriber` + `mount_ui` remain only for runtime shell/content pairing.
 
 ## Smoke path
 
