@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://co5ok1mm2s7vu"]
+[gd_scene format=3 uid="uid://co5ok1mm2s7vu"]
 
-[ext_resource type="Shader" uid="uid://ck1ekt870gdvj" path="res://assets/shaders/drop_shadow.gdshader" id="2_bua77"]
+[ext_resource type="Shader" uid="uid://doa3xqg55y0n1" path="res://assetlib/art/shaders/inventory/drop_shadow.gdshader" id="2_bua77"]
 [ext_resource type="Script" uid="uid://b4hj2iu7dr5vo" path="res://addons/wyvernbox/view_extra/item_stack_view.gd" id="3"]
 
 [sub_resource type="Gradient" id="Gradient_wd551"]
@@ -24,7 +24,7 @@ font_size = 14
 outline_size = 4
 outline_color = Color(0, 0, 0, 0.752941)
 
-[node name="Item" type="Control"]
+[node name="Item" type="Control" unique_id=1107339602]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 72.0
@@ -33,7 +33,7 @@ focus_mode = 1
 mouse_default_cursor_shape = 2
 script = ExtResource("3")
 
-[node name="BackColor" type="TextureRect" parent="."]
+[node name="BackColor" type="TextureRect" parent="." unique_id=219735144]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -49,7 +49,7 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_kjert")
 expand_mode = 1
 
-[node name="Crop" type="Control" parent="."]
+[node name="Crop" type="Control" parent="." unique_id=1207799372]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,7 +58,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Center" type="Control" parent="Crop"]
+[node name="Center" type="Control" parent="Crop" unique_id=663889160]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -68,11 +68,11 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Texture" type="Sprite2D" parent="Crop/Center"]
+[node name="Texture" type="Sprite2D" parent="Crop/Center" unique_id=638086016]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_inanc")
 
-[node name="Count" type="Label" parent="." groups=["scalable_text"]]
+[node name="Count" type="Label" parent="." unique_id=877837976 groups=["scalable_text"]]
 unique_name_in_owner = true
 show_behind_parent = true
 z_index = 1
