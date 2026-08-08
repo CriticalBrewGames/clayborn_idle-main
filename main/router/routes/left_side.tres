@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Route" format=3]
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://bjy8adb8780h7"]
 
-[ext_resource type="Script" path="res://main/router/route.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://main/scenes/chrome/left_side_chrome.tscn" id="1_scene"]
+[ext_resource type="Script" uid="uid://di3e3d7uc5yis" path="res://main/router/route.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")

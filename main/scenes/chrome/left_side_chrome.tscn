@@ -1,14 +1,15 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://dqp78dfhrse1f"]
 
-[ext_resource type="Script" path="res://main/scenes/chrome/left_side_scene.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://csxbrxruorygo" path="res://main/scenes/chrome/left_side_scene.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://dju1mgch30u17" path="res://ui/features/left_side_bar/left_side_bar.tscn" id="2_ui"]
+[ext_resource type="Script" uid="uid://bvj5mj58r47o7" path="res://main/inventories/inventory_injector.gd" id="3_jeovd"]
 
-[node name="LeftSideChrome" type="Node"]
+[node name="LeftSideChrome" type="Node" unique_id=1876382083]
 script = ExtResource("1_script")
 
-[node name="Side" parent="." instance=ExtResource("2_ui")]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Side" parent="." unique_id=195908939 instance=ExtResource("2_ui")]
+
+[node name="InventoryInjector" type="Node" parent="." unique_id=1187473909 node_paths=PackedStringArray("ui_to_look")]
+script = ExtResource("3_jeovd")
+ui_to_look = NodePath("../Side")
+metadata/_custom_type_script = "uid://bvj5mj58r47o7"

@@ -1,27 +1,23 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://b2s5kjn3t8hu8"]
 
 [ext_resource type="PackedScene" uid="uid://w6yn774oymie" path="res://main/popups/popup_ui.tscn" id="1_ui"]
 [ext_resource type="PackedScene" path="res://main/popups/popup_scene.tscn" id="2_scene"]
 [ext_resource type="PackedScene" uid="uid://dj5ljfjpbu2tu" path="res://ui/features/inventory/panels/inventory_bag_panel.tscn" id="3_content"]
 
-[node name="InventoryPopupChrome" instance=ExtResource("1_ui")]
+[node name="InventoryPopupChrome" unique_id=1275006392 instance=ExtResource("1_ui")]
+offset_left = 130.0
+offset_top = 60.0
+offset_right = 494.0
+offset_bottom = 470.0
 popup_name = &"inventory_popup"
-offset_right = 364.0
-offset_bottom = 410.0
-size = Vector2(364, 410)
-position = Vector2(130, 60)
 
 [node name="Label" parent="TilePanel" index="0"]
 text = "INVENTORY_POPUP"
 
-[node name="PopupScene" parent="ContentHost" index="0" instance=ExtResource("2_scene")]
-
-[node name="InventoryBagPanel" parent="ContentHost/PopupScene" index="0" instance=ExtResource("3_content")]
+[node name="PopupScene" parent="ContentHost" index="0" unique_id=1068477838 instance=ExtResource("2_scene")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+
+[node name="InventoryBagPanel" parent="ContentHost/PopupScene" index="0" unique_id=1186721767 instance=ExtResource("3_content")]
+layout_mode = 1
 size_flags_horizontal = 3
 size_flags_vertical = 3

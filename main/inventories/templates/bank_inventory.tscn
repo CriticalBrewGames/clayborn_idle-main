@@ -40,6 +40,7 @@ contents = SubResource("Resource_08xvb")
 item_scene = ExtResource("3_xvrsb")
 cell_size = Vector2(32, 32)
 selected_item_style = ExtResource("4_kaylb")
+inventory_name = null
 metadata/_custom_type_script = "uid://bkl7kfiyxsb8h"
 
 [node name="Cells" type="GridContainer" parent="." unique_id=1504112639]

@@ -117,8 +117,11 @@ signal selection_out_of_bounds(old_cell : Vector2, direction : Vector2)
 @export_group("Singleton")
 
 @export var autoload: bool = false
-@export var autoload_name: String
+@export var autoload_name: String = &""
 
+
+@export_group("Injection")
+@export var inventory_name: StringName
 
 ## The latest autosave time, in seconds since startup.
 var last_autosave_sec := -1.0
