@@ -14,8 +14,8 @@ func _auto_inject_all() -> void:
 	for host in _collect_templates():
 		if host.template_name.is_empty():
 			continue
-		var scene: PackedScene = InventoryMap.INV_MAP.get(StringName(host.template_name))
-		if scene == null:
+		var inventory_node = _unwrap_scene(InventoryMap.INV_MAP.get(StringName(host.template_name)))
+		if inventory_node == null:
 			_publish(
 				AppErrorCodes.InventoryInjector.SCENE_NOT_MAPPED,
 				"No scene mapped for '%s'." % host.template_name,
@@ -23,13 +23,21 @@ func _auto_inject_all() -> void:
 				AppError.Severity.WARNING
 			)
 			continue
-		if host.inject_inventory(scene) == null:
+		if host.inject_inventory(inventory_node) == null:
 			_publish(
 				AppErrorCodes.InventoryInjector.INJECT_FAILED,
 				"Inject failed for '%s'." % host.template_name,
 				{"template_name": host.template_name},
 				AppError.Severity.ERROR
 			)
+
+
+func _unwrap_scene(packed_scene: PackedScene) -> InventoryView:
+	var instance: Node = packed_scene.instantiate()
+	if not instance is InventoryView:
+		return instance.get_child(0)
+	return instance
+
 
 func _collect_templates() -> Array[Node]:
 	return ui_to_look.find_children("", "WyvenboxTemplate", true, false)

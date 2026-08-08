@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c641xgnl48ej"]
+
+[ext_resource type="PackedScene" uid="uid://dk2b3ordhblc2" path="res://addons/wyvernbox_prefabs/inventories/grid_inventory.tscn" id="1_tlnwy"]
+[ext_resource type="Script" uid="uid://x44616hdokxc" path="res://addons/wyvernbox/inventories/grid_inventory.gd" id="2_svfep"]
+
+[sub_resource type="Resource" id="Resource_511s3"]
+script = ExtResource("2_svfep")
+height = 8
+width = 9
+metadata/_custom_type_script = "uid://x44616hdokxc"
+
+[node name="PlayerInventory" type="Node" unique_id=1377546689]
+
+[node name="PlayerInventory" parent="." unique_id=1439983781 instance=ExtResource("1_tlnwy")]
+custom_minimum_size = Vector2(306, 272)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1278.5
+offset_top = -828.0
+offset_right = -972.5
+offset_bottom = -556.0
+grow_horizontal = 2
+grow_vertical = 2
+inventory = SubResource("Resource_511s3")
+cell_size = Vector2(34, 34)

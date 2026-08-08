@@ -1,0 +1,361 @@
+[gd_scene format=3 uid="uid://bsoskda26liof"]
+
+[ext_resource type="Script" uid="uid://bkl7kfiyxsb8h" path="res://addons/wyvernbox/inventory_view.gd" id="1_oyxa7"]
+[ext_resource type="Script" uid="uid://cl4vvwkdw07v6" path="res://addons/wyvernbox/inventories/restricted_inventory.gd" id="2_i682r"]
+[ext_resource type="PackedScene" uid="uid://co5ok1mm2s7vu" path="res://addons/wyvernbox_prefabs/item_stack_view.tscn" id="3_7udw2"]
+[ext_resource type="StyleBox" uid="uid://cqx3opxr50d2o" path="res://addons/wyvernbox_prefabs/graphics/selected_cell.tres" id="4_d2ob5"]
+[ext_resource type="StyleBox" uid="uid://ctilmg3au4kq6" path="res://assets/ui/equipment_slots/gear_slot.tres" id="5_6pg6o"]
+[ext_resource type="Texture2D" uid="uid://dxecs61bulvsr" path="res://assets/equip_icons/helmet.svg" id="5_oyxa7"]
+[ext_resource type="Texture2D" uid="uid://qvicskf0j7fx" path="res://assets/equip_icons/body.svg" id="6_uoxdf"]
+[ext_resource type="Texture2D" uid="uid://bnp62xq31hslt" path="res://assets/equip_icons/leg.svg" id="7_4sly0"]
+[ext_resource type="Texture2D" uid="uid://u54xpnaxwjm2" path="res://assets/equip_icons/gloves.svg" id="8_73e8j"]
+[ext_resource type="Texture2D" uid="uid://datk86r0n7464" path="res://assets/equip_icons/boots.svg" id="9_ibq8q"]
+[ext_resource type="Texture2D" uid="uid://p3hqkwdypa5i" path="res://assets/equip_icons/main_hand.svg" id="10_2d3tt"]
+[ext_resource type="Texture2D" uid="uid://di517674pjmuj" path="res://assets/equip_icons/off_hand.svg" id="11_ucqqu"]
+[ext_resource type="Texture2D" uid="uid://duovx48m5fb8r" path="res://assets/equip_icons/ring.svg" id="12_6pg6o"]
+[ext_resource type="Texture2D" uid="uid://bia6bgafu73v4" path="res://assets/equip_icons/necklace.svg" id="13_f1p3b"]
+[ext_resource type="StyleBox" uid="uid://bikejrsy4bsqu" path="res://assets/ui/equipment_slots/gear_slot_small.tres" id="13_se26b"]
+
+[sub_resource type="Resource" id="Resource_4sly0"]
+script = ExtResource("2_i682r")
+allow_rotation = true
+restricted_to_types = Array[int]([262144, 524288, 1048576, 262144, 4194304, 65536, 131072, 8388608, 8388608, 16777216])
+width = 10
+metadata/_custom_type_script = "uid://cl4vvwkdw07v6"
+
+[node name="InventoryView" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -152.5
+offset_right = 208.0
+offset_bottom = 152.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oyxa7")
+inventory = SubResource("Resource_4sly0")
+item_scene = ExtResource("3_7udw2")
+selected_item_style = ExtResource("4_d2ob5")
+metadata/_custom_type_script = "uid://bkl7kfiyxsb8h"
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cells" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Helmet" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -31.0
+offset_top = 9.5
+offset_right = 35.0
+offset_bottom = 75.5
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("5_6pg6o")
+
+[node name="Icon" type="TextureRect" parent="Cells/Helmet"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_oyxa7")
+stretch_mode = 3
+
+[node name="Body" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.0
+offset_top = 86.5
+offset_right = 37.0
+offset_bottom = 188.5
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("5_6pg6o")
+
+[node name="Icon" type="TextureRect" parent="Cells/Body"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -41.0
+offset_right = 27.0
+offset_bottom = 42.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_uoxdf")
+stretch_mode = 3
+
+[node name="Leg" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.0
+offset_top = 199.0
+offset_right = 37.0
+offset_bottom = 301.0
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("5_6pg6o")
+
+[node name="Icon" type="TextureRect" parent="Cells/Leg"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -33.0
+offset_right = 25.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_4sly0")
+stretch_mode = 3
+
+[node name="Glove" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 42.0
+offset_top = 228.5
+offset_right = 108.0
+offset_bottom = 294.5
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("5_6pg6o")
+
+[node name="Icon" type="TextureRect" parent="Cells/Glove"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_73e8j")
+stretch_mode = 3
+
+[node name="Boots" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -103.0
+offset_top = 228.0
+offset_right = -37.0
+offset_bottom = 294.0
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("5_6pg6o")
+
+[node name="Icon" type="TextureRect" parent="Cells/Boots"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -21.0
+offset_right = 23.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_ibq8q")
+stretch_mode = 3
+
+[node name="MHand" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -138.0
+offset_top = 84.0
+offset_right = -42.0
+offset_bottom = 212.0
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("5_6pg6o")
+
+[node name="Icon" type="TextureRect" parent="Cells/MHand"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.5
+offset_top = -23.5
+offset_right = 25.5
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_2d3tt")
+stretch_mode = 3
+
+[node name="OffHand" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 47.0
+offset_top = 80.0
+offset_right = 143.0
+offset_bottom = 208.0
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("5_6pg6o")
+
+[node name="Icon" type="TextureRect" parent="Cells/OffHand"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -23.0
+offset_right = 26.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_ucqqu")
+stretch_mode = 3
+
+[node name="Ring" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 113.0
+offset_top = 242.0
+offset_right = 151.0
+offset_bottom = 280.0
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("13_se26b")
+
+[node name="Icon" type="TextureRect" parent="Cells/Ring"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -24.0
+offset_right = 26.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_6pg6o")
+stretch_mode = 3
+
+[node name="Ring2" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -145.0
+offset_top = 244.0
+offset_right = -107.0
+offset_bottom = 282.0
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("13_se26b")
+
+[node name="Icon" type="TextureRect" parent="Cells/Ring2"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -24.0
+offset_right = 26.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_6pg6o")
+stretch_mode = 3
+
+[node name="Amulet" type="Panel" parent="Cells"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 39.0
+offset_right = -42.0
+offset_bottom = 77.0
+grow_horizontal = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("13_se26b")
+
+[node name="Icon" type="TextureRect" parent="Cells/Amulet"]
+modulate = Color(1, 1, 1, 0.0980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -17.5
+offset_top = -15.5
+offset_right = 17.5
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_f1p3b")
+stretch_mode = 3
