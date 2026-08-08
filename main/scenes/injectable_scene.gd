@@ -1,5 +1,8 @@
 ## Shared DI + outbound spine for content pages and chrome.
 ## SceneBase adds cache/lifecycle; chrome extends this directly.
+## Contract: SceneFactory / PopupIo call initialize_dependencies before add_child
+## so stored deps are available when _ready runs. Prefer storing in
+## initialize_dependencies and applying UI/core wiring from _ready.
 class_name InjectableScene
 extends Node
 
@@ -43,5 +46,7 @@ func send_action(action: StringName, params: Dictionary = {}) -> void:
 	action_request.emit(action, params)
 
 
+## Inject ServiceRegistry deps before this node enters the tree.
+## Override to store references; apply child/core wiring from _ready.
 func initialize_dependencies(_dependencies: Dictionary) -> void:
 	pass
