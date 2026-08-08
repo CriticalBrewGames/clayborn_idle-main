@@ -103,6 +103,8 @@ func _open_packed(route: Route) -> Result:
 
 	popup_layer.add_child(popup)
 	popup.close_pressed.connect(_on_popup_close_pressed)
+	if route.popup_describer != null:
+		popup.apply_describer(route.popup_describer)
 	_popups[popup_key] = popup
 	_injectables[popup_key] = injectable
 
@@ -123,7 +125,7 @@ func _reopen_packed(route: Route, popup_key: StringName) -> Result:
 	if inject_result.is_err():
 		return inject_result
 
-	live_popup.reset_popup()
+	live_popup.reset_popup(route.popup_describer)
 	popup_opened.emit(popup_key, live_popup.get_content())
 	return Result.ok(injectable)
 

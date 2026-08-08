@@ -1,10 +1,16 @@
 ## Content page base: cache policy, processing, and destroy lifecycle on top of InjectableScene.
+## Packed with UI as a child (InjectableScene → UI Control), same layering as chrome/popups.
 class_name SceneBase
 extends InjectableScene
+
+enum SceneType { COMBAT, CRAFTING, QUESTS, SHOP, BANK, BESTIARY, OTHER }
 
 signal destroy_request(scene_to_destroy: SceneBase)
 ## Delayed destroy only destroys the scene if it's cached / next time being cached.
 signal delayed_destroy(scene: SceneBase)
+
+@export var scene_type: SceneType = SceneType.OTHER
+@export var activity_type: ActivityManager.ActivityType = ActivityManager.ActivityType.NONE
 
 var cache_policy: Route.CachePolicy = Route.CachePolicy.KEEP_IF_PROCESSING
 var is_pending_destruction: bool = false

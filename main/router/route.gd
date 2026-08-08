@@ -16,7 +16,7 @@ enum RouteType {
 @export var id: StringName
 ## Packed presenter+UI (chrome/content) or packed PopupUi→InjectableScene→content (popups).
 @export var scene: PackedScene
-## Optional. Runtime popup assembly only — prefer packed `scene` when the pair is fixed.
+## Optional. Runtime popup assembly metadata; also applied to packed popups for title/size/name.
 @export var popup_describer: PopupDescriber
 @export var deps: Array[StringName] = []
 @export var aliases: Array[StringName] = []

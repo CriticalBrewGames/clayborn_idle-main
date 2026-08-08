@@ -1,7 +1,8 @@
 class_name PopupLinks extends Node
 
-## Legacy payload → describer map. Stable popups now use packed Route.scene;
-## keep describers available for tools / runtime assembly fallbacks.
+## Payload → describer map used as Route.popup_describer sources / runtime fallbacks.
+## Stable popups prefer packed Route.scene; describers still ride on the Route for
+## window chrome (title/size/name) and optional describer-only assembly.
 
 
 static var PAYLOAD_POPUP_LINKS: Dictionary[StringName, PopupDescriber] = {

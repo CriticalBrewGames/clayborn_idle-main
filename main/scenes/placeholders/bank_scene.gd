@@ -1,7 +1,6 @@
 extends SceneBase
-## Bank host: mounts UI bank template and registers Bank InventoryView with DynamicInventoryStorage.
-
-const BANK_TEMPLATE := preload("res://ui/features/bank/bank_template.tscn")
+## Bank host: packed UI bank template + Bank InventoryView registered with DynamicInventoryStorage.
+## Packed as InjectableScene → $BankTemplate (see bank_scene.tscn).
 
 var dynamic_inventory_storage: DynamicInventoryStorage
 var bank_view: InventoryView
@@ -10,13 +9,17 @@ var _ui: Control
 
 func _ready() -> void:
 	scene_type = SceneType.BANK
-	_ui = BANK_TEMPLATE.instantiate()
-	add_child(_ui)
+	_ui = get_node_or_null("BankTemplate") as Control
 	_mount_bank()
+	_apply_dependencies()
 
 
 func initialize_dependencies(dependencies: Dictionary) -> void:
+	## Called before entering the tree; store only. Wiring runs from _ready via _apply_dependencies.
 	dynamic_inventory_storage = dependencies.get("dynamic_inventory_storage")
+
+
+func _apply_dependencies() -> void:
 	if dynamic_inventory_storage and bank_view:
 		dynamic_inventory_storage.parse_inventory(bank_view)
 

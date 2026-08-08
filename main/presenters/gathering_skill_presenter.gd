@@ -1,8 +1,7 @@
-## Composes Core gathering controllers with UI skill_template for a skill_id.
+## Composes Core gathering controllers with packed UI skill_template for a skill_id.
+## Packed as InjectableScene → $SkillTemplate (see placeholders/*_scene.tscn).
 extends SceneBase
 class_name GatheringSkillPresenter
-
-const SKILL_TEMPLATE := preload("res://ui/features/skills/skill_template.tscn")
 
 @export var skill_id: String = "mining"
 @export var cards_group: ResourceGroup
@@ -26,10 +25,10 @@ var _side_bar: Node
 func _ready() -> void:
 	scene_type = SceneType.CRAFTING
 	activity_type = ActivityManager.ActivityType.CRAFTING
-	_ui = SKILL_TEMPLATE.instantiate()
-	add_child(_ui)
+	_ui = get_node_or_null("SkillTemplate") as Control
 	_build_core_stack()
 	_load_cards()
+	_apply_dependencies()
 
 
 func _build_core_stack() -> void:
@@ -109,11 +108,20 @@ func _find_cards_grid() -> GridContainer:
 
 
 func initialize_dependencies(dependencies: Dictionary) -> void:
+	## Called before entering the tree; store only. Wiring runs from _ready via _apply_dependencies.
 	activity_manager = dependencies.get("activity_manager")
 	player_level_manager = dependencies.get("player_level_manager")
 	quest_milestones = dependencies.get("quest_milestones")
 	skill_trees = dependencies.get("skill_trees")
-	scene_controller.initialize_dependencies(dependencies)
+
+
+func _apply_dependencies() -> void:
+	if scene_controller:
+		scene_controller.initialize_dependencies({
+			"activity_manager": activity_manager,
+			"player_level_manager": player_level_manager,
+			"skill_trees": skill_trees,
+		})
 
 	if player_level_manager:
 		_update_header()
@@ -128,10 +136,9 @@ func initialize_dependencies(dependencies: Dictionary) -> void:
 		if card.has_method("setup_xp_rewards"):
 			card.setup_xp_rewards(player_level_manager)
 
-	if skill_trees and player_level_manager:
+	if skill_trees and player_level_manager and gathering_presenter:
 		var saved_tree: Array = skill_trees.get_skill_tree(skill_id)
 		if not saved_tree.is_empty():
-			# Bonuses already persisted; refresh display from empty attribs until tree UI opens.
 			gathering_presenter.refresh_all_cards(_cards)
 
 	_try_mount_skill_tree()

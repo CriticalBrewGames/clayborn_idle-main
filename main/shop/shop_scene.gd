@@ -1,8 +1,8 @@
-## Shop scene controller: hosts UI shop template, sell inventories, and buy stock cards.
+## Shop scene controller: packed UI shop template, sell inventories, and buy stock cards.
+## Packed as InjectableScene → $ShopTemplate (see shop_scene.tscn).
 extends SceneBase
 class_name ShopSceneController
 
-const SHOP_TEMPLATE := preload("res://ui/features/shop/shop_template.tscn")
 const CARD := preload("res://ui/features/shop/widgets/shop_item_card/shop_item_card.tscn")
 const GOLD_ITEM := preload("res://assetlib/gameplay/definitions/items/gold.tres")
 
@@ -50,8 +50,7 @@ var _communicator: InventoryCommunicator
 
 func _ready() -> void:
 	scene_type = SceneType.SHOP
-	_ui = SHOP_TEMPLATE.instantiate()
-	add_child(_ui)
+	_ui = get_node_or_null("ShopTemplate") as Control
 	_communicator = InventoryCommunicator.new()
 	_communicator.name = "ShopBuyCommunicator"
 	_communicator.target = "PlayerInventory"
