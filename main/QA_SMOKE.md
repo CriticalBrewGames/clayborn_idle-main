@@ -20,6 +20,10 @@ Chrome routes (`RouteType.CHROME`, always kept) — packed presenter+UI, scene-o
 - `side_bar.tres` → `side_bar_chrome.tscn` (`SideBarScene` + `$SideBar` UI)
 - `left_side.tres` → `left_side_chrome.tscn` (`LeftSideScene` + `$Side` UI)
 
+Content routes (`RouteType.SCENE`) — packed presenter+UI the same way:
+- gathering skills → `placeholders/{mining,smithing,fishing,cooking,thief}_scene.tscn` (`GatheringSkillPresenter` + `$SkillTemplate`)
+- combat / quest / bank / bestiary / shop → matching packed scenes with typed UI children
+
 Boot: GameShell registers `SideBarHost` / `SideHost` with Router, then `navigate(&"side_bar")` and `navigate(&"left_side")`. Content pages still use CacheManager Content / Cached hosts under GameShell.
 
 Flow: chrome / content `new_page_request` → `Router.navigate` → `SceneFactory.create_scene` (deps from `ServiceRegistry`) → CacheManager (SCENE) or chrome host (CHROME) or PopupIo (POPUP). `action_request` → `ActionDispatcher`.
@@ -30,10 +34,10 @@ Host Control (layout slot)
 └── InjectableScene / SceneBase (Node: DI + signals + logic)
     └── UI Control (known child, known API)
 ```
-Chrome (`SideBarScene` / `LeftSideScene` / `GameShell`) extends `InjectableScene` directly. Typed `$` paths push DTOs into UI; PayloadButtons talk to InjectableScene — no `_ui` hunting / `has_method` / `mount_ui` for fixed pairs.
+Chrome (`SideBarScene` / `LeftSideScene` / `GameShell`) extends `InjectableScene` directly. Content presenters extend `SceneBase`. Typed `$` paths push DTOs into UI; PayloadButtons talk to InjectableScene — no `_ui` hunting / `has_method` / `mount_ui` for fixed pairs.
 
 Popups (packed): `route.scene` → `main/popups/packed/*_popup_chrome.tscn` =
-`PopupUi` → `PopupScene` (`InjectableScene`) → content. `PopupIoPresenter` instantiates the packed scene and injects `route.deps`. `PopupDescriber` + `mount_ui` remain only for runtime shell/content pairing.
+`PopupUi` → `PopupScene` (`InjectableScene`) → content. Routes also carry `popup_describer` (title/size/name/content) for metadata and runtime-assembly fallback. `PopupIoPresenter` injects `route.deps` into the InjectableScene layer.
 
 ## Smoke path
 
@@ -47,10 +51,11 @@ Popups (packed): `route.scene` → `main/popups/packed/*_popup_chrome.tscn` =
 8. Smithing specials → combinator/discovery slots use `InventoryInjector.inject_slot` into UI `get_slot_host` panels
 9. Bestiary → entries from MonsterMilestones with live kill counts (`forrest_bug`, `cave_rat`, …)
 10. Quest / save-load as before (load purges CacheManager then `Router.navigate(activity, content_id)`)
+11. Inventory / gear / save payloads open packed popups with InjectableScene injection + Route.popup_describer metadata
 
 ## Known stubs / previews
 
-- **Thaumaturgy**: no skill-bar button; payload stubbed (placeholder scene not registered as a route)
+- **Thaumaturgy**: packed placeholder exists; no route / cards group yet (payload stubbed)
 - **Alchemy / woodcutting / achievements / wishlist / crafting / aviation**: warn-only stubs
 - **Aviation UI**: present under `ui/features/aviation/` for preview only — no Main route
 

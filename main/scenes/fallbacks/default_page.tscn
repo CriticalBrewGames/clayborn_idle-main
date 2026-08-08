@@ -4,7 +4,6 @@
 
 [node name="DefaultPage" type="Node"]
 script = ExtResource("1_script")
-scene_type = 6
 
 [node name="Label" type="Label" parent="."]
 anchors_preset = 8

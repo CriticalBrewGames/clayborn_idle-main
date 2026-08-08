@@ -1,7 +1,9 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://main/scenes/placeholders/bank_scene.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://d0vhqjvlkmcp8" path="res://ui/features/bank/bank_template.tscn" id="2_ui"]
 
 [node name="BankScene" type="Node"]
 script = ExtResource("1_script")
-scene_type = 4
+
+[node name="BankTemplate" parent="." instance=ExtResource("2_ui")]

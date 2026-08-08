@@ -1,8 +1,7 @@
-## Wires Core QuestSessionController / QuestKillTracker to UI quest template.
+## Wires Core QuestSessionController / QuestKillTracker to packed UI quest template.
+## Packed as SceneBase → $QuestTemplate (see placeholders/quest_scene.tscn).
 extends SceneBase
 class_name QuestPresenter
-
-const QUEST_TEMPLATE := preload("res://ui/features/quests/quest_template.tscn")
 
 @export var quest_cards_group: ResourceGroup
 
@@ -22,12 +21,10 @@ var _cards: Array = []
 
 
 func _ready() -> void:
-	scene_type = SceneType.QUESTS
-	activity_type = ActivityManager.ActivityType.QUEST
-	_ui = QUEST_TEMPLATE.instantiate()
-	add_child(_ui)
+	_ui = get_node_or_null("QuestTemplate") as Control
 	_build_core()
 	_load_cards()
+	_apply_dependencies()
 
 
 func _build_core() -> void:
@@ -89,11 +86,21 @@ func _load_cards() -> void:
 
 
 func initialize_dependencies(dependencies: Dictionary) -> void:
+	## Called before entering the tree; store only. Wiring runs from _ready via _apply_dependencies.
 	activity_manager = dependencies.get("activity_manager")
 	player_level_manager = dependencies.get("player_level_manager")
 	quest_milestones = dependencies.get("quest_milestones")
 	monster_milestones = dependencies.get("monster_milestones")
-	session.initialize_dependencies(dependencies)
+
+
+func _apply_dependencies() -> void:
+	if session:
+		session.initialize_dependencies({
+			"activity_manager": activity_manager,
+			"player_level_manager": player_level_manager,
+			"quest_milestones": quest_milestones,
+			"monster_milestones": monster_milestones,
+		})
 
 
 func autostart(content_id: String) -> void:

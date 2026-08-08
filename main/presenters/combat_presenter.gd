@@ -1,8 +1,7 @@
-## Hosts Core combat runtime and wires the UI combat shell into a playable fight loop.
+## Hosts Core combat runtime and wires the packed UI combat shell into a fight loop.
+## Packed as SceneBase → $CombatUi (see placeholders/combat_scene.tscn).
 extends SceneBase
 class_name CombatPresenter
-
-const COMBAT_UI := preload("res://ui/features/combat/combat_scene.tscn")
 
 var player_stat_manager: PlayerStatsManager
 var player_resource_manager: IEntityResourceManager
@@ -30,11 +29,8 @@ var _enemy_timeout: CombatAttackTimeoutAdapter
 
 
 func _ready() -> void:
-	scene_type = SceneType.COMBAT
-	activity_type = ActivityManager.ActivityType.COMBAT
-	_ui = COMBAT_UI.instantiate()
-	add_child(_ui)
-	_combat_ui = _ui.find_child("CombatUi", true, false) as Control
+	_ui = get_node_or_null("CombatUi") as Control
+	_combat_ui = _ui.find_child("CombatUi", true, false) as Control if _ui else null
 	if _combat_ui == null:
 		_combat_ui = _ui
 	_ensure_mob_drop_inventory()
@@ -42,6 +38,7 @@ func _ready() -> void:
 	_build_runtime()
 	_wire_escape_button()
 	_wire_drop_button()
+	_apply_dependencies()
 
 
 func _ensure_mob_drop_inventory() -> void:
@@ -167,6 +164,7 @@ func _wire_drop_button() -> void:
 
 
 func initialize_dependencies(dependencies: Dictionary) -> void:
+	## Called before entering the tree; store only. Wiring runs from _ready via _apply_dependencies.
 	player_stat_manager = dependencies.get("player_stat_manager")
 	player_resource_manager = dependencies.get("resource_manager")
 	activity_manager = dependencies.get("activity_manager")
@@ -177,14 +175,16 @@ func initialize_dependencies(dependencies: Dictionary) -> void:
 	effect_queue = dependencies.get("effect_queue")
 	effect_manager = dependencies.get("effect_manager")
 
+
+func _apply_dependencies() -> void:
 	if dynamic_inventory_storage and _mob_drop_view:
 		dynamic_inventory_storage.parse_inventory(_mob_drop_view)
 
 	if skill_level_controller and player_level_manager:
 		skill_level_controller.initialize(player_level_manager)
-		if not player_entity.damage_taken.is_connected(skill_level_controller._on_damage_taken):
+		if player_entity and not player_entity.damage_taken.is_connected(skill_level_controller._on_damage_taken):
 			player_entity.damage_taken.connect(skill_level_controller._on_damage_taken)
-		if not enemy_entity.damage_taken.is_connected(skill_level_controller._on_damage_taken):
+		if enemy_entity and not enemy_entity.damage_taken.is_connected(skill_level_controller._on_damage_taken):
 			enemy_entity.damage_taken.connect(skill_level_controller._on_damage_taken)
 
 	if player_entity and player_resource_manager:
