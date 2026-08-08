@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" path="res://main/router/route.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://main/popups/packed/save_popup_chrome.tscn" id="2_scene"]
+[ext_resource type="Resource" path="res://main/popups/describers/save.tres" id="3_desc"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"save"
 scene = ExtResource("2_scene")
+popup_describer = ExtResource("3_desc")
 route_type = 1

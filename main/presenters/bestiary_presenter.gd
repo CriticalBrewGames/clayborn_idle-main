@@ -1,8 +1,7 @@
-## Hosts the UI bestiary template and feeds MonsterMilestones kill data.
+## Hosts the packed UI bestiary template and feeds MonsterMilestones kill data.
+## Packed as SceneBase → $BestiaryTemplate (see placeholders/bestiary_scene.tscn).
 extends SceneBase
 class_name BestiaryPresenter
-
-const BESTIARY_UI := preload("res://ui/features/bestiary/bestiary_template.tscn")
 
 var monster_milestones: MonsterMilestones
 var _ui: Control
@@ -10,15 +9,17 @@ var _controller: Node
 
 
 func _ready() -> void:
-	scene_type = SceneType.BESTIARY
-	_ui = BESTIARY_UI.instantiate()
-	add_child(_ui)
-	_controller = _ui.find_child("Controller", true, false)
-	_refresh_entries()
+	_ui = get_node_or_null("BestiaryTemplate") as Control
+	_controller = _ui.find_child("Controller", true, false) if _ui else null
+	_apply_dependencies()
 
 
 func initialize_dependencies(dependencies: Dictionary) -> void:
+	## Called before entering the tree; store only. Wiring runs from _ready via _apply_dependencies.
 	monster_milestones = dependencies.get("monster_milestones")
+
+
+func _apply_dependencies() -> void:
 	if monster_milestones and monster_milestones.has_signal("track_updated"):
 		if not monster_milestones.track_updated.is_connected(_on_track_updated):
 			monster_milestones.track_updated.connect(_on_track_updated)

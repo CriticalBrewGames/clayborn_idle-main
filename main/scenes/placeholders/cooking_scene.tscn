@@ -1,10 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://main/presenters/gathering_skill_presenter.gd" id="1_script"]
 [ext_resource type="Resource" path="res://assetlib/gameplay/groups/cooking_group.tres" id="2_group"]
+[ext_resource type="PackedScene" uid="uid://b4xwc62ddtr2p" path="res://ui/features/skills/skill_template.tscn" id="3_ui"]
 
 [node name="CookingScene" type="Node"]
 script = ExtResource("1_script")
-scene_type = 1
 skill_id = "cooking"
 cards_group = ExtResource("2_group")
+
+[node name="SkillTemplate" parent="." instance=ExtResource("3_ui")]
