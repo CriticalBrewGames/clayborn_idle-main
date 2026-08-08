@@ -1,9 +1,6 @@
-## Ports archive combinator/discovery ItemStack logic onto UI crafting panels.
+## Smithing specials: wire packed combinator/discovery panels after InventoryInjector fills slots.
 extends Node
 class_name SmithingSpecialsPresenter
-
-const COMBINATOR_PANEL := preload("res://ui/features/crafting/panels/combinator_panel.tscn")
-const DISCOVERY_PANEL := preload("res://ui/features/crafting/panels/discovery_panel.tscn")
 
 signal discover_item(skill_id: String, amount: int)
 
@@ -25,19 +22,25 @@ var _item_to_discover: ItemStack
 
 func setup(parent: Node) -> void:
 	panels_parent = parent
-	_mount_combinator()
-	_mount_discovery()
+	_bind_combinator()
+	_bind_discovery()
 
 
-func _mount_combinator() -> void:
-	combinator_panel = COMBINATOR_PANEL.instantiate()
-	panels_parent.add_child(combinator_panel)
+func _bind_combinator() -> void:
+	combinator_panel = panels_parent.find_child("CombinatorPanel", true, false) as Control
+	if combinator_panel == null:
+		push_warning("SmithingSpecialsPresenter: CombinatorPanel not packed under UI")
+		return
 	if combinator_panel.has_signal("combine_pressed"):
-		combinator_panel.combine_pressed.connect(_on_combine_pressed)
+		if not combinator_panel.combine_pressed.is_connected(_on_combine_pressed):
+			combinator_panel.combine_pressed.connect(_on_combine_pressed)
 
-	_slot_a = _mount_slot(combinator_panel, "input_a", "CombinatorSlotOne")
-	_slot_b = _mount_slot(combinator_panel, "input_b", "CombinatorSlotTwo")
-	_slot_out = _mount_slot(combinator_panel, "output", "CombinatorResult")
+	_slot_a = _slot_view(combinator_panel, "input_a")
+	_slot_b = _slot_view(combinator_panel, "input_b")
+	_slot_out = _slot_view(combinator_panel, "output")
+	if _slot_a == null or _slot_b == null or _slot_out == null:
+		push_warning("SmithingSpecialsPresenter: combinator slots not injected")
+		return
 
 	_slot_a.item_stack_added.connect(func(s): _first_gear = s; _mark(combinator_panel, "input_a", true))
 	_slot_a.item_stack_removed.connect(func(_s): _first_gear = null; _mark(combinator_panel, "input_a", false))
@@ -45,26 +48,34 @@ func _mount_combinator() -> void:
 	_slot_b.item_stack_removed.connect(func(_s): _second_gear = null; _mark(combinator_panel, "input_b", false))
 
 
-func _mount_discovery() -> void:
-	discovery_panel = DISCOVERY_PANEL.instantiate()
-	panels_parent.add_child(discovery_panel)
+func _bind_discovery() -> void:
+	discovery_panel = panels_parent.find_child("DiscoveryPanel", true, false) as Control
+	if discovery_panel == null:
+		push_warning("SmithingSpecialsPresenter: DiscoveryPanel not packed under UI")
+		return
 	if discovery_panel.has_signal("discover_pressed"):
-		discovery_panel.discover_pressed.connect(_on_discover_pressed)
+		if not discovery_panel.discover_pressed.is_connected(_on_discover_pressed):
+			discovery_panel.discover_pressed.connect(_on_discover_pressed)
 
-	_disc_in = _mount_slot(discovery_panel, "base", "SmithingDiscovery")
-	_disc_out = _mount_slot(discovery_panel, "result", "SmithingDiscoveryResult")
+	_disc_in = _slot_view(discovery_panel, "base")
+	_disc_out = _slot_view(discovery_panel, "result")
+	if _disc_in == null or _disc_out == null:
+		push_warning("SmithingSpecialsPresenter: discovery slots not injected")
+		return
 
 	_disc_in.item_stack_added.connect(func(s): _item_to_discover = s; _mark(discovery_panel, "base", true))
 	_disc_in.item_stack_removed.connect(func(_s): _item_to_discover = null; _mark(discovery_panel, "base", false))
 
 
-func _mount_slot(panel: Control, slot_id: String, view_name: String) -> InventoryView:
+func _slot_view(panel: Control, slot_id: String) -> InventoryView:
 	var host: Control = null
 	if panel.has_method("get_slot_host"):
 		host = panel.get_slot_host(slot_id)
-	if host == null:
-		host = panel
-	return InventoryInjector.inject_slot(host, view_name, 1, 1)
+	if host is WyvenboxTemplate:
+		return (host as WyvenboxTemplate).get_injected_inventory()
+	if host and host.has_method("get_injected_inventory"):
+		return host.get_injected_inventory()
+	return null
 
 
 func _mark(panel: Control, slot_id: String, occupied: bool) -> void:
@@ -78,6 +89,8 @@ func _on_combine_pressed() -> void:
 	if first_gear == null or second_gear == null:
 		if combinator_panel and combinator_panel.has_method("set_status"):
 			combinator_panel.set_status("Need two inputs")
+		return
+	if _slot_out == null or _slot_a == null or _slot_b == null:
 		return
 
 	var first_stats: Dictionary = first_gear.extra_properties.get(&"stats", {})
@@ -98,6 +111,8 @@ func _on_discover_pressed() -> void:
 	if _item_to_discover == null:
 		if discovery_panel and discovery_panel.has_method("set_status"):
 			discovery_panel.set_status("Place a base item")
+		return
+	if _disc_out == null:
 		return
 
 	var solid_stats: Dictionary = SmithingSpecials.roll_discovery_stats(_item_to_discover.extra_properties)

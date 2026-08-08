@@ -1,9 +1,15 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://main/shop/shop_scene.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://ui/features/shop/shop_template.tscn" id="2_ui"]
+[ext_resource type="Script" uid="uid://bvj5mj58r47o7" path="res://main/inventories/inventory_injector.gd" id="3_inject"]
 
 [node name="ShopScene" type="Node"]
 script = ExtResource("1_script")
 
 [node name="ShopTemplate" parent="." instance=ExtResource("2_ui")]
+
+[node name="InventoryInjector" type="Node" parent="." node_paths=PackedStringArray("ui_to_look")]
+script = ExtResource("3_inject")
+ui_to_look = NodePath("../ShopTemplate")
+metadata/_custom_type_script = "uid://bvj5mj58r47o7"

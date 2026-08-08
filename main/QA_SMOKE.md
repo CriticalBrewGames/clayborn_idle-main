@@ -32,9 +32,10 @@ Hierarchy (packed when the pair is stable):
 ```
 Host Control (layout slot)
 └── InjectableScene / SceneBase (Node: DI + signals + logic)
-    └── UI Control (known child, known API)
+    ├── UI Control (known child, known API)
+    └── InventoryInjector (optional: auto-fills WyvenboxTemplates via InventoryMap)
 ```
-Chrome (`SideBarScene` / `LeftSideScene` / `GameShell`) extends `InjectableScene` directly. Content presenters extend `SceneBase`. Typed `$` paths push DTOs into UI; PayloadButtons talk to InjectableScene — no `_ui` hunting / `has_method` / `mount_ui` for fixed pairs.
+Chrome (`SideBarScene` / `LeftSideScene` / `GameShell`) extends `InjectableScene` directly. Content presenters extend `SceneBase`. Typed `$` paths push DTOs into UI; PayloadButtons talk to InjectableScene — no `_ui` hunting / `has_method` / `mount_ui` for fixed pairs. Presenters never call inventory inject APIs — `InventoryInjector` owns mounting.
 
 Popups (packed): `route.scene` → `main/popups/packed/*_popup_chrome.tscn` =
 `PopupUi` → `PopupScene` (`InjectableScene`) → content. Routes also carry `popup_describer` (title/size/name/content) for metadata and runtime-assembly fallback. `PopupIoPresenter` injects `route.deps` into the InjectableScene layer.
@@ -46,12 +47,12 @@ Popups (packed): `route.scene` → `main/popups/packed/*_popup_chrome.tscn` =
 3. Navigate away while mining processes → scene stays in `GameShell/Cached` (`KEEP_IF_PROCESSING`); return restores the same instance
 4. Click a combat skill → EnemyList shows monsters; Fight starts combat (HP bars / attack timers tick; Escape ends)
 5. Combat style buttons (Attack/Strength/Defence/Agility) change stance; Drop button toggles MobDropHost loot panel
-6. Shop → Buy category stock exchanges gold for items; Sell income/outcome grids inject via `InventoryInjector` + WyvenboxTemplate
-7. Bank → `BANK_INVENTORY_GRID` template receives a grid InventoryView through the same injector
-8. Smithing specials → combinator/discovery slots use `InventoryInjector.inject_slot` into UI `get_slot_host` panels
+6. Shop → Buy category stock exchanges gold for items; Sell income/outcome grids filled by scene `InventoryInjector` + `InventoryMap` into WyvenboxTemplates
+7. Bank → `BANK_INVENTORY_GRID` filled by packed `InventoryInjector` (presenter only registers with DynamicInventoryStorage)
+8. Smithing specials → packed combinator/discovery panels; slot hosts are WyvenboxTemplates filled by `InventoryInjector`
 9. Bestiary → entries from MonsterMilestones with live kill counts (`forrest_bug`, `cave_rat`, …)
 10. Quest / save-load as before (load purges CacheManager then `Router.navigate(activity, content_id)`)
-11. Inventory / gear / save payloads open packed popups with InjectableScene injection + Route.popup_describer metadata
+11. Inventory / gear / save payloads open packed popups with InjectableScene injection + Route.popup_describer metadata (player bag/gear re-hosted by MainInventories — not auto-instantiated)
 
 ## Known stubs / previews
 

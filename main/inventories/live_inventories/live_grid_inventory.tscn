@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" uid="uid://dk2b3ordhblc2" path="res://addons/wyvernbox_prefabs/inventories/grid_inventory.tscn" id="1_grid"]
+[ext_resource type="Script" uid="uid://x44616hdokxc" path="res://addons/wyvernbox/inventories/grid_inventory.gd" id="2_grid_script"]
+
+[sub_resource type="Resource" id="Resource_grid"]
+script = ExtResource("2_grid_script")
+height = 10
+width = 10
+metadata/_custom_type_script = "uid://x44616hdokxc"
+
+[node name="LiveGridInventory" type="Node"]
+
+[node name="InventoryView" parent="." instance=ExtResource("1_grid")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+inventory = SubResource("Resource_grid")
