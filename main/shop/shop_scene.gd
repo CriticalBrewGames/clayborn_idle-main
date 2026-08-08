@@ -1,5 +1,5 @@
-## Shop scene controller: packed UI shop template, sell inventories, and buy stock cards.
-## Packed as SceneBase → $ShopTemplate (see shop_scene.tscn).
+## Shop scene controller: packed UI shop template; InventoryInjector fills sell grids.
+## Packed as SceneBase → $ShopTemplate + InventoryInjector (see shop_scene.tscn).
 extends SceneBase
 class_name ShopSceneController
 
@@ -54,7 +54,7 @@ func _ready() -> void:
 	_communicator.name = "ShopBuyCommunicator"
 	_communicator.target = "PlayerInventory"
 	add_child(_communicator)
-	call_deferred("_mount_sell_inventories")
+	call_deferred("_bind_sell_inventories")
 	call_deferred("_setup_buy_panel")
 
 
@@ -126,26 +126,14 @@ func _on_buy_pressed(item: ItemType) -> void:
 		push_warning("ShopScene: buy failed for '%s' result=%s" % [item.name, result])
 
 
-func _mount_sell_inventories() -> void:
-	var sell_panel: Control = _ui.find_child("SellPanel", true, false) as Control
-	var search_root: Node = sell_panel if sell_panel else _ui
-
-	income_inv = InventoryInjector.inject_by_name(
-		search_root,
-		"SHOP_INCOME_INVENTORY",
-		null,
-		"IncomeInventory",
-	)
-	outcome_inv = InventoryInjector.inject_by_name(
-		search_root,
-		"SHOP_GOLD_INVENTORY",
-		null,
-		"OutcomeInventory",
-	)
+func _bind_sell_inventories() -> void:
+	## InventoryInjector already filled WyvenboxTemplates under ShopTemplate.
+	income_inv = _find_injected(&"SHOP_INCOME_INVENTORY")
+	outcome_inv = _find_injected(&"SHOP_GOLD_INVENTORY")
 
 	if income_inv == null or outcome_inv == null:
 		push_warning(
-			"ShopScene: WyvenboxTemplate inject incomplete (income=%s outcome=%s)"
+			"ShopScene: injected sell inventories missing (income=%s outcome=%s)"
 			% [income_inv != null, outcome_inv != null]
 		)
 		return
@@ -155,3 +143,13 @@ func _mount_sell_inventories() -> void:
 	calc.income_inv = income_inv
 	calc.outcome_inv = outcome_inv
 	add_child(calc)
+
+
+func _find_injected(template_name: StringName) -> InventoryView:
+	if _ui == null:
+		return null
+	for node in _ui.find_children("", "WyvenboxTemplate", true, false):
+		var host := node as WyvenboxTemplate
+		if host and host.template_name == template_name:
+			return host.get_injected_inventory()
+	return null

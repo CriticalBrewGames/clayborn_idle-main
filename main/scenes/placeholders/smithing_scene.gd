@@ -1,5 +1,5 @@
 extends GatheringSkillPresenter
-## Smithing scene: packed skill template + combinator/discovery specials.
+## Smithing scene: packed skill template + combinator/discovery specials + InventoryInjector.
 
 var specials: SmithingSpecialsPresenter
 var _xp_listener_ready: bool = false
@@ -13,7 +13,7 @@ func _ready() -> void:
 	specials = SmithingSpecialsPresenter.new()
 	specials.name = "SmithingSpecials"
 	add_child(specials)
-	# Mount panels beside packed skill template content.
+	## Panels are packed under SkillTemplate; InventoryInjector already filled slot hosts.
 	specials.setup(_ui)
 	if not specials.discover_item.is_connected(_on_discover_xp):
 		specials.discover_item.connect(_on_discover_xp)

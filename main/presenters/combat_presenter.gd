@@ -1,5 +1,5 @@
 ## Hosts Core combat runtime and wires the packed UI combat shell into a fight loop.
-## Packed as SceneBase → $CombatUi (see placeholders/combat_scene.tscn).
+## Packed as SceneBase → $CombatUi + InventoryInjector (see placeholders/combat_scene.tscn).
 extends SceneBase
 class_name CombatPresenter
 
@@ -42,26 +42,20 @@ func _ready() -> void:
 
 
 func _ensure_mob_drop_inventory() -> void:
-	_mob_drop_view = _ui.find_child("MobDrop", true, false) as InventoryView
-	if _mob_drop_view != null:
-		return
+	## InventoryInjector fills COMBAT_MOB_DROP under CombatUi; presenter only binds the view.
+	_mob_drop_view = _find_injected(&"COMBAT_MOB_DROP")
+	if _mob_drop_view == null:
+		_mob_drop_view = _ui.find_child("MobDrop", true, false) as InventoryView
 
-	var host := InventoryInjector.find_template(_ui, "COMBAT_MOB_DROP")
-	if host == null:
-		host = _ui.find_child("MobDropHost", true, false) as Control
 
-	if host and InventoryInjector.is_injectable_host(host):
-		_mob_drop_view = InventoryInjector.inject_grid(host, 6, 4, "MobDrop")
-	elif host:
-		_mob_drop_view = InventoryInjector.inject_slot(host as Control, "MobDrop", 6, 4)
-	else:
-		_mob_drop_view = InventoryView.new()
-		_mob_drop_view.name = "MobDrop"
-		var grid := GridInventory.new()
-		grid.width = 6
-		grid.height = 4
-		_mob_drop_view.inventory = grid
-		add_child(_mob_drop_view)
+func _find_injected(template_name: StringName) -> InventoryView:
+	if _ui == null:
+		return null
+	for node in _ui.find_children("", "WyvenboxTemplate", true, false):
+		var host := node as WyvenboxTemplate
+		if host and host.template_name == template_name:
+			return host.get_injected_inventory()
+	return null
 
 
 func _build_hud_binding() -> void:
