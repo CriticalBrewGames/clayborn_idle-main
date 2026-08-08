@@ -39,6 +39,7 @@ func display_new_scene(new_scene: SceneBase) -> void:
 	
 	var target_parent := content_host if content_host else self
 	target_parent.add_child(active_node)
+	active_node.fill_parent_rect()
 	
 	new_scene_added.emit(active_node)
 
@@ -93,6 +94,7 @@ func _switch_to_cached_scene(node_to_focus: SceneBase) -> void:
 	if node_to_focus.get_parent() != target_parent:
 		node_to_focus.reparent(target_parent)
 	node_to_focus.reparent(content_host)
+	node_to_focus.fill_parent_rect()
 
 
 func _on_immediate_destroy_request(scene: SceneBase) -> void:

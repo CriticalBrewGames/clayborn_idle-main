@@ -4,7 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://dju1mgch30u17" path="res://ui/features/left_side_bar/left_side_bar.tscn" id="2_ui"]
 [ext_resource type="Script" uid="uid://bvj5mj58r47o7" path="res://main/inventories/inventory_injector.gd" id="3_jeovd"]
 
-[node name="LeftSideChrome" type="Node" unique_id=1876382083]
+[node name="LeftSideChrome" type="Control" unique_id=1876382083]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_script")
 
 [node name="Side" parent="." unique_id=195908939 instance=ExtResource("2_ui")]

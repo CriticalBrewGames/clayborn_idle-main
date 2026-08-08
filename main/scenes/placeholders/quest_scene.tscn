@@ -4,7 +4,13 @@
 [ext_resource type="Resource" path="res://assetlib/gameplay/groups/quest_group.tres" id="2_group"]
 [ext_resource type="PackedScene" path="res://ui/features/quests/quest_template.tscn" id="3_ui"]
 
-[node name="QuestScene" type="Node"]
+[node name="QuestScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_script")
 quest_cards_group = ExtResource("2_group")
 

@@ -23,22 +23,21 @@ func get_side_bar() -> Control:
 	return side_bar
 
 
-## Presenter is a Node; size the UI Control to the host Control layout slot.
+## This chrome root is a Control; fill the shell host, then stretch UI to self.
 func _fit_ui_to_host(ui: Control) -> void:
-	var host := get_parent() as Control
-	if host == null or ui == null:
+	if ui == null:
 		return
-	ui.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	ui.position = Vector2.ZERO
-	ui.size = host.size
-	if not host.resized.is_connected(_on_host_resized):
+	fill_parent_rect()
+	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ui.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var host := get_parent() as Control
+	if host and not host.resized.is_connected(_on_host_resized):
 		host.resized.connect(_on_host_resized)
 
 
 func _on_host_resized() -> void:
-	var host := get_parent() as Control
-	if host and side_bar:
-		side_bar.size = host.size
+	fill_parent_rect()
 
 
 func update_skills(skills: Array) -> void:

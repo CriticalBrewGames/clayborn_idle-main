@@ -7,7 +7,13 @@
 [ext_resource type="PackedScene" path="res://ui/features/crafting/panels/discovery_panel.tscn" id="5_disc"]
 [ext_resource type="Script" uid="uid://bvj5mj58r47o7" path="res://main/inventories/inventory_injector.gd" id="6_inject"]
 
-[node name="SmithingScene" type="Node"]
+[node name="SmithingScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_script")
 skill_id = "smithing"
 cards_group = ExtResource("2_group")

@@ -4,7 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://d0vhqjvlkmcp8" path="res://ui/features/bank/bank_template.tscn" id="2_ui"]
 [ext_resource type="Script" uid="uid://bvj5mj58r47o7" path="res://main/inventories/inventory_injector.gd" id="3_inject"]
 
-[node name="BankScene" type="Node"]
+[node name="BankScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_script")
 
 [node name="BankTemplate" parent="." instance=ExtResource("2_ui")]
