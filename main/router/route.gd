@@ -14,12 +14,15 @@ enum RouteType {
 }
 
 @export var id: StringName
+## Packed presenter+UI (chrome/content) or packed PopupUi→InjectableScene→content (popups).
 @export var scene: PackedScene
+## Optional. Runtime popup assembly only — prefer packed `scene` when the pair is fixed.
 @export var popup_describer: PopupDescriber
 @export var deps: Array[StringName] = []
 @export var aliases: Array[StringName] = []
 @export var route_type: RouteType
 @export var cache_policy: CachePolicy = CachePolicy.KEEP_IF_PROCESSING
+## Optional. Runtime presenter+UI mount via SceneFactory.mount_ui — unused when `scene` is already packed.
 @export var presenter: Script
 
 var is_popup: bool:

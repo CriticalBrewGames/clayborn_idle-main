@@ -1,20 +1,16 @@
 ## Left column chrome (activity tracker + inventory HUD). Extends InjectableScene, not SceneBase.
+## Packed with UI in left_side_chrome.tscn — typed $Side, no mount_ui / hunting.
 extends InjectableScene
 class_name LeftSideScene
 
 var activity_manager: ActivityManager
-var _ui: Control
 var _activity_hud: ActivityHudPresenter
+
+@onready var side: Control = $Side
 
 
 func _ready() -> void:
-	_ui = get_node_or_null("Side") as Control
-	if _ui == null:
-		for child in get_children():
-			if child is Control:
-				_ui = child as Control
-				break
-	_wire_payloads()
+	_fit_ui_to_host(side)
 	super._ready()
 	_wire_activity_hud()
 
@@ -25,32 +21,35 @@ func initialize_dependencies(dependencies: Dictionary) -> void:
 
 
 func get_side_column() -> Control:
-	return _ui
+	return side
 
 
 func get_inventory_hud() -> Control:
-	if _ui and _ui.has_method("get_inventory_hud"):
-		return _ui.get_inventory_hud()
-	return null
+	return side.get_inventory_hud()
 
 
-func _wire_payloads() -> void:
-	if _ui == null:
+## Presenter is a Node; size the UI Control to the host Control layout slot.
+func _fit_ui_to_host(ui: Control) -> void:
+	var host := get_parent() as Control
+	if host == null or ui == null:
 		return
-	var hud := get_inventory_hud()
-	if hud and hud.has_signal("payload_pressed"):
-		if not hud.payload_pressed.is_connected(_on_ui_payload):
-			hud.payload_pressed.connect(_on_ui_payload)
+	ui.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	ui.position = Vector2.ZERO
+	ui.size = host.size
+	if not host.resized.is_connected(_on_host_resized):
+		host.resized.connect(_on_host_resized)
 
 
-func _on_ui_payload(payload: StringName) -> void:
-	new_page_request.emit(payload, "")
+func _on_host_resized() -> void:
+	var host := get_parent() as Control
+	if host and side:
+		side.size = host.size
 
 
 func _wire_activity_hud() -> void:
-	if activity_manager == null or _ui == null:
+	if activity_manager == null or side == null:
 		return
-	var tracker: Control = _ui.get_node_or_null("Activities") as Control
+	var tracker: Control = side.get_node_or_null("Activities") as Control
 	if tracker == null:
 		return
 	if _activity_hud == null:

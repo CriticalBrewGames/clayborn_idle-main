@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" uid="uid://w6yn774oymie" path="res://main/popups/popup_ui.tscn" id="1_ui"]
+[ext_resource type="PackedScene" path="res://main/popups/popup_scene.tscn" id="2_scene"]
+[ext_resource type="PackedScene" uid="uid://dqplpp41f73l8" path="res://ui/features/inventory/panels/gear_panel.tscn" id="3_content"]
+
+[node name="GearPopupChrome" instance=ExtResource("1_ui")]
+popup_name = &"gear_popup"
+offset_right = 364.0
+offset_bottom = 570.0
+size = Vector2(364, 570)
+position = Vector2(130, 30)
+
+[node name="Label" parent="TilePanel" index="0"]
+text = "GEAR_POPUP"
+
+[node name="PopupScene" parent="ContentHost" index="0" instance=ExtResource("2_scene")]
+
+[node name="GearPanel" parent="ContentHost/PopupScene" index="0" instance=ExtResource("3_content")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

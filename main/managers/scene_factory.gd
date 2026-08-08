@@ -20,6 +20,8 @@ static func instatiation_error(id: StringName, path: String) -> Result:
 
 
 ## Creates and initializes a scene for a given Route.
+## Prefer packed `route.scene` (InjectableScene root + UI child already composed).
+## `route.presenter` + mount_ui is only for runtime shell/content pairing.
 ## Returns Result.ok(InjectableScene) on success, or Result.err(AppError) on failure.
 func create_scene(route: Route) -> Result:
 	if route == null or route.scene == null:
@@ -36,6 +38,7 @@ func create_scene(route: Route) -> Result:
 	var host: InjectableScene
 	var presenter_path := ""
 	if route.presenter != null:
+		# Runtime pairing: presenter script + separate UI PackedScene.
 		presenter_path = route.presenter.resource_path
 		var inst_error: Result = instatiation_error(route.id, presenter_path)
 		var instance = route.presenter.new()
@@ -56,6 +59,7 @@ func create_scene(route: Route) -> Result:
 		else:
 			host.add_child(ui)
 	else:
+		# Stable pair: packed scene is already InjectableScene + UI child.
 		var instance := route.scene.instantiate()
 		host = instance as InjectableScene
 		if host == null or not is_instance_valid(host):

@@ -1,21 +1,15 @@
 ## Skill / utility side bar chrome. Extends InjectableScene (DI + outbound), not SceneBase.
+## Packed with UI in side_bar_chrome.tscn — typed $SideBar, no mount_ui / hunting.
 extends InjectableScene
 class_name SideBarScene
 
 var player_level_manager: PlayerSkillLevelManager
-var _ui: Control
+
+@onready var side_bar: Control = $SideBar
 
 
 func _ready() -> void:
-	_ui = get_node_or_null("SideBar") as Control
-	if _ui == null:
-		for child in get_children():
-			if child is Control:
-				_ui = child as Control
-				break
-	if _ui and _ui.has_signal("payload_pressed"):
-		if not _ui.payload_pressed.is_connected(_on_ui_payload):
-			_ui.payload_pressed.connect(_on_ui_payload)
+	_fit_ui_to_host(side_bar)
 	super._ready()
 	_connect_skills()
 
@@ -26,20 +20,33 @@ func initialize_dependencies(dependencies: Dictionary) -> void:
 
 
 func get_side_bar() -> Control:
-	return _ui
+	return side_bar
+
+
+## Presenter is a Node; size the UI Control to the host Control layout slot.
+func _fit_ui_to_host(ui: Control) -> void:
+	var host := get_parent() as Control
+	if host == null or ui == null:
+		return
+	ui.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	ui.position = Vector2.ZERO
+	ui.size = host.size
+	if not host.resized.is_connected(_on_host_resized):
+		host.resized.connect(_on_host_resized)
+
+
+func _on_host_resized() -> void:
+	var host := get_parent() as Control
+	if host and side_bar:
+		side_bar.size = host.size
 
 
 func update_skills(skills: Array) -> void:
-	if _ui and _ui.has_method("update_skills"):
-		_ui.update_skills(skills)
-
-
-func _on_ui_payload(payload: StringName) -> void:
-	new_page_request.emit(payload, "")
+	side_bar.apply_skills(skills)
 
 
 func _connect_skills() -> void:
-	if player_level_manager == null or _ui == null:
+	if player_level_manager == null or side_bar == null:
 		return
 	_push_initial_skills()
 	if not player_level_manager.xp_added.is_connected(_on_skill_xp):
@@ -63,14 +70,12 @@ func _push_initial_skills() -> void:
 
 
 func _on_skill_xp(skill_id: String, total_xp: float) -> void:
-	if _ui and _ui.has_method("update_skill"):
-		_ui.update_skill(skill_id, {
-			"skill_id": skill_id,
-			"xp": total_xp,
-			"level": player_level_manager.get_skill_level(skill_id),
-		})
+	side_bar.apply_skill({
+		"skill_id": skill_id,
+		"xp": total_xp,
+		"level": player_level_manager.get_skill_level(skill_id),
+	})
 
 
 func _on_skill_level(skill_id: String, level: int) -> void:
-	if _ui and _ui.has_method("set_skill_level"):
-		_ui.set_skill_level(skill_id, level)
+	side_bar.set_skill_level(skill_id, level)

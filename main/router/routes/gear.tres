@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="Route" format=3]
 
 [ext_resource type="Script" path="res://main/router/route.gd" id="1_script"]
-[ext_resource type="Resource" path="res://main/popups/describers/gear.tres" id="2_desc"]
+[ext_resource type="PackedScene" path="res://main/popups/packed/gear_popup_chrome.tscn" id="2_scene"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"gear"
-popup_describer = ExtResource("2_desc")
+scene = ExtResource("2_scene")
 route_type = 1
