@@ -118,12 +118,12 @@ func _on_buy_pressed(item: ItemType) -> void:
 	if price <= 0:
 		push_warning("ShopScene: item '%s' has no gold price" % item.name)
 		return
-	var result = _communicator.exchange_items(
+	var result: Result = _communicator.exchange_items(
 		[ItemStack.new(GOLD_ITEM, price)],
 		[ItemStack.new(item, 1)]
 	)
-	if result != InventoryMediator.Result.ACCEPTED:
-		push_warning("ShopScene: buy failed for '%s' result=%s" % [item.name, result])
+	if result.is_err():
+		push_warning("ShopScene: buy failed for '%s' result=%s" % [item.name, result.error()])
 
 
 func _bind_sell_inventories() -> void:

@@ -58,3 +58,11 @@ enum InventoryInjector {
 	INJECT_FAILED = 705,
 	NULL_VIEW = 706,
 }
+
+enum InventoryMediator {
+	NO_SPACE = 801,
+	NO_RESOURCE = 802,
+	NOT_FOUND = 803,
+	INVALID = 804,
+	INVENTORY_NOT_FOUND = 805,
+}
