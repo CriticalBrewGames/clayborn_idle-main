@@ -178,6 +178,7 @@ func _navigate_to_chrome(route: Route) -> Result:
 	var scene := factory_result.value() as InjectableScene
 	_bind_outbound(scene)
 	host.add_child(scene)
+	scene.fill_parent_rect()
 	_chrome_scenes[route.id] = scene
 	return Result.ok(scene)
 

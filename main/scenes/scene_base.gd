@@ -22,6 +22,23 @@ var is_node_processing: bool:
 			request_delayed_destroy()
 
 
+func _ready() -> void:
+	fill_parent_rect()
+	_fill_primary_ui_child()
+	super._ready()
+
+
+## First Control child is the packed UI template; stretch it to this page root.
+func _fill_primary_ui_child() -> void:
+	for child in get_children():
+		if child is Control:
+			var ui := child as Control
+			ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			ui.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			ui.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			return
+
+
 func connect_method_to_page_request(_signal_name: StringName, _callable: Callable, _flags: int = 0) -> void:
 	pass
 

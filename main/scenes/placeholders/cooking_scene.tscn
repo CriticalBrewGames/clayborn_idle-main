@@ -4,7 +4,13 @@
 [ext_resource type="Resource" path="res://assetlib/gameplay/groups/cooking_group.tres" id="2_group"]
 [ext_resource type="PackedScene" uid="uid://b4xwc62ddtr2p" path="res://ui/features/skills/skill_template.tscn" id="3_ui"]
 
-[node name="CookingScene" type="Node"]
+[node name="CookingScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_script")
 skill_id = "cooking"
 cards_group = ExtResource("2_group")

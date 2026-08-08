@@ -3,7 +3,13 @@
 [ext_resource type="Script" path="res://main/presenters/gathering_skill_presenter.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://b4xwc62ddtr2p" path="res://ui/features/skills/skill_template.tscn" id="2_ui"]
 
-[node name="ThaumaturgyScene" type="Node"]
+[node name="ThaumaturgyScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_script")
 skill_id = "thaumaturgy"
 

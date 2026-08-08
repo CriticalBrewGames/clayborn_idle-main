@@ -2,7 +2,13 @@
 
 [ext_resource type="Script" uid="uid://py0pfc0jphyrv" path="res://main/scenes/fallbacks/default_page.gd" id="1_script"]
 
-[node name="DefaultPage" type="Node"]
+[node name="DefaultPage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_script")
 
 [node name="Label" type="Label" parent="."]
