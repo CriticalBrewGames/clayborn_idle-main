@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://dc4fm40fllent"]
+
+[ext_resource type="Script" uid="uid://di3e3d7uc5yis" path="res://main/router/route.gd" id="1_4t7tc"]
+
+[resource]
+script = ExtResource("1_4t7tc")
+metadata/_custom_type_script = "uid://di3e3d7uc5yis"

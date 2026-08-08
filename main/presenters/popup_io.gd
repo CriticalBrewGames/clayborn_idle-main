@@ -175,11 +175,7 @@ func _inject_deps(injectable: InjectableScene, deps: Array[StringName]) -> Resul
 func _content_control(injectable: InjectableScene) -> Control:
 	if injectable == null:
 		return null
-	if injectable.has_method("get_mounted_ui"):
-		var mounted: Control = injectable.get_mounted_ui()
-		if mounted != null:
-			return mounted
-	return injectable as Control
+	return injectable.get_mounted_ui()
 
 
 func _on_popup_close_pressed(closed_popup: StringName) -> void:

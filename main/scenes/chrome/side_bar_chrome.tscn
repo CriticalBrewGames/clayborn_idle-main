@@ -1,23 +1,14 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://vwydht7q84dy"]
 
-[ext_resource type="Script" path="res://main/scenes/chrome/side_bar_scene.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cja3bphutq3ue" path="res://main/scenes/chrome/side_bar_scene.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://d0koh2gqejhhh" path="res://ui/features/side_bar/side_bar.tscn" id="2_ui"]
 
-[node name="SideBarChrome" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+[node name="SideBarChrome" type="Node" unique_id=322771401]
 script = ExtResource("1_script")
+metadata/_custom_type_script = "uid://b3f4k85f6tc0y"
 
-[node name="SideBar" parent="." instance=ExtResource("2_ui")]
-layout_mode = 1
+[node name="SideBar" parent="." unique_id=1951024515 instance=ExtResource("2_ui")]
 anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_right = 0.0
 grow_horizontal = 2
-grow_vertical = 2

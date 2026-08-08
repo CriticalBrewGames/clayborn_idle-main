@@ -6,4 +6,5 @@
 script = ExtResource("1_rl4hv")
 base_folder = "res://main/action_dispatcher/actions/"
 includes = Array[String](["*.tres"])
+paths = Array[String](["res://main/action_dispatcher/actions/heal.tres"])
 metadata/_custom_type_script = "uid://cy6re7hve05pd"
