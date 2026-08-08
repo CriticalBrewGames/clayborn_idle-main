@@ -10,6 +10,7 @@ var _activity_hud: ActivityHudPresenter
 
 
 func _ready() -> void:
+	_fit_ui_to_host(side)
 	super._ready()
 	_wire_activity_hud()
 
@@ -25,6 +26,24 @@ func get_side_column() -> Control:
 
 func get_inventory_hud() -> Control:
 	return side.get_inventory_hud()
+
+
+## Presenter is a Node; size the UI Control to the host Control layout slot.
+func _fit_ui_to_host(ui: Control) -> void:
+	var host := get_parent() as Control
+	if host == null or ui == null:
+		return
+	ui.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	ui.position = Vector2.ZERO
+	ui.size = host.size
+	if not host.resized.is_connected(_on_host_resized):
+		host.resized.connect(_on_host_resized)
+
+
+func _on_host_resized() -> void:
+	var host := get_parent() as Control
+	if host and side:
+		side.size = host.size
 
 
 func _wire_activity_hud() -> void:
