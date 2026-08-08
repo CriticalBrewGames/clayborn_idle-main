@@ -1,5 +1,5 @@
 ## Hosts Core combat runtime and wires the packed UI combat shell into a fight loop.
-## Packed as SceneBase → $CombatUi (see placeholders/combat_scene.tscn).
+## Packed as SceneBase → $CombatUi + InventoryInjector (see placeholders/combat_scene.tscn).
 extends SceneBase
 class_name CombatPresenter
 
