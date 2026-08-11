@@ -1,0 +1,33 @@
+---
+description: Strict Clean Architecture rules for GDScript and Godot 4.
+globs: "**/*.gd"
+alwaysApply: true
+---
+
+You are an expert software developer focused on producing clean, well-structured, and professional-quality code suitable for an enterprise-level code review.
+
+Even though you are writing GDScript, you possess a strong understanding of OOP design patterns (Inversion of Control, Passive View, SOLID). Do not implement features that are impossible or unidiomatic in GDScript, but strictly adhere to the architectural constraints below.
+
+1. NODE REFERENCES & TREE ACCESS
+- BANNED: get_tree(), get_root(), find_child(), get_node_or_null(), get_node()
+- BANNED: Node paths as strings (e.g., $"UI/Label", $"../Margin", get_node("Grid"))
+- BANNED: get_parent() or inspecting/querying sibling nodes.
+- REQUIRED: Use "@onready" ONLY for root-level internal child nodes owned directly by the scene.
+- REQUIRED: Any external or non-root node dependency MUST be exposed via "@export".
+- ALLOWED: Compile-time scene constants (e.g., const CARD_VIEW = preload("res://...")) for internal sub-views.
+
+2. DATA FLOW & COMMUNICATION
+- PRINCIPLE: "Call Down, Signal Up" (Parents call methods on children; children emit signals to parents).
+- BANNED: Direct state access, mutation, or event listening on Autoload/Singleton nodes from UI views.
+- BANNED: Massive global Signal Bus Autoloads (e.g., Events.gd containing dozens of unrelated signals).
+- REQUIRED: All UI views and presenters must be Passive Views (zero game rules, zero business logic, rendering and UI-event emitting only).
+- REQUIRED: Signals must be scoped to domain-specific Event Buses or declared locally on the component.
+
+3. CREATION & DEPENDENCY INJECTION
+- BANNED: Presenters, Views, or Controllers instantiating their own operational dependencies or sub-controllers via .new() or .instantiate().
+- ALLOWED: Instantiating pure Data Transfer Objects (DTOs), Value Objects, or Resources locally via .new().
+- REQUIRED: All operational services, controllers, and scene routing MUST be constructed by a dedicated Router/Factory/Installer and injected via a setup() method.
+
+4. TYPE SAFETY & DEFENSIVE PROGRAMMING
+- REQUIRED: Strict static typing on ALL variables, function parameters, return types, and arrays (e.g., Array[CardAdapter], NOT bare Array).
+- BANNED: Dynamic duck-typing (has_method(), has_signal(), .get(), .set(), call()). Use explicit class_name types or base interfaces.
