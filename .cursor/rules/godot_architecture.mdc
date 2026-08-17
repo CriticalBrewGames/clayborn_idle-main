@@ -28,6 +28,12 @@ Even though you are writing GDScript, you possess a strong understanding of OOP 
 - ALLOWED: Instantiating pure Data Transfer Objects (DTOs), Value Objects, or Resources locally via .new().
 - REQUIRED: All operational services, controllers, and scene routing MUST be constructed by a dedicated Router/Factory/Installer and injected via a setup() method.
 
-4. TYPE SAFETY & DEFENSIVE PROGRAMMING
+4. RESOURCE & DATA MANAGEMENT
+- PRINCIPLE: Resources exist strictly as data containers, configurations, and value representations.
+- REQUIRED: Use Godot `Resource` scripts exclusively to store data (DTOs, stats, configurations, and static domain entities).
+- REQUIRED: Resource logic must be strictly deterministic and side-effect-free (e.g., pure mathematical helper functions or data transformation/formatting methods operating strictly on the resource's own fields).
+- BANNED: Placing operational game logic, state updates with side effects, process loops, scene tree queries, or system service invocations inside a `Resource`.
+
+5. TYPE SAFETY & DEFENSIVE PROGRAMMING
 - REQUIRED: Strict static typing on ALL variables, function parameters, return types, and arrays (e.g., Array[CardAdapter], NOT bare Array).
 - BANNED: Dynamic duck-typing (has_method(), has_signal(), .get(), .set(), call()). Use explicit class_name types or base interfaces.

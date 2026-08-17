@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Route" format=3]
+
+[ext_resource type="Script" uid="uid://k8v49h2dhkp1c" path="res://main/router/route.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://main/scenes/placeholders/crafting_scene.tscn" id="1_scene"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"crafting"
+scene = ExtResource("1_scene")
+deps = Array[StringName]([&"player_level_manager"])

@@ -61,6 +61,8 @@ func _build_core_stack() -> void:
 		card_mediator.card_started.connect(_on_card_started_flag)
 	if not card_mediator.card_stopped.is_connected(_on_card_stopped_flag):
 		card_mediator.card_stopped.connect(_on_card_stopped_flag)
+	if not card_mediator.card_depleted.is_connected(_on_card_depleted_flag):
+		card_mediator.card_depleted.connect(_on_card_depleted_flag)
 
 
 func _load_cards() -> void:
@@ -196,6 +198,11 @@ func _on_card_started_flag(_card_data: BaseCardData, _stop: Callable) -> void:
 func _on_card_stopped_flag() -> void:
 	is_node_processing = false
 	emit_signal("destroy_request", self)
+
+
+func _on_card_depleted_flag() -> void:
+	## End processing; SceneBase schedules delayed_destroy when the page is cached next.
+	is_node_processing = false
 
 
 func _on_controller_destroy(_controller) -> void:

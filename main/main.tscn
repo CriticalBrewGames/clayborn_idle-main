@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://cmw6vgnmh5ivv" path="res://main/managers/effect_queue.gd" id="13_eq"]
 [ext_resource type="Script" uid="uid://cay6jlk078eol" path="res://main/managers/effect_manager.gd" id="14_em"]
 [ext_resource type="Script" uid="uid://cdkuo04kylduw" path="res://main/managers/activity_manager.gd" id="15_act"]
-[ext_resource type="Script" uid="uid://cdc1s6p3eqd0o" path="res://main/inventories/main_inventories.gd" id="16_inv"]
 [ext_resource type="Script" uid="uid://75puvfoe0ud" path="res://assetlib/gameplay/schemas/entity_stats.gd" id="17_estat"]
 [ext_resource type="Resource" uid="uid://cjbfdub8fu3tx" path="res://assetlib/gameplay/groups/quest_group.tres" id="18_qgroup"]
 [ext_resource type="Resource" uid="uid://d2ynkerx4df5i" path="res://assetlib/gameplay/groups/skills_group.tres" id="19_sgroup"]
@@ -73,7 +72,7 @@ player_resourse_manager = NodePath("../PlayerResourceManager")
 activity_manager = NodePath("../ActivityManager")
 router = NodePath("../Presenters/Router")
 dynamic_inventory_storage = NodePath("../DynamicInventoryStorage")
-inventory = NodePath("../Inventory")
+inventory = NodePath("")
 
 [node name="DynamicInventoryStorage" type="Node" parent="." unique_id=13542999]
 script = ExtResource("4_dyn")
@@ -108,24 +107,16 @@ resource_manager = NodePath("../PlayerResourceManager")
 
 [node name="EffectQueue" type="Node" parent="." unique_id=342214671 node_paths=PackedStringArray("main_inventories", "effect_source")]
 script = ExtResource("13_eq")
-main_inventories = NodePath("../Inventory")
+main_inventories = NodePath("")
 effect_source = NodePath("../EntityWrapper")
 
 [node name="EffectManager" type="Node" parent="." unique_id=257537617 node_paths=PackedStringArray("entity_wrapper", "main_inventories")]
 script = ExtResource("14_em")
 entity_wrapper = NodePath("../EntityWrapper")
-main_inventories = NodePath("../Inventory")
+main_inventories = NodePath("")
 
 [node name="ActivityManager" type="Node" parent="." unique_id=404640941]
 script = ExtResource("15_act")
-
-[node name="Inventory" type="Node" parent="." unique_id=1466825525 node_paths=PackedStringArray("panel", "popup_io", "player_stat_manager", "player_resource_manager", "effect_manager")]
-script = ExtResource("16_inv")
-panel = NodePath("../UI/GameShell")
-popup_io = NodePath("../Presenters/PopupPresenter")
-player_stat_manager = NodePath("../PlayerStatsManager")
-player_resource_manager = NodePath("../PlayerResourceManager")
-effect_manager = NodePath("../EffectManager")
 
 [node name="Presenters" type="Node" parent="." unique_id=2018624532]
 
@@ -183,13 +174,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GameShell" parent="UI" unique_id=303341761 instance=ExtResource("26_shell") node_paths=PackedStringArray("router")]
+[node name="GameShell" parent="UI" unique_id=303341761 node_paths=PackedStringArray("router") instance=ExtResource("26_shell")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 router = NodePath("../../Presenters/Router")
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=602217553]

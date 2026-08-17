@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://cmhjyuom62x34"]
 
-[ext_resource type="Script" path="res://main/presenters/quest_presenter.gd" id="1_script"]
-[ext_resource type="Resource" path="res://assetlib/gameplay/groups/quest_group.tres" id="2_group"]
+[ext_resource type="Script" uid="uid://b44d3fd6eoigx" path="res://main/presenters/quest_presenter.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cjbfdub8fu3tx" path="res://assetlib/gameplay/groups/quest_group.tres" id="2_group"]
 [ext_resource type="PackedScene" path="res://ui/features/quests/quest_template.tscn" id="3_ui"]
 
-[node name="QuestScene" type="Control"]
+[node name="QuestScene" type="Control" unique_id=1971823580]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,4 +14,6 @@ grow_vertical = 2
 script = ExtResource("1_script")
 quest_cards_group = ExtResource("2_group")
 
-[node name="QuestTemplate" parent="." instance=ExtResource("3_ui")]
+[node name="QuestTemplate" parent="." unique_id=1369788011 instance=ExtResource("3_ui")]
+layout_mode = 0
+anchors_preset = 0
