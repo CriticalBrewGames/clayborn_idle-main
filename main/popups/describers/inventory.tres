@@ -1,12 +1,8 @@
 [gd_resource type="Resource" script_class="PopupDescriber" format=3 uid="uid://bi1o44rx2pkmy"]
 
 [ext_resource type="Script" uid="uid://bbli011krdwlv" path="res://main/popups/popup_describer.gd" id="1_desc"]
-[ext_resource type="PackedScene" uid="uid://b2s5kjn3t8hu8" path="res://main/popups/packed/inventory_popup_chrome.tscn" id="1_s070q"]
 
 [resource]
 script = ExtResource("1_desc")
 popup_title = "INVENTORY_POPUP"
 popup_name = &"inventory_popup"
-content = ExtResource("1_s070q")
-size = Vector2(364, 410)
-position = Vector2(130, 60)

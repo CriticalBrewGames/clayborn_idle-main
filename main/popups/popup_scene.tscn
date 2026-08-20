@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bktup5olnm0c1"]
 
-[ext_resource type="Script" path="res://main/popups/popup_scene.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://sxht3yogbrcq" path="res://main/popups/popup_scene.gd" id="1_script"]
 
-[node name="PopupScene" type="Control"]
+[node name="PopupScene" type="Control" unique_id=541818761]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,3 +12,4 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_script")
+metadata/_custom_type_script = "uid://sxht3yogbrcq"

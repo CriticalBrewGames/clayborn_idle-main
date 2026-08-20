@@ -1,9 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://w6yn774oymie"]
+[gd_scene format=3 uid="uid://w6yn774oymie"]
 
 [ext_resource type="Texture2D" uid="uid://bltjd5bcnn1af" path="res://ui/assets/close_button.png" id="1_12xwd"]
 [ext_resource type="FontFile" uid="uid://dsg22w75k1nun" path="res://ui/assets/font/fredoka/Fredoka-Medium.ttf" id="1_uw104"]
-[ext_resource type="Script" path="res://main/popups/popup_ui.gd" id="2_popup"]
-[ext_resource type="Script" path="res://main/popups/drag_and_drop.gd" id="3_k1x4y"]
+[ext_resource type="Script" uid="uid://dlyfoyhi381sc" path="res://main/popups/popup_ui.gd" id="2_popup"]
+[ext_resource type="Script" uid="uid://bh73vfbrbiq62" path="res://main/popups/drag_and_drop.gd" id="3_k1x4y"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uw104"]
 bg_color = Color(0.09803922, 0.31764707, 0.42352942, 1)
@@ -20,7 +20,7 @@ bg_color = Color(0.105882354, 0.1764706, 0.23137255, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 
-[node name="PopupUi" type="Control"]
+[node name="PopupUi" type="Control" unique_id=1036681662]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,8 +28,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_popup")
+metadata/_custom_type_script = "uid://dlyfoyhi381sc"
 
-[node name="MainPanel" type="Panel" parent="."]
+[node name="MainPanel" type="Panel" parent="." unique_id=1070072965]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,7 +39,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uw104")
 
-[node name="TilePanel" type="Panel" parent="."]
+[node name="TilePanel" type="Panel" parent="." unique_id=1627780339]
 custom_minimum_size = Vector2(0, 25)
 custom_maximum_size = Vector2(-1, 25)
 layout_mode = 1
@@ -48,7 +49,7 @@ offset_bottom = 28.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1x4y")
 
-[node name="Label" type="Label" parent="TilePanel"]
+[node name="Label" type="Label" parent="TilePanel" unique_id=1337556206]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -65,7 +66,7 @@ theme_override_font_sizes/font_size = 12
 text = "POPUP_PANEL_NAME"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="TilePanel"]
+[node name="Button" type="Button" parent="TilePanel" unique_id=2096357300]
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 1
@@ -85,7 +86,7 @@ icon = ExtResource("1_12xwd")
 icon_alignment = 1
 expand_icon = true
 
-[node name="ContentHost" type="Control" parent="."]
+[node name="ContentHost" type="Control" parent="." unique_id=1634212432]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -97,7 +98,7 @@ offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DragAndDrop" type="Node" parent="." node_paths=PackedStringArray("grabbable", "moveable")]
+[node name="DragAndDrop" type="Node" parent="." unique_id=1425360934 node_paths=PackedStringArray("grabbable", "moveable")]
 script = ExtResource("3_k1x4y")
 grabbable = NodePath("../TilePanel")
-moveable = NodePath("..")
+moveable = NodePath("")

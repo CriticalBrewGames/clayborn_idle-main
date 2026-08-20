@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dbhl3ltdvox7u" path="res://ui/features/utils/wyvenbox_template/wyvenbox_template.tscn" id="1_4dxjx"]
 [ext_resource type="PackedScene" uid="uid://w6yn774oymie" path="res://main/popups/popup_ui.tscn" id="1_ui"]
+[ext_resource type="Script" uid="uid://bvj5mj58r47o7" path="res://main/inventories/inventory_injector.gd" id="2_s24d1"]
+[ext_resource type="PackedScene" path="res://main/popups/popup_scene.tscn" id="2_scene"]
 
 [node name="PopupUi" unique_id=199314055 instance=ExtResource("1_ui")]
 custom_minimum_size = Vector2(390, 330)
@@ -12,10 +14,23 @@ offset_right = -512.0
 offset_bottom = -218.0
 popup_name = &"inventory_popup"
 
-[node name="WyvenboxTemplate" parent="ContentHost" index="0" unique_id=589318067 instance=ExtResource("1_4dxjx")]
+[node name="PopupScene" parent="ContentHost" index="0" unique_id=826358652 instance=ExtResource("2_scene")]
+layout_mode = 1
+
+[node name="InventoryHolder" type="Control" parent="ContentHost/PopupScene" index="0" unique_id=1544434711]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WyvenboxTemplate" parent="ContentHost/PopupScene/InventoryHolder" index="0" unique_id=589318067 instance=ExtResource("1_4dxjx")]
 custom_minimum_size = Vector2(360, 278)
 custom_maximum_size = Vector2(360, 278)
 layout_mode = 0
 offset_right = 360.0
 offset_bottom = 278.0
 template_name = &"INVENTORY_PLAYER_BAG"
+
+[node name="InventoryInjector" type="Node" parent="ContentHost" index="1" unique_id=1329897571 node_paths=PackedStringArray("ui_to_look")]
+script = ExtResource("2_s24d1")
+ui_to_look = NodePath("../PopupScene")
+metadata/_custom_type_script = "uid://bvj5mj58r47o7"
