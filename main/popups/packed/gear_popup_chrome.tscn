@@ -1,27 +1,48 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://c1bdeeckekma0"]
 
 [ext_resource type="PackedScene" uid="uid://w6yn774oymie" path="res://main/popups/popup_ui.tscn" id="1_ui"]
 [ext_resource type="PackedScene" path="res://main/popups/popup_scene.tscn" id="2_scene"]
 [ext_resource type="PackedScene" uid="uid://dqplpp41f73l8" path="res://ui/features/inventory/panels/gear_panel.tscn" id="3_content"]
+[ext_resource type="Script" uid="uid://bvj5mj58r47o7" path="res://main/inventories/inventory_injector.gd" id="4_hi60x"]
+[ext_resource type="Script" uid="uid://br2k8b20coxwq" path="res://main/popups/packed/gear_popup_chrome_ui_updater_breakpoint.gd" id="5_aaf0n"]
+[ext_resource type="Script" uid="uid://c37kyekgofene" path="res://main/popups/packed/gear_popup_ui_updater_continuous.gd" id="6_gypri"]
 
-[node name="GearPopupChrome" instance=ExtResource("1_ui")]
+[node name="GearPopupChrome" unique_id=933133500 instance=ExtResource("1_ui")]
+custom_minimum_size = Vector2(580, 480)
+custom_maximum_size = Vector2(700, 480)
+offset_left = 130.0
+offset_top = 30.0
+offset_right = -321.0
+offset_bottom = -136.0
 popup_name = &"gear_popup"
-offset_right = 364.0
-offset_bottom = 570.0
-size = Vector2(364, 570)
-position = Vector2(130, 30)
 
 [node name="Label" parent="TilePanel" index="0"]
 text = "GEAR_POPUP"
 
-[node name="PopupScene" parent="ContentHost" index="0" instance=ExtResource("2_scene")]
-
-[node name="GearPanel" parent="ContentHost/PopupScene" index="0" instance=ExtResource("3_content")]
+[node name="PopupScene" parent="ContentHost" index="0" unique_id=139891327 instance=ExtResource("2_scene")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+
+[node name="GearPanel" parent="ContentHost/PopupScene" index="0" unique_id=730350819 instance=ExtResource("3_content")]
+custom_minimum_size = Vector2(545, 430)
+custom_maximum_size = Vector2(670, 430)
+layout_mode = 1
+offset_top = -1.0
+offset_right = -6.0
+offset_bottom = -3.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="InventoryInjector" type="Node" parent="ContentHost" index="1" unique_id=1617052628 node_paths=PackedStringArray("ui_to_look")]
+script = ExtResource("4_hi60x")
+ui_to_look = NodePath("../PopupScene/GearPanel")
+metadata/_custom_type_script = "uid://bvj5mj58r47o7"
+
+[node name="UIUpdaterBreakpoint" type="Node" parent="." index="4" unique_id=600263787]
+script = ExtResource("5_aaf0n")
+metadata/_custom_type_script = "uid://b3wswdr1fe68s"
+
+[node name="UIUpdaterContinuous" type="Node" parent="." index="5" unique_id=1510801702]
+script = ExtResource("6_gypri")
+metadata/_custom_type_script = "uid://cy60lfa2yphao"
+
+[connection signal="threshold_reached" from="UIUpdaterBreakpoint" to="." method="_close_request"]

@@ -1,3 +1,4 @@
+## DEPRECATED: Popups now use the default route Resorurce
 ## Runtime popup assembly metadata (window + content PackedScene).
 ## Prefer packed PopupUi scenes on Route.scene when the pairing is fixed;
 ## keep this for shell/content chosen at runtime.

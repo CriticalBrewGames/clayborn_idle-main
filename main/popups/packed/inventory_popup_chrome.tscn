@@ -1,23 +1,21 @@
 [gd_scene format=3 uid="uid://b2s5kjn3t8hu8"]
 
+[ext_resource type="PackedScene" uid="uid://dbhl3ltdvox7u" path="res://ui/features/utils/wyvenbox_template/wyvenbox_template.tscn" id="1_4dxjx"]
 [ext_resource type="PackedScene" uid="uid://w6yn774oymie" path="res://main/popups/popup_ui.tscn" id="1_ui"]
-[ext_resource type="PackedScene" path="res://main/popups/popup_scene.tscn" id="2_scene"]
-[ext_resource type="PackedScene" uid="uid://dj5ljfjpbu2tu" path="res://ui/features/inventory/panels/inventory_bag_panel.tscn" id="3_content"]
 
-[node name="InventoryPopupChrome" unique_id=1275006392 instance=ExtResource("1_ui")]
-offset_left = 130.0
-offset_top = 60.0
-offset_right = 494.0
-offset_bottom = 470.0
+[node name="PopupUi" unique_id=199314055 instance=ExtResource("1_ui")]
+custom_minimum_size = Vector2(390, 330)
+custom_maximum_size = Vector2(390, 330)
+offset_left = 250.0
+offset_top = 100.0
+offset_right = -512.0
+offset_bottom = -218.0
 popup_name = &"inventory_popup"
 
-[node name="Label" parent="TilePanel" index="0"]
-text = "INVENTORY_POPUP"
-
-[node name="PopupScene" parent="ContentHost" index="0" unique_id=1068477838 instance=ExtResource("2_scene")]
-layout_mode = 1
-
-[node name="InventoryBagPanel" parent="ContentHost/PopupScene" index="0" unique_id=1186721767 instance=ExtResource("3_content")]
-layout_mode = 1
-size_flags_horizontal = 3
-size_flags_vertical = 3
+[node name="WyvenboxTemplate" parent="ContentHost" index="0" unique_id=589318067 instance=ExtResource("1_4dxjx")]
+custom_minimum_size = Vector2(360, 278)
+custom_maximum_size = Vector2(360, 278)
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 278.0
+template_name = &"INVENTORY_PLAYER_BAG"

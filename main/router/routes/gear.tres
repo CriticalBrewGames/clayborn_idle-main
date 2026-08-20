@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="Route" format=3]
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://b1qp71ldur2h3"]
 
-[ext_resource type="Script" path="res://main/router/route.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://main/popups/packed/gear_popup_chrome.tscn" id="2_scene"]
-[ext_resource type="Resource" path="res://main/popups/describers/gear.tres" id="3_desc"]
+[ext_resource type="Script" uid="uid://di3e3d7uc5yis" path="res://main/router/route.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://c1bdeeckekma0" path="res://main/popups/packed/gear_popup_chrome.tscn" id="2_scene"]
+[ext_resource type="Resource" uid="uid://dqwhrffulxm38" path="res://main/popups/describers/gear.tres" id="3_desc"]
 
 [resource]
 script = ExtResource("1_script")

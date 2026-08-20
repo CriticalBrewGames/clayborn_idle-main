@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Route" format=3]
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://dlpcl4dc686l7"]
 
-[ext_resource type="Script" path="res://main/router/route.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://main/popups/packed/inventory_popup_chrome.tscn" id="2_scene"]
+[ext_resource type="Script" uid="uid://di3e3d7uc5yis" path="res://main/router/route.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b2s5kjn3t8hu8" path="res://main/popups/packed/inventory_popup_chrome.tscn" id="2_scene"]
 [ext_resource type="Resource" path="res://main/popups/describers/inventory.tres" id="3_desc"]
 
 [resource]
