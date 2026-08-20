@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://62aduauqcufn"]
 
+[ext_resource type="PackedScene" uid="uid://boij7wcxmvnq7" path="res://addons/wyvernbox_prefabs/grabbed_item_stack_view.tscn" id="1_n53tw"]
+[ext_resource type="PackedScene" uid="uid://cqa45c6lfsffv" path="res://addons/wyvernbox_prefabs/tooltip.tscn" id="1_oagth"]
 [ext_resource type="Script" uid="uid://cpad644sgv4ui" path="res://main/managers/io_generator.gd" id="2_io"]
 [ext_resource type="Script" uid="uid://d4e3id5vevxyy" path="res://main/managers/cache_manager.gd" id="3_cache"]
 [ext_resource type="Script" uid="uid://5xdoqrmqc4ag" path="res://main/managers/dynamic_inventory_storage.gd" id="4_dyn"]
@@ -63,7 +65,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="IOGenerator" type="Node" parent="." unique_id=1757938487 node_paths=PackedStringArray("monster_milestons", "quest_milestones", "player_skill_manager", "player_resourse_manager", "activity_manager", "router", "dynamic_inventory_storage", "inventory")]
+[node name="Item" parent="." unique_id=540807290 instance=ExtResource("1_n53tw")]
+layout_mode = 0
+
+[node name="Tooltip" parent="." unique_id=2010791758 instance=ExtResource("1_oagth")]
+visible = false
+layout_mode = 0
+
+[node name="IOGenerator" type="Node" parent="." unique_id=1757938487 node_paths=PackedStringArray("monster_milestons", "quest_milestones", "player_skill_manager", "player_resourse_manager", "activity_manager", "router", "dynamic_inventory_storage")]
 script = ExtResource("2_io")
 monster_milestons = NodePath("../MonsterMilestones")
 quest_milestones = NodePath("../QuestMilestones")
@@ -72,7 +81,6 @@ player_resourse_manager = NodePath("../PlayerResourceManager")
 activity_manager = NodePath("../ActivityManager")
 router = NodePath("../Presenters/Router")
 dynamic_inventory_storage = NodePath("../DynamicInventoryStorage")
-inventory = NodePath("")
 
 [node name="DynamicInventoryStorage" type="Node" parent="." unique_id=13542999]
 script = ExtResource("4_dyn")
@@ -105,15 +113,13 @@ skill_level_manager = NodePath("../PlayerSkillLevelManager")
 stat_manager = NodePath("../PlayerStatsManager")
 resource_manager = NodePath("../PlayerResourceManager")
 
-[node name="EffectQueue" type="Node" parent="." unique_id=342214671 node_paths=PackedStringArray("main_inventories", "effect_source")]
+[node name="EffectQueue" type="Node" parent="." unique_id=342214671 node_paths=PackedStringArray("effect_source")]
 script = ExtResource("13_eq")
-main_inventories = NodePath("")
 effect_source = NodePath("../EntityWrapper")
 
-[node name="EffectManager" type="Node" parent="." unique_id=257537617 node_paths=PackedStringArray("entity_wrapper", "main_inventories")]
+[node name="EffectManager" type="Node" parent="." unique_id=257537617 node_paths=PackedStringArray("entity_wrapper")]
 script = ExtResource("14_em")
 entity_wrapper = NodePath("../EntityWrapper")
-main_inventories = NodePath("")
 
 [node name="ActivityManager" type="Node" parent="." unique_id=404640941]
 script = ExtResource("15_act")

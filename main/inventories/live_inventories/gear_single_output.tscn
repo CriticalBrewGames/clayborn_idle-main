@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://8xf7pvk1blaw"]
+
+[ext_resource type="Script" uid="uid://bkl7kfiyxsb8h" path="res://addons/wyvernbox/inventory_view.gd" id="1_7ba17"]
+[ext_resource type="Script" uid="uid://cl4vvwkdw07v6" path="res://addons/wyvernbox/inventories/restricted_inventory.gd" id="2_udwix"]
+[ext_resource type="PackedScene" uid="uid://co5ok1mm2s7vu" path="res://addons/wyvernbox_prefabs/item_stack_view.tscn" id="3_fydu7"]
+[ext_resource type="StyleBox" uid="uid://cqx3opxr50d2o" path="res://addons/wyvernbox_prefabs/graphics/selected_cell.tres" id="4_hdgyc"]
+[ext_resource type="StyleBox" uid="uid://ctilmg3au4kq6" path="res://ui/assets/ui/equipment_slots/gear_slot.tres" id="5_w5b3f"]
+
+[sub_resource type="Resource" id="Resource_4sly0"]
+script = ExtResource("2_udwix")
+restricted_to_types = Array[int]([4])
+width = 1
+metadata/_custom_type_script = "uid://cl4vvwkdw07v6"
+
+[node name="InventoryView" type="Control" unique_id=1421020885]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -152.5
+offset_right = 208.0
+offset_bottom = 152.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7ba17")
+inventory = SubResource("Resource_4sly0")
+item_scene = ExtResource("3_fydu7")
+interaction_mode = 17
+cell_size = Vector2(96, 128)
+selected_item_style = ExtResource("4_hdgyc")
+metadata/_custom_type_script = "uid://bkl7kfiyxsb8h"
+
+[node name="Cells" type="Control" parent="." unique_id=1400750585]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Body" type="Panel" parent="Cells" unique_id=756434818]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -64.0
+offset_right = 48.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+theme_override_styles/panel = ExtResource("5_w5b3f")
