@@ -9,7 +9,6 @@ class_name GatheringSkillPresenter
 var activity_manager: ActivityManager
 var player_level_manager: PlayerSkillLevelManager
 var quest_milestones: QuestMilestones
-var skill_trees: SkillTrees
 
 var card_mediator: CardMediator
 var gathering_presenter: GatheringPresenter
@@ -20,6 +19,7 @@ var inventory_communicator: InventoryCommunicator
 var _ui: Control
 var _cards: Array = []
 var _side_bar: Node
+var _active_skill: Skill
 
 
 func _ready() -> void:
@@ -61,8 +61,6 @@ func _build_core_stack() -> void:
 		card_mediator.card_started.connect(_on_card_started_flag)
 	if not card_mediator.card_stopped.is_connected(_on_card_stopped_flag):
 		card_mediator.card_stopped.connect(_on_card_stopped_flag)
-	if not card_mediator.card_depleted.is_connected(_on_card_depleted_flag):
-		card_mediator.card_depleted.connect(_on_card_depleted_flag)
 
 
 func _load_cards() -> void:
@@ -112,7 +110,6 @@ func initialize_dependencies(dependencies: Dictionary) -> void:
 	activity_manager = dependencies.get("activity_manager")
 	player_level_manager = dependencies.get("player_level_manager")
 	quest_milestones = dependencies.get("quest_milestones")
-	skill_trees = dependencies.get("skill_trees")
 
 
 func _apply_dependencies() -> void:
@@ -120,10 +117,14 @@ func _apply_dependencies() -> void:
 		scene_controller.initialize_dependencies({
 			"activity_manager": activity_manager,
 			"player_level_manager": player_level_manager,
-			"skill_trees": skill_trees,
 		})
 
 	if player_level_manager:
+		_active_skill = player_level_manager.get_skill_resource(skill_id)
+		if _active_skill:
+			_apply_upgrades(_active_skill.get_upgrades())
+			if not _active_skill.upgrades_changed.is_connected(_on_upgrades_changed):
+				_active_skill.upgrades_changed.connect(_on_upgrades_changed)
 		_update_header()
 		if not player_level_manager.xp_added.is_connected(_on_xp_added):
 			player_level_manager.xp_added.connect(_on_xp_added)
@@ -136,54 +137,13 @@ func _apply_dependencies() -> void:
 		if card.has_method("setup_xp_rewards"):
 			card.setup_xp_rewards(player_level_manager)
 
-	if skill_trees and player_level_manager and gathering_presenter:
-		var saved_tree: Array = skill_trees.get_skill_tree(skill_id)
-		if not saved_tree.is_empty():
-			gathering_presenter.refresh_all_cards(_cards)
-
-	_try_mount_skill_tree()
+func _on_upgrades_changed(upgrades: Dictionary) -> void:
+	_apply_upgrades(upgrades)
 
 
-func _try_mount_skill_tree() -> void:
-	if _ui == null:
-		return
-	var tree_host: Control = _ui.find_child("SkillTreeHost", true, false) as Control
-	if tree_host == null:
-		# Optional popup button in header
-		var btn: BaseButton = _ui.find_child("SkillTreeButton", true, false) as BaseButton
-		if btn and not btn.pressed.is_connected(_open_skill_tree_overlay):
-			btn.pressed.connect(_open_skill_tree_overlay)
-		return
-	var bridge := SkillTreeBridge.new()
-	bridge.name = "SkillTreeBridge"
-	bridge.skill_id = skill_id
-	bridge.skill_trees = skill_trees
-	bridge.player_level_manager = player_level_manager
-	add_child(bridge)
-	bridge.setup(tree_host)
-	if not bridge.attributes_changed.is_connected(_on_tree_attribs):
-		bridge.attributes_changed.connect(_on_tree_attribs)
-	if player_level_manager and not player_level_manager.level_up.is_connected(bridge.on_level_up):
-		player_level_manager.level_up.connect(bridge.on_level_up)
-
-
-func _open_skill_tree_overlay() -> void:
-	var overlay := Control.new()
-	overlay.name = "SkillTreeOverlay"
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_ui.add_child(overlay)
-	var bridge := SkillTreeBridge.new()
-	bridge.skill_id = skill_id
-	bridge.skill_trees = skill_trees
-	bridge.player_level_manager = player_level_manager
-	add_child(bridge)
-	bridge.setup(overlay)
-	bridge.attributes_changed.connect(_on_tree_attribs)
-
-
-func _on_tree_attribs(_sid: String, attributes: Dictionary, grand_attribs: Array) -> void:
+func _apply_upgrades(upgrades: Dictionary) -> void:
 	if scene_controller:
-		scene_controller.on_skill_tree_attributes_changed(attributes, skill_trees.get_skill_tree(skill_id) if skill_trees else [], grand_attribs)
+		scene_controller.on_upgrades_changed(upgrades)
 
 
 func autostart(content_id: String) -> void:
@@ -198,11 +158,6 @@ func _on_card_started_flag(_card_data: BaseCardData, _stop: Callable) -> void:
 func _on_card_stopped_flag() -> void:
 	is_node_processing = false
 	emit_signal("destroy_request", self)
-
-
-func _on_card_depleted_flag() -> void:
-	## End processing; SceneBase schedules delayed_destroy when the page is cached next.
-	is_node_processing = false
 
 
 func _on_controller_destroy(_controller) -> void:
@@ -233,13 +188,25 @@ func _update_header() -> void:
 	var header := _ui.find_child("SkillHeader", true, false)
 	if header == null:
 		return
-	var name_label: Label = header.find_child("Label", true, false) as Label
-	if name_label:
-		name_label.text = player_level_manager.get_skill_name(skill_id)
-	var level := player_level_manager.get_skill_level(skill_id) if player_level_manager.has_method("get_skill_level") else 1
-	var level_label: Label = header.find_child("LevelLabel", true, false) as Label
-	if level_label:
-		level_label.text = "Lv %s" % level
+	if header.has_method("set_skill_identity"):
+		header.set_skill_identity(
+			player_level_manager.get_skill_name(skill_id),
+			player_level_manager.get_skill_icon(skill_id)
+		)
+	var level := player_level_manager.get_skill_level(skill_id)
+	var progress_ratio := 1.0 if level >= PlayerSkillLevelManager.LEVEL_HARD_CAP else _get_level_progress(level)
+	if header.has_method("set_xp_progress"):
+		header.set_xp_progress(level, progress_ratio)
+
+
+func _get_level_progress(level: int) -> float:
+	var total_xp := player_level_manager.get_skill_xp(skill_id)
+	var level_start_xp := LevelMath.get_total_xp_for_level(level)
+	var next_level_xp := LevelMath.get_total_xp_for_level(level + 1)
+	var level_span := next_level_xp - level_start_xp
+	if level_span <= 0:
+		return 0.0
+	return clampf((total_xp - level_start_xp) / float(level_span), 0.0, 1.0)
 
 
 func _push_side_bar_xp(sid: String, xp: float) -> void:

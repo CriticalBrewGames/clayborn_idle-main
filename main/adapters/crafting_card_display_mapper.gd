@@ -21,7 +21,7 @@ static func to_display_data(
 	dto.locked = is_locked
 	dto.xp_rewards = _map_xp_rewards(card.xp_rewards, level_manager, bonus_processor)
 	if card.unlock_requirements != null:
-		dto.lock_requirement = _map_lock_requirement(card.unlock_requirements, level_manager)
+		dto.lock_requirements = _map_lock_requirements(card.unlock_requirements, level_manager)
 	return dto
 
 
@@ -54,17 +54,16 @@ static func _map_xp_rewards(
 	return mapped
 
 
-static func _map_lock_requirement(
+static func _map_lock_requirements(
 		requirements: CardUnlockRequirements,
 		level_manager: PlayerSkillLevelManager,
-) -> SkillCardLockData:
-	if requirements.skill_lvls.is_empty():
-		return null
-
-	var requirement: SkillRequirement = requirements.skill_lvls[0]
-	var lock_data := SkillCardLockData.new()
-	lock_data.skill_id = requirement.skill_id
-	lock_data.level = requirement.skill_lvl
-	if level_manager:
-		lock_data.icon = level_manager.get_skill_icon(requirement.skill_id)
-	return lock_data
+) -> Array[SkillCardLockData]:
+	var mapped: Array[SkillCardLockData] = []
+	for requirement: SkillRequirement in requirements.skill_lvls:
+		var lock_data := SkillCardLockData.new()
+		lock_data.skill_id = requirement.skill_id
+		lock_data.level = requirement.skill_lvl
+		if level_manager:
+			lock_data.icon = level_manager.get_skill_icon(requirement.skill_id)
+		mapped.append(lock_data)
+	return mapped

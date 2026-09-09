@@ -1,0 +1,19 @@
+# Godot third-party plugins
+addons/
+
+# Godot generated/cache files
+.godot/
+.import/
+
+# Imported/generated assets
+imported_models/
+
+# Builds
+bin/
+android/
+
+# Graphify output itself
+graphify-out/
+
+# Optional
+tests/

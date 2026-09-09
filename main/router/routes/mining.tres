@@ -7,4 +7,4 @@
 script = ExtResource("1_script")
 id = &"mining"
 scene = ExtResource("1_scene")
-deps = Array[StringName]([&"player_level_manager", &"activity_manager", &"quest_milestones", &"skill_trees"])
+deps = Array[StringName]([&"player_level_manager", &"activity_manager", &"quest_milestones"])
