@@ -18,13 +18,14 @@ var inventory_communicator: InventoryCommunicator
 
 var _ui: Control
 var _cards: Array = []
+var _lazy_cards: LazyCardCollection
 
 
 func _ready() -> void:
 	_ui = get_node_or_null("QuestTemplate") as Control
 	_build_core()
-	_load_cards()
 	_apply_dependencies()
+	_load_cards()
 
 
 func _build_core() -> void:
@@ -65,24 +66,42 @@ func _load_cards() -> void:
 		group = load("res://assetlib/gameplay/groups/quest_group.tres") as ResourceGroup
 	if group == null:
 		return
-	var resources: Array = []
-	group.load_all_into(resources)
 	var grid := _ui.find_child("GridContainer", true, false) as GridContainer
 	if grid == null:
 		# Quest template may use a different content host — fall back to first GridContainer/VBox.
 		grid = _ui.find_child("QuestCards", true, false) as GridContainer
-	var host: Control = grid if grid else (_ui.find_child("SkillMainContent", true, false) as Control)
-	if host == null:
-		host = _ui
-	for card_data in resources:
-		if not (card_data is BaseCardData):
-			continue
-		var adapter := CardAdapter.new()
-		adapter.name = "Quest_%s" % card_data.card_id
-		add_child(adapter)
-		adapter.setup(card_data, host if host is GridContainer else host)
-		_cards.append(adapter)
-	session.wire_cards(_cards)
+	var scroll := _ui.find_child("ScrollContainer", true, false) as ScrollContainer
+	if grid == null or scroll == null:
+		push_warning("QuestPresenter: lazy card grid or scroll container not found")
+		return
+
+	_lazy_cards = LazyCardCollection.new()
+	_lazy_cards.name = "LazyCards"
+	add_child(_lazy_cards)
+	_lazy_cards.card_resource_ready.connect(_hydrate_card)
+	_lazy_cards.card_resource_failed.connect(_on_card_resource_failed)
+	_lazy_cards.setup(scroll, grid, group.paths)
+
+
+func _hydrate_card(resource: Resource, slot: LazyCardSlot) -> void:
+	var card_data := resource as BaseCardData
+	if card_data == null:
+		slot.visible = false
+		push_warning("QuestPresenter: non-card resource %s" % slot.resource_path)
+		return
+
+	var adapter := CardAdapter.new()
+	adapter.name = "Quest_%s" % card_data.card_id
+	add_child(adapter)
+	adapter.begin_update()
+	adapter.setup(card_data, slot)
+	session.register_card(adapter)
+	adapter.end_update()
+	_cards.append(adapter)
+
+
+func _on_card_resource_failed(path: String) -> void:
+	push_warning("QuestPresenter: failed to hydrate %s" % path)
 
 
 func initialize_dependencies(dependencies: Dictionary) -> void:
@@ -106,6 +125,8 @@ func _apply_dependencies() -> void:
 func autostart(content_id: String) -> void:
 	is_node_processing = true
 	session.autostart(content_id)
+	if _lazy_cards:
+		_lazy_cards.request_card(content_id)
 
 
 func _on_started(_card_data: BaseCardData, _stop: Callable) -> void:

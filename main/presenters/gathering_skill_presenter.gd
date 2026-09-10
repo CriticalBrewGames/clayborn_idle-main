@@ -20,13 +20,14 @@ var _ui: Control
 var _cards: Array = []
 var _side_bar: Node
 var _active_skill: Skill
+var _lazy_cards: LazyCardCollection
 
 
 func _ready() -> void:
 	_ui = get_node_or_null("SkillTemplate") as Control
 	_build_core_stack()
-	_load_cards()
 	_apply_dependencies()
+	_load_cards()
 
 
 func _build_core_stack() -> void:
@@ -67,36 +68,49 @@ func _load_cards() -> void:
 	if cards_group == null:
 		push_warning("GatheringSkillPresenter[%s]: no cards_group" % skill_id)
 		return
-	var resources: Array = []
-	cards_group.load_all_into(resources)
-	resources.sort_custom(_sort_cards)
 
 	var grid := _find_cards_grid()
 	if grid == null:
 		push_warning("GatheringSkillPresenter: card grid not found in skill template")
 		return
+	var scroll := _ui.find_child("ScrollContainer", true, false) as ScrollContainer
+	if scroll == null:
+		push_warning("GatheringSkillPresenter: card scroll container not found")
+		return
 
-	for card_data in resources:
-		if not (card_data is BaseCardData):
-			continue
-		if card_data is CraftingCardData and card_data.is_card_hidden:
-			continue
-		var adapter := CardAdapter.new()
-		adapter.name = "Card_%s" % card_data.card_id
-		add_child(adapter)
-		adapter.setup(card_data, grid)
-		adapter.set_bonus_processor(gathering_presenter.bonus_processor)
-		_cards.append(adapter)
-
-	scene_controller.wire_cards(_cards)
+	_lazy_cards = LazyCardCollection.new()
+	_lazy_cards.name = "LazyCards"
+	add_child(_lazy_cards)
+	_lazy_cards.card_resource_ready.connect(_hydrate_card)
+	_lazy_cards.card_resource_failed.connect(_on_card_resource_failed)
+	_lazy_cards.setup(scroll, grid, cards_group.paths)
 
 
-func _sort_cards(a, b) -> bool:
-	var ai: int = a.index_in_page if a is CraftingCardData else 0
-	var bi: int = b.index_in_page if b is CraftingCardData else 0
-	if ai == bi:
-		return str(a.card_id) < str(b.card_id)
-	return ai < bi
+func _hydrate_card(resource: Resource, slot: LazyCardSlot) -> void:
+	var card_data := resource as BaseCardData
+	if card_data == null:
+		slot.visible = false
+		push_warning("GatheringSkillPresenter[%s]: non-card resource %s" % [skill_id, slot.resource_path])
+		return
+	if card_data is CraftingCardData and card_data.is_card_hidden:
+		slot.visible = false
+		return
+
+	var adapter := CardAdapter.new()
+	adapter.name = "Card_%s" % card_data.card_id
+	add_child(adapter)
+	adapter.begin_update()
+	adapter.setup(card_data, slot)
+	adapter.set_bonus_processor(gathering_presenter.bonus_processor)
+	adapter.setup_locked_screen(player_level_manager, quest_milestones)
+	adapter.setup_xp_rewards(player_level_manager)
+	scene_controller.register_card(adapter)
+	adapter.end_update()
+	_cards.append(adapter)
+
+
+func _on_card_resource_failed(path: String) -> void:
+	push_warning("GatheringSkillPresenter[%s]: failed to hydrate %s" % [skill_id, path])
 
 
 func _find_cards_grid() -> GridContainer:
@@ -149,6 +163,8 @@ func _apply_upgrades(upgrades: Dictionary) -> void:
 func autostart(content_id: String) -> void:
 	is_node_processing = true
 	scene_controller.autostart(content_id)
+	if _lazy_cards:
+		_lazy_cards.request_card(content_id)
 
 
 func _on_card_started_flag(_card_data: BaseCardData, _stop: Callable) -> void:

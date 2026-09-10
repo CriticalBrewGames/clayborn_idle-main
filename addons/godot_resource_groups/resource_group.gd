@@ -22,6 +22,16 @@ const PathVerifier = preload("path_verifier.gd")
 ## The paths of the project that match this resource group.
 @export var paths:Array[String] = []
 
+## Optional editor-time path ordering. The resource group plugin resolves this
+## property while rebuilding the group, so runtime consumers can use [paths]
+## without loading every resource just to discover its display order.
+@export var sort_by_property:StringName = &""
+
+## Optional editor-time filter. Resources whose property evaluates to true are
+## omitted from [paths]. This is useful for hidden catalog entries that should
+## not produce runtime placeholders.
+@export var exclude_if_property:StringName = &""
+
 
 ## Loads all resources in this resource group and returns them.
 func load_all() -> Array[Resource]:

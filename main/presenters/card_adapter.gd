@@ -1,5 +1,5 @@
 ## Card wrapper for CardMediator. Maps domain data → UI DTO and item miniature previews.
-extends Node
+extends ICraftingCard
 class_name CardAdapter
 
 signal card_clicked
@@ -16,6 +16,8 @@ var unlocker: Unlocker
 var _bonus_processor: SkillBonusProcessor
 var _level_manager: PlayerSkillLevelManager
 var _running: bool = false
+var _update_depth: int = 0
+var _refresh_pending: bool = false
 
 
 func _ready() -> void:
@@ -34,11 +36,26 @@ func setup(data: BaseCardData, parent_container: Control) -> void:
 	ui_view = CARD_SCENE.instantiate()
 	parent_container.add_child(ui_view)
 	_bind_skill_card_signals()
+	_request_refresh()
+
+
+## Coalesces several dependency/setup changes into one card render. Lazy card
+## hydration uses this to avoid rebuilding XP labels, locks, and item miniatures
+## for every individual setter.
+func begin_update() -> void:
+	_update_depth += 1
+
+
+func end_update() -> void:
+	_update_depth = maxi(_update_depth - 1, 0)
+	if _update_depth == 0 and _refresh_pending:
+		_refresh_pending = false
+		refresh_display()
 
 
 func set_bonus_processor(processor: SkillBonusProcessor) -> void:
 	_bonus_processor = processor
-	refresh_display()
+	_request_refresh()
 
 
 func get_card_data() -> BaseCardData:
@@ -91,7 +108,7 @@ func complete_card() -> void:
 
 func setup_xp_rewards(level_manager: PlayerSkillLevelManager) -> void:
 	_level_manager = level_manager
-	refresh_display()
+	_request_refresh()
 
 
 func setup_locked_screen(level_manager: PlayerSkillLevelManager, quest_milestones: QuestMilestones) -> void:
@@ -104,6 +121,13 @@ func setup_locked_screen(level_manager: PlayerSkillLevelManager, quest_milestone
 			unlocker.add_skill_locks(card_data.unlock_requirements.skill_lvls)
 		if card_data.unlock_requirements.quests_id.size() > 0:
 			unlocker.add_quest_locks(card_data.unlock_requirements.quests_id)
+	_request_refresh()
+
+
+func _request_refresh() -> void:
+	if _update_depth > 0:
+		_refresh_pending = true
+		return
 	refresh_display()
 
 
@@ -185,6 +209,9 @@ func _on_skill_card_completed(_payload: StringName) -> void:
 func _on_locked() -> void:
 	if state_manager:
 		state_manager.lock_card()
+	if _update_depth > 0:
+		_refresh_pending = true
+		return
 	var skill_card := _skill_card()
 	if skill_card:
 		skill_card.set_locked(true)
@@ -193,6 +220,9 @@ func _on_locked() -> void:
 func _on_unlocked() -> void:
 	if state_manager and state_manager.is_locked():
 		state_manager.reset_card()
+	if _update_depth > 0:
+		_refresh_pending = true
+		return
 	var skill_card := _skill_card()
 	if skill_card:
 		skill_card.set_locked(false)

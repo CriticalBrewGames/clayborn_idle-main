@@ -51,6 +51,7 @@ func _rebuild_resource_groups():
 	for group in groups:
 		var resource_scanner = ResourceScanner.new(group, get_editor_interface().get_resource_filesystem())
 		var resource_paths = resource_scanner.scan()
+		resource_paths = _prepare_resource_paths(group, resource_paths)
 
 		group.paths = resource_paths
 		
@@ -60,3 +61,33 @@ func _rebuild_resource_groups():
 
 	var end = Time.get_unix_time_from_system()
 	print("Rebuilt resource groups in %.2f seconds." % [end-start])
+
+
+func _prepare_resource_paths(group: ResourceGroup, resource_paths: Array[String]) -> Array[String]:
+	if group.sort_by_property.is_empty() and group.exclude_if_property.is_empty():
+		return resource_paths
+
+	var resources: Dictionary[String, Resource] = {}
+	for path in resource_paths:
+		resources[path] = ResourceLoader.load(path)
+
+	if not group.exclude_if_property.is_empty():
+		resource_paths = resource_paths.filter(func(path: String) -> bool:
+			var resource: Resource = resources.get(path)
+			return resource == null or not bool(resource.get(group.exclude_if_property))
+		)
+
+	if not group.sort_by_property.is_empty():
+		resource_paths.sort_custom(func(a: String, b: String) -> bool:
+			var resource_a: Resource = resources.get(a)
+			var resource_b: Resource = resources.get(b)
+			if resource_a == null or resource_b == null:
+				return a < b
+			var value_a: Variant = resource_a.get(group.sort_by_property)
+			var value_b: Variant = resource_b.get(group.sort_by_property)
+			if value_a == value_b:
+				return a < b
+			return value_a < value_b
+		)
+
+	return resource_paths

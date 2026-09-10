@@ -1,0 +1,56 @@
+{
+  ".codex/hooks.json": {
+    "mtime": 1788970278.5855322,
+    "seen": 1789018429.1144152,
+    "ast_hash": "e28e7b973efdc136328968518313f1f1",
+    "semantic_hash": ""
+  },
+  "setup.ps1": {
+    "mtime": 1788957278.7694843,
+    "seen": 1789018429.1144195,
+    "ast_hash": "e7d63b24fcdaf904edf14833a7f52e08",
+    "semantic_hash": ""
+  },
+  "setup.sh": {
+    "mtime": 1788957278.7694843,
+    "seen": 1789018429.1144216,
+    "ast_hash": "251c52ce5afe6ac091af3728bcae2c97",
+    "semantic_hash": ""
+  },
+  ".github/workflows/main_ci.yml": {
+    "mtime": 1788957278.1790044,
+    "seen": 1789018429.1144226,
+    "ast_hash": "185ee92f997607c4882ef73cca8986af",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1788970278.5735123,
+    "seen": 1789018429.1144235,
+    "ast_hash": "2ed67c68f28bc1ef95ac24167431d7e8",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1788957278.1790044,
+    "seen": 1789018429.1144245,
+    "ast_hash": "4229317ee744021de1543a7e21feea07",
+    "semantic_hash": ""
+  },
+  "main/QA_SMOKE.md": {
+    "mtime": 1788957278.6536286,
+    "seen": 1789018429.1144257,
+    "ast_hash": "255d2acbcc8aeb21793786719157453f",
+    "semantic_hash": ""
+  },
+  "icon.png": {
+    "mtime": 1788957278.6520627,
+    "seen": 1789018429.1144264,
+    "ast_hash": "50c0ff3bca53c444bee96fe443998773",
+    "semantic_hash": ""
+  },
+  "icon.svg": {
+    "mtime": 1788957278.6525886,
+    "seen": 1789018429.1144273,
+    "ast_hash": "0eed98577cbbf02f0bdc0f5c9f70465b",
+    "semantic_hash": ""
+  }
+}
